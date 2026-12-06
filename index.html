@@ -3518,7 +3518,7 @@ function pageStore(){
   const C=(CFG.content&&CFG.content.store)||DEFAULTS.content.store, b=svcBrand('store');
   const mark=`<span class="lpm" aria-label="${esc(b)}">${brandInner(b)}</span>`;
   return `<section class="phead"><div class="wrap"><div><div class="mark mkmark" style="font-size:clamp(36px,4.8vw,58px);line-height:1;margin-bottom:10px">${mark}</div><h1 class="mkh1">${C.title}</h1><span class="hand">${esc(C.hand)}</span><p>${esc(C.lede)}</p>
-    <div class="cta"><a class="btn lemon" href="#products" data-scroll="products">Shop LindsMarket</a><a class="btn ghost" href="#sell">Sell as a vendor or OEM</a></div></div><div class="artpanel">${HERO_ART.store()}</div></div></section>`
+    <div class="cta"><a class="btn lemon" href="#products" data-scroll="products">Shop LindsMarket</a><a class="btn ghost" href="#sell">Sell as a vendor or OEM</a></div></div><figure class="heroimg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Sandakan_Sabah_Road-works-at-Jalan-Labuk-01.jpg/1280px-Sandakan_Sabah_Road-works-at-Jalan-Labuk-01.jpg" alt="A crane truck offloading large water pipes at a work site" loading="eager" decoding="async" style="object-position:30% center"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Sandakan_Sabah_Road-works-at-Jalan-Labuk-01.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas</a>, CC BY-SA 4.0</figcaption></figure></div></section>`
   + storeBody();
 }
 
