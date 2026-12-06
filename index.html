@@ -1898,7 +1898,7 @@ section.s .eyebrow,.shead .eyebrow{color:var(--spark-ink)}
 .mkmark .lpm{font-weight:250!important;letter-spacing:-.02em}
 .phead h1.mkh1{font-size:clamp(28px,3.6vw,44px)!important;font-weight:250!important;text-transform:none!important;letter-spacing:-.02em!important;line-height:1.08!important;margin:0}
 .mkhero{position:relative;padding:0 0 28px 0}
-.mkhero .heroimg{aspect-ratio:4/3.4}
+.mkhero .heroimg{aspect-ratio:1/1.08}
 .paybubble{position:absolute;left:-34px;bottom:0;width:250px;background:#FFFFFF;color:#141210;border-radius:18px 18px 18px 4px;padding:14px 16px 13px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:3px;font-family:var(--body)}
 .paybubble .pbtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .paybubble .pbok{background:var(--spark);color:#141210;font-weight:600;font-size:12px;border-radius:99px;padding:3px 10px}
@@ -3529,7 +3529,7 @@ function pageStore(){
   const C=(CFG.content&&CFG.content.store)||DEFAULTS.content.store, b=svcBrand('store');
   const mark=`<span class="lpm" aria-label="${esc(b)}">${brandInner(b)}</span>`;
   return `<section class="phead"><div class="wrap"><div><div class="mark mkmark" style="font-size:clamp(36px,4.8vw,58px);line-height:1;margin-bottom:10px">${mark}</div><h1 class="mkh1">${C.title}</h1><span class="hand">${esc(C.hand)}</span><p>${esc(C.lede)}</p>
-    <div class="cta"><a class="btn lemon" href="#products" data-scroll="products">Shop LindsMarket</a><a class="btn ghost" href="#sell">Sell as a vendor or OEM</a></div></div><div class="mkhero"><figure class="heroimg"><img src="https://images.unsplash.com/photo-1642165835095-528b68f00663?w=1200&q=80&auto=format&fit=crop" alt="A smiling man paying for his LindsMarket order on his phone" loading="eager" decoding="async" style="object-position:40% 30%"><figcaption>Photo: <a href="https://unsplash.com/photos/a-man-in-a-beanie-is-looking-at-his-cell-phone-Bwie8Eo6Oes" target="_blank" rel="noopener">Adeniji Abdullahi A</a> on Unsplash</figcaption></figure><div class="paybubble" aria-hidden="true"><div class="pbtop">${liniliMark(14)}<span class="pbok">✓ Paid</span></div><b>LindsMarket order</b><span class="pbamt">₦85,000 <small>≈ $54.84</small></span><span class="pbsub">Countertop water purifier · delivery and fitting booked</span></div></div></div></section>`
+    <div class="cta"><a class="btn lemon" href="#products" data-scroll="products">Shop LindsMarket</a><a class="btn ghost" href="#sell">Sell as a vendor or OEM</a></div></div><div class="mkhero"><figure class="heroimg"><img src="https://images.unsplash.com/photo-1642165835095-528b68f00663?w=1200&q=80&auto=format&fit=crop" alt="A smiling man paying for his LindsMarket order on his phone" loading="eager" decoding="async" style="object-position:40% 62%"><figcaption>Photo: <a href="https://unsplash.com/photos/a-man-in-a-beanie-is-looking-at-his-cell-phone-Bwie8Eo6Oes" target="_blank" rel="noopener">Adeniji Abdullahi A</a> on Unsplash</figcaption></figure><div class="paybubble" aria-hidden="true"><div class="pbtop">${liniliMark(14)}<span class="pbok">✓ Paid</span></div><b>LindsMarket order</b><span class="pbamt">₦85,000 <small>≈ $54.84</small></span><span class="pbsub">Countertop water purifier · delivery and fitting booked</span></div></div></div></section>`
   + storeBody();
 }
 
