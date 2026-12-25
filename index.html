@@ -1922,6 +1922,30 @@ const LPH_BANNER={"Water at home": "bottle20", "Water for businesses and campuse
 .vlink{color:var(--spark-ink);font-weight:600;text-underline-offset:2px}
 #catShop[hidden],#vendorShop[hidden]{display:none}
 </style>
+<style id="ldcss">
+.ldsign .ldswap{align-self:flex-start;color:var(--spark-ink);font-weight:600;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;font-size:16px;text-decoration:underline}
+.ldlist{margin:0;padding-left:20px;display:grid;gap:10px}
+.ldbar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:16px;overflow-wrap:anywhere}
+.ldlink{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:16px}.ldlink>div:first-child{display:grid;gap:4px;min-width:0}.ldlink code{overflow-wrap:anywhere;font-size:15px}
+.ldaddr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ldaddr>span{color:var(--muted);font-weight:400}.ldaddr input{flex:1 1 180px;min-width:0}
+.ldcol{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ldcol button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);cursor:pointer}.ldcol button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}.ldcol legend{margin-bottom:8px;padding:0}
+.ldpick{display:flex;gap:8px;align-items:center}.ldpick input{width:48px;height:40px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.ldprev{border:1px solid var(--line);border-radius:12px;overflow:hidden}.ldprev .vshead{position:static;padding:12px 16px}.ldprev .vshero{padding:34px 16px}.ldprev .vshero .wrap{padding:0}.ldprev .vshero h1{font-size:26px}
+.vshead{background:var(--vc);color:var(--vci);position:sticky;top:0;z-index:30}
+.vshead .wrap{display:flex;align-items:center;gap:18px;min-height:68px}.vsbrand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-weight:600;font-size:19px;min-width:0}.vsbrand span:last-child{overflow-wrap:anywhere}
+.vsbrand img{width:42px;height:42px;object-fit:cover;border-radius:10px;background:#fff;flex:none}.vshead .vmark{background:var(--vci);color:var(--vc)}
+.vshead nav{margin-left:auto;display:flex;gap:18px}.vshead nav a{color:inherit;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.vshead .cartbtn{background:transparent;color:inherit;border:1px solid currentColor;flex:none}.vshead .cartbtn i{background:var(--vci);color:var(--vc)}
+.vshero{background:var(--vc);color:var(--vci);padding:64px 0;background-size:cover;background-position:center}.vshero.pic{color:#fff;padding:96px 0}
+.vshero h1{font-size:clamp(32px,6vw,58px);margin:0;color:inherit;overflow-wrap:anywhere;line-height:1.08}.vshero p{font-size:19px;margin:14px 0 0;max-width:46ch;color:inherit}.vshero .cta{margin-top:26px}
+.vsmain,.vsmain:hover{background:var(--vci);color:var(--vc);border-color:transparent}.vshero.pic .vsmain{background:#fff;color:#141210}.vsline,.vsline:hover{background:transparent;color:inherit;border:1px solid currentColor}
+.vsabout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}.vsabout p{max-width:64ch}.vsabout h2{margin-bottom:16px}.vsabout p+p{margin-top:12px}
+.vsfoot{background:var(--vc);color:var(--vci);padding:26px 0}.vsfoot .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}.vsfoot a{color:inherit}
+body.vsite>header.top,body.vsite>footer:not(.vsfoot),body.vsite .chatfab,body.vsite .chatpanel{display:none!important}
+body.vsite .prod .add{background:var(--vc);color:var(--vci);border-color:var(--vc)}
+@media(max-width:760px){.vsabout{grid-template-columns:minmax(0,1fr)}.vshead nav{display:none}.vshead .cartbtn{margin-left:auto}.vshero{padding:46px 0}.vshero.pic{padding:64px 0}}
+.ledit{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.ledit .f{flex:1 1 150px}
+</style>
 </head><body><header class="top">
   <div class="wrap">
     <a class="logo" href="#home"><b>LINDS</b><span>Utilities</span></a>
@@ -2932,8 +2956,152 @@ function svc(id, cfg=CFG){
 /* =====================================================================
    Shared storage: site settings + enquiries inbox
    ===================================================================== */
+/* =====================================================================
+   Linds database (its own Supabase project). The key below is the public one: supabase/schema.sql decides what it can do.
+   Never put a secret or service_role key in this file.
+   ===================================================================== */
+const LINDS_DB={url:'https://svsizhvgbritkxargqii.supabase.co', key:'sb_publishable_iw6nLQt0RkI8dQctQqRXaw_TJu6tHzG'};
+const LD={on:/^https?:/.test(LINDS_DB.url)&&!!LINDS_DB.key, s:null, team:false, vendor:null, mine:[], sites:{}, prods:[], ready:false, stale:false, teamList:[]};
+const ldErr=async r=>{ let m=''; try{ const j=await r.json(); m=j.message||j.msg||j.error_description||j.error||''; }catch(e){} const x=new Error(m||'Request failed'); x.status=r.status; return x; };
+async function ldAuth(path,body){ const r=await fetch(LINDS_DB.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:LINDS_DB.key,'Content-Type':'application/json'},body:JSON.stringify(body)}); if(!r.ok) throw await ldErr(r); return r.json(); }
+function ldKeep(j){ LD.s=j&&j.access_token?{at:j.access_token, rt:j.refresh_token, exp:Date.now()+((+j.expires_in||3600)-60)*1000, id:j.user.id, email:j.user.email}:null; try{ LD.s?localStorage.setItem('linds-auth',JSON.stringify(LD.s)):localStorage.removeItem('linds-auth'); }catch(e){} }
+let ldRf=null;
+async function ldToken(){ if(!LD.s) return ''; if(Date.now()<LD.s.exp) return LD.s.at;
+  ldRf=ldRf||ldAuth('token?grant_type=refresh_token',{refresh_token:LD.s.rt}).then(ldKeep).catch(e=>{ if(e.status>=400&&e.status<500){ ldKeep(null); LD.team=false; LD.vendor=null; LD.mine=[]; } else throw e; }).finally(()=>{ ldRf=null; });
+  await ldRf; return LD.s?LD.s.at:''; }
+async function ldReq(method,path,body,headers={}){ const t=await ldToken(), h={apikey:LINDS_DB.key,...headers}; if(t) h.Authorization='Bearer '+t; const raw=body instanceof Blob; if(body!=null&&!raw) h['Content-Type']='application/json';
+  const r=await fetch(LINDS_DB.url+path,{method,headers:h,body:body==null?undefined:raw?body:JSON.stringify(body)}); if(!r.ok) throw await ldErr(r); const x=await r.text(); return x?JSON.parse(x):null; }
+const ldGet=p=>ldReq('GET','/rest/v1/'+p);
+const ldAdd=(t,row,back)=>ldReq('POST','/rest/v1/'+t,row,{Prefer:back?'return=representation':'return=minimal'});
+const ldPut=(t,row)=>ldReq('POST','/rest/v1/'+t,row,{Prefer:'resolution=merge-duplicates,return=minimal'});
+/* An update that touches no row was refused by the rules, so it counts as a failure */
+const ldSet=async(t,f,row)=>{ const r=await ldReq('PATCH',`/rest/v1/${t}?${f}`,row,{Prefer:'return=representation'}); if(!r||!r.length) throw new Error('Nothing was changed'); return r[0]; };
+const ldDel=(t,f)=>ldReq('DELETE',`/rest/v1/${t}?${f}`);
+/* Read everything, a page at a time */
+async function ldAll(p){ const out=[]; for(let o=0;;o+=1000){ const r=await ldGet(`${p}${p.includes('?')?'&':'?'}limit=1000&offset=${o}`); out.push(...r); if(r.length<1000) return out; } }
+const pubUrl=p=>`${LINDS_DB.url}/storage/v1/object/public/store/${p}`;
+async function ldPhoto(dataUrl){ if(!/^data:/.test(dataUrl)) return dataUrl; const b=await (await fetch(dataUrl)).blob(), p=`${LD.s.id}/${Date.now().toString(36)}${Math.random().toString(36).slice(2,8)}.jpg`; await ldReq('POST','/storage/v1/object/store/'+p,b,{'Content-Type':'image/jpeg','cache-control':'max-age=31536000'}); return pubUrl(p); }
+
+/* ----- What every visitor sees: published settings, vendor stores and their products ----- */
+const lstFromRow=r=>({id:r.id, at:r.at, merchant:r.vendors?r.vendors.name:(LD.vendor||{}).name||'', contact:r.vendors?r.vendors.contact:'', slug:r.vendors?r.vendors.slug:'', name:r.name, cat:r.cat, country:r.country, cur:r.cur, price:r.price==null?null:+r.price, imgs:r.imgs||[], stock:r.stock, delivery:r.delivery, desc:r.descr, buyers:r.buyers||['home'], status:r.status, note:r.note, _doc:r.id});
+const okImg=u=>{ u=String(u||''); return u.startsWith(LINDS_DB.url+'/storage/v1/object/public/store/')&&/^[\w:/.\-]+$/.test(u)?u:''; };
+const prodFromRow=r=>({id:'v'+String(r.id).replace(/\W/g,''), live:true, vslug:r.slug, merchant:r.merchant, cat:CATS.some(c=>c[0]===r.cat)?r.cat:CATS[1][0], name:r.name, price:r.price==null?null:(r.cur==='NGN'?+r.price:toNGN(+r.price,r.cur)), listPrice:r.price==null?null:+r.price, listCur:r.cur, country:r.country, imgs:(r.imgs||[]).map(okImg).filter(Boolean), buyers:Array.isArray(r.buyers)&&r.buyers.length?r.buyers:['home'], desc:r.descr||'', stock:r.stock, active:true});
+const noLive=c=>{ c.products=(c.products||[]).filter(p=>!p.live); return c; };
+function withLive(c){ if(LD.on) c.products=noLive(c).products.concat(clone(LD.prods)); return c; }
+async function ldPublic(){
+  const [cfg,sites,items]=await Promise.all([ldGet('site_config?select=cfg&id=eq.main'), ldAll('store_vendors?select=*&order=slug'), ldAll('store_listings?select=*&order=at.desc,id')]);
+  LD.sites=Object.fromEntries(sites.map(v=>[v.slug,v])); LD.prods=items.map(prodFromRow); LD.hasCfg=!!cfg[0];
+  CFG=withLive(cfg[0]?ensureNew(merge(clone(DEFAULTS),cfg[0].cfg)):ensureNew(clone(DEFAULTS)));
+  if(!DIRTY) DRAFT=noLive(clone(CFG)); LD.stale=false; }
+async function ldMe(){ LD.team=false; LD.vendor=null; LD.mine=[]; if(!LD.s){ CAN_ADMIN=false; return; }
+  const [t,v,l]=await Promise.all([ldGet('team?select=user_id&user_id=eq.'+LD.s.id), ldGet('vendors?select=*&user_id=eq.'+LD.s.id), ldGet('listings?select=*&order=at.asc&vendor_id=eq.'+LD.s.id)]);
+  LD.team=!!t[0]; LD.vendor=v[0]||null; LD.mine=l.map(lstFromRow); MY_LST=LD.mine; CAN_ADMIN=LD.team; }
+async function ldTeam(){ if(!LD.team) return;
+  const [e,l,i,v,r,t,vl]=await Promise.all([ldAll('entries?select=*&order=at.desc,id'), ldAll('listings?select=*,vendors(name,contact,slug)&order=at.desc,id'), ldAll('institutions?select=*&order=at.desc,id'), ldAll('vends?select=*&order=at.desc,id'), ldAll('records?select=*&order=col,id'), ldGet('team?select=*&order=added_at'), ldAll('vendors?select=*&order=created_at.desc,user_id')]); LD.vendorList=vl;
+  INBOX_SHARED=e.map(x=>({...x,_doc:x.id})); LST_SHARED=l.map(lstFromRow); INST_SHARED=i.map(x=>({...x.data,status:x.data.status||x.status,_doc:x.id})); VEND_SHARED=v.map(x=>({...x.data,_doc:x.id})); LD.teamList=t;
+  RC_MODE='shared'; RCOLS.forEach(c=>RC[c]={}); r.forEach(x=>{ if(RC[x.col]) RC[x.col][x.id]=x.data; }); RC_READY=true;
+  if(!LD.hasCfg&&!DIRTY){ const old=lsGet('linds-cfg',null); if(old){ DRAFT=noLive(ensureNew(merge(clone(DEFAULTS),old))); DIRTY=true; } } }
+async function ldStart(){ SHARED=true; LD.s=lsGet('linds-auth',null); let bad=false;
+  try{ await ldPublic(); }catch(e){ LD.stale=bad=true; }
+  try{ await ldMe(); await ldTeam(); }catch(e){ bad=true; }
+  LD.ready=true; route(true); if(bad) toast('We could not load the latest details. Check your connection and refresh the page.'); }
+async function ldRefresh(){ await ldPublic(); await ldMe(); await ldTeam(); route(true); }
+
+/* ----- Sign in and create account (vendors and the Linds team) ----- */
+let LA={mode:'in',email:'',err:'',ok:''};
+const ldSay=e=>/invalid login/i.test(e.message)?'That email and password do not match. Try again.':/already registered|already exists/i.test(e.message)?'That email already has an account. Sign in instead.':/not confirmed/i.test(e.message)?'Open the confirmation email we sent you, then sign in.':/password/i.test(e.message)?e.message:/rate|too many/i.test(e.message)||e.status===429?'Too many tries. Wait a few minutes, then try again.':e.status?(e.message||'That did not work. Try again.'):'We could not reach Linds. Check your connection and try again.';
+const ldSignHTML=(title,lead)=>{ const up=LA.mode==='up'; return `<form class="panel ldsign" id="ldSign" novalidate><h3>${up?'Create your account':title}</h3><p class="muted">${lead}</p>
+  <label class="f" for="ld-email">Email<input type="email" id="ld-email" autocomplete="email" value="${esc(LA.email)}" required></label>
+  <label class="f" for="ld-pass">Password${up?' (at least 8 characters)':''}<input type="password" id="ld-pass" autocomplete="${up?'new-password':'current-password'}" required></label>
+  <div role="alert">${LA.err?`<p class="err">${esc(LA.err)}</p>`:''}${LA.ok?`<p class="ok">${esc(LA.ok)}</p>`:''}</div><button class="btn red" type="submit">${up?'Create account':'Sign in'}</button>
+  <button class="flink ldswap" type="button" id="ldSwap">${up?'I already have an account':'Create an account'}</button></form>`; };
+function wireSign(){ const f=$('ldSign'); if(!f) return; $('ldSwap').onclick=()=>{ LA={mode:LA.mode==='up'?'in':'up',email:$('ld-email').value.trim(),err:'',ok:''}; ldRedraw(); };
+  f.onsubmit=async e=>{ e.preventDefault(); const email=$('ld-email').value.trim(), password=$('ld-pass').value; LA.email=email; LA.err=LA.ok='';
+    if(!validEmail(email)) LA.err='Enter a valid email address.'; else if(LA.mode==='up'&&password.length<8) LA.err='Use at least 8 characters for your password.'; if(LA.err) return ldRedraw();
+    const b=f.querySelector('[type=submit]'); b.disabled=true; b.textContent='One moment…';
+    try{ const j=await ldAuth(LA.mode==='up'?'signup':'token?grant_type=password',{email,password});
+      if(!j.access_token){ LA={mode:'in',email,err:'',ok:'Your account is ready. Open the confirmation email we sent you, then sign in.'}; return ldRedraw(); }
+      ldKeep(j); LA={mode:'in',email:'',err:'',ok:''}; await ldMe(); await ldTeam(); route(true); toast('Welcome'); }
+    catch(x){ LA.err=ldSay(x); ldRedraw(); } }; }
+function ldRedraw(){ if(CUR==='admin') $('main').innerHTML=pageAdmin(), refreshAdmin(), wireSign(); else { const b=$('listBox'); if(b){ b.innerHTML=listingsHTML(); wireListings(); } } }
+function ldSignOut(){ ldKeep(null); LD.team=false; LD.vendor=null; LD.mine=[]; CAN_ADMIN=false; INBOX_SHARED=[]; LST_SHARED=[]; INST_SHARED=[]; VEND_SHARED=[]; LD.teamList=[]; RCOLS.forEach(c=>RC[c]={}); DIRTY=false; DRAFT=noLive(clone(CFG)); route(true); toast('Signed out'); }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-ldout]')) ldSignOut(); });
+
+/* ----- Vendor's own store and website ----- */
+const VCOL=['#141210','#7E6139','#11643A','#1F5F99','#7A2E3A','#5B3A86','#B4501E','#0F6B6B'];
+const siteUrl=k=>(/(^|\.)lindsutils\.com$|\.vercel\.app$|^localhost$|^127\./.test(location.hostname)?location.origin:'https://www.lindsutils.com')+'/shop/'+k;
+const waDigits=v=>{ let d=String(v||'').replace(/\D/g,''); if(/^0\d{10}$/.test(d)) d='234'+d.slice(1); return d; };
+const toSlug=n=>(slugify(String(n).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and '))||'').replace(/^-+|-+$/g,'').slice(0,50).replace(/-+$/,'');
+let VTAB='products', VF=null;
+const vfNew=()=>({name:'',slug:'',contact:'',tagline:'',about:'',town:'',hours:'',whatsapp:'',colour:VCOL[0],logo:'',banner:'',...(LD.vendor||{})});
+function vendorDesk(){
+  if(!LD.ready) return '<div class="panel"><p class="muted">Opening your store…</p></div>';
+  if(!LD.s) return `<div class="two">${ldSignHTML('Sign in to your store','Your products, your store page and your website are all in one place.')}<div class="panel"><h3>What you get</h3><ul class="ldlist"><li>A store on LindsMarket with everything you sell on one page</li><li>Your own website address, in your colours, with your logo and banner</li><li>A basket and checkout your customers can use on any phone</li><li>Delivery with the Linds fleet, or your own</li></ul></div></div>`;
+  const v=LD.vendor, live=v&&LD.sites[v.slug], n=LD.mine.filter(x=>x.status==='approved').length;
+  const bar=`<div class="ldbar"><span>${v?`<b>${esc(v.name)}</b> · `:''}${esc(LD.s.email)}</span><button class="btn soft small" type="button" data-ldout>Sign out</button></div>`;
+  if(!v) return bar+siteForm(true);
+  return bar+`<div class="filters"><div class="frow" role="group" aria-label="Your store">${[['products','Products'],['site','Store and website']].map(t=>`<button class="chip" type="button" data-vtab="${t[0]}" aria-pressed="${VTAB===t[0]}">${t[1]}</button>`).join('')}</div></div>
+  <div class="panel ldlink"><div><b>${live?'Your website is live':v.blocked?'Your store is paused':'Your website address'}</b><span class="mini">${live?`${n} product${n===1?'':'s'} on show`:v.blocked?'Please contact Linds to reopen it.':'It opens to customers as soon as your first product is approved.'}</span><code>${esc(siteUrl(v.slug).replace(/^https?:\/\//,''))}</code></div>
+    <div class="cta">${live?`<a class="btn red small" href="${esc(siteUrl(v.slug))}" target="_blank" rel="noopener">Open website</a><a class="btn soft small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Visit '+v.name+': '+siteUrl(v.slug))}">Share on WhatsApp</a>`:''}<button class="btn soft small" type="button" data-copy="${esc(siteUrl(v.slug))}">Copy address</button></div></div>
+  ${VTAB==='site'?siteForm(false):lstPanelHTML()}`; }
+function siteForm(first){ VF=VF||vfNew(); const f=VF;
+  return `<div class="two"><form class="panel" id="siteForm" novalidate><h3>${first?'Open your store':'Your store and website'}</h3>
+  <div class="fgrid"><label class="f" for="vf-name">Business name<input type="text" id="vf-name" maxlength="60" value="${esc(f.name)}" required></label>
+  <label class="f" for="vf-contact">Phone or email for Linds<input type="text" id="vf-contact" maxlength="120" value="${esc(f.contact)}" required><span class="mini">Only the Linds team sees this.</span></label>
+  <label class="f wide" for="vf-slug">Website address<span class="ldaddr"><span>${esc(siteUrl('').replace(/^https?:\/\//,''))}</span><input type="text" id="vf-slug" maxlength="50" value="${esc(f.slug)}" autocapitalize="off" spellcheck="false" required></span>${first?'':'<span class="mini">If you change it, links you have already shared will stop working.</span>'}</label>
+  <label class="f wide" for="vf-tagline">Your line under the name<input type="text" id="vf-tagline" maxlength="90" value="${esc(f.tagline)}" placeholder="e.g. Solar and batteries, fitted right the first time"></label>
+  <label class="f wide" for="vf-about">About your business<textarea id="vf-about" maxlength="900">${esc(f.about)}</textarea></label>
+  <label class="f" for="vf-town">Town or area<input type="text" id="vf-town" maxlength="80" value="${esc(f.town)}"></label>
+  <label class="f" for="vf-hours">Opening hours<input type="text" id="vf-hours" maxlength="80" value="${esc(f.hours)}"></label>
+  <label class="f wide" for="vf-whatsapp">WhatsApp number for customers (optional)<input type="tel" id="vf-whatsapp" maxlength="20" value="${esc(f.whatsapp?'+'+String(f.whatsapp).replace(/^\+/,''):'')}"><span class="mini">Customers see this on your website. Leave it empty to keep it private.</span></label></div>
+  <fieldset class="ldcol"><legend class="mini">Your colour</legend>${VCOL.map(c=>`<button type="button" data-vcol="${c}" aria-label="Colour ${c}" aria-pressed="${c.toLowerCase()===f.colour.toLowerCase()}" style="background:${c}"></button>`).join('')}<label class="ldpick">Other<input type="color" id="vf-colour" value="${esc(f.colour)}"></label></fieldset>
+  <div class="cta">${[['logo','logo'],['banner','banner photo']].map(x=>`<label class="btn soft small filebtn" for="vf-${x[0]}">${f[x[0]]?'Change':'Add'} ${x[1]}<input type="file" id="vf-${x[0]}" accept="image/*"></label>${f[x[0]]?`<button class="btn soft small" type="button" data-vclear="${x[0]}">Remove ${x[1]}</button>`:''}`).join('')}</div>
+  <div id="vf-err" role="alert"></div><button class="btn red" type="submit">${first?'Open my store':'Save changes'}</button></form>
+  <div class="panel"><h3>How it looks</h3><div class="ldprev" id="vfPrev">${sitePrev()}</div></div></div>`; }
+const ldInk=c=>{ const n=parseInt(String(c).slice(1),16), l=[n>>16,n>>8&255,n&255].map(x=>{ x/=255; return x<=.03928?x/12.92:((x+.055)/1.055)**2.4; }); return .2126*l[0]+.7152*l[1]+.0722*l[2]>.36?'#141210':'#FFFFFF'; };
+const sitePrev=()=>{ const f=VF; return `<div class="vshead" style="--vc:${esc(f.colour)};--vci:${ldInk(f.colour)}"><b class="vsbrand">${f.logo?`<img src="${esc(f.logo)}" alt="">`:vMark(f.name||'Your store',34)}<span>${esc(f.name||'Your business name')}</span></b></div>${siteHero({...f,name:f.name||'Your business name'},'')}`; };
+function vfRead(){ ['name','contact','tagline','about','town','hours'].forEach(k=>{ if($('vf-'+k)) VF[k]=$('vf-'+k).value; }); VF.slug=$('vf-slug').value.toLowerCase(); VF.whatsapp=waDigits($('vf-whatsapp').value); }
+function wireDesk(){ const box=$('listBox'), re=()=>{ box.innerHTML=listingsHTML(); wireListings(); }; wireSign();
+  box.querySelectorAll('[data-vtab]').forEach(b=>b.onclick=()=>{ VTAB=b.dataset.vtab; VF=null; re(); });
+  const f=$('siteForm'); if(!f) return; let touched=!!LD.vendor||!!VF.slug; const prev=()=>{ vfRead(); $('vfPrev').innerHTML=sitePrev(); };
+  f.oninput=e=>{ if(e.target.type==='file') return; if(e.target.id==='vf-slug') touched=true; if(e.target.id==='vf-name'&&!touched) $('vf-slug').value=toSlug(e.target.value); if(e.target.id==='vf-colour'){ VF.colour=e.target.value; f.querySelectorAll('[data-vcol]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vcol.toLowerCase()===VF.colour.toLowerCase())); } prev(); };
+  f.querySelectorAll('[data-vcol]').forEach(b=>b.onclick=()=>{ vfRead(); VF.colour=b.dataset.vcol; re(); });
+  f.querySelectorAll('[data-vclear]').forEach(b=>b.onclick=()=>{ vfRead(); VF[b.dataset.vclear]=''; re(); });
+  ['logo','banner'].forEach(k=>$('vf-'+k).onchange=async e=>{ const file=e.target.files[0]; if(!file) return; try{ const u=await shrinkImg(file,k==='logo'?320:1500,.78); vfRead(); VF[k]=u; re(); }catch(x){ toast('That file is not an image we can read. Try a JPG or PNG.'); } });
+  f.onsubmit=async e=>{ e.preventDefault(); vfRead(); const say=m=>$('vf-err').innerHTML=`<p class="err">${esc(m)}</p>`; VF.name=VF.name.trim(); VF.contact=VF.contact.trim();
+    if(VF.name.length<2) return say('Enter your business name.'); if(VF.contact.length<5) return say('Enter a phone number or email so Linds can reach you.');
+    const slug=toSlug(VF.slug); if(slug.length<3) return say('Choose a website address with at least three letters or numbers.'); if(/^(linds|admin)|^(store|shop|www)$/.test(slug)||vendorsAll().some(v=>v.key===slug&&!(LD.vendor&&LD.vendor.slug===slug))) return say('That website address is taken. Try another.');
+    if(VF.whatsapp&&(VF.whatsapp.length<10||VF.whatsapp.length>15)) return say('Check the WhatsApp number, or leave it empty.');
+    const b=f.querySelector('[type=submit]'); b.disabled=true; b.textContent='Saving…';
+    try{ VF.logo=await up1(VF.logo); VF.banner=await up1(VF.banner);
+      const row={}; ['name','contact','tagline','about','town','hours','whatsapp','colour','logo','banner'].forEach(k=>row[k]=VF[k]); row.slug=slug;
+      if(LD.vendor) await ldSet('vendors','user_id=eq.'+LD.s.id,row); else await ldAdd('vendors',{...row,user_id:LD.s.id});
+      const first=!LD.vendor; await ldPublic(); await ldMe(); VF=null; if(first) VTAB='products'; route(true); toast(first?'Your store is ready. Add your first product.':'Saved'); }
+    catch(x){ say(x.status===409?'That website address is taken. Try another.':'Your changes were not saved. '+(x.status?'Check the details and try again.':'Check your connection and try again.')); b.disabled=false; b.textContent=LD.vendor?'Save changes':'Open my store'; } }; }
+const up1=async u=>/^data:/.test(u)?ldPhoto(u):(u||'');
+
+/* A vendor's website: the store on its own address, /shop/<name>, in the vendor's colours */
+const SITE=(/^\/shop\/([a-z0-9-]+)\/?$/.exec(location.pathname.toLowerCase())||[])[1]||'';
+const siteOf=k=>{ const s=LD.sites[k], v=vendorOf(k); if(!s&&!v) return null; const o={slug:k,name:v?v.name:s.name,tagline:'',about:'',town:'',hours:'',whatsapp:'',colour:VCOL[0],logo:'',banner:'',...(s||{})}; o.logo=okImg(o.logo); o.banner=okImg(o.banner); if(!/^#[0-9a-f]{6}$/i.test(o.colour)) o.colour=VCOL[0]; return o; };
+const waLink=(s,t)=>`https://wa.me/${esc(String(s.whatsapp).replace(/\D/g,''))}?text=${encodeURIComponent(t)}`;
+const siteHero=(s,cta)=>`<section class="vshero${s.banner?' pic':''}" style="--vc:${esc(s.colour)};--vci:${ldInk(s.colour)}${s.banner?`;background-image:linear-gradient(rgba(15,14,12,.58),rgba(15,14,12,.58)),url('${esc(s.banner)}')`:''}"><div class="wrap"><h1>${esc(s.name)}</h1>${s.tagline?`<p>${esc(s.tagline)}</p>`:''}${cta}</div></section>`;
+function pageSite(k){ const s=siteOf(k); if(!s) return LD.on&&!LD.ready?'<section class="s"><div class="wrap"><p class="muted">Opening the store…</p></div></section>':pageVendor(k); const v=vendorOf(k)||{items:[]};
+  if(VS.k!==k) VS={k,q:'',cat:''}; const cats=[...new Set(v.items.map(p=>p.cat))], url=siteUrl(k);
+  return siteHero(s,`<div class="cta"><a class="btn vsmain" href="#vendor-products" data-scroll="vendor-products">Shop now</a>${s.whatsapp?`<a class="btn vsline" target="_blank" rel="noopener" href="${waLink(s,'Hello '+s.name+', I am on your website and would like to ask about a product.')}">Chat on WhatsApp</a>`:''}</div>`)+
+  `<section class="s" id="vendor-products"><div class="wrap"><div class="shead"><h2>Our products</h2></div><div class="filters">${v.items.length>6?`<input type="search" class="vsearch" id="vsQ" value="${esc(VS.q)}" placeholder="What are you looking for?" aria-label="Search this store">`:''}${cats.length>1?'<div class="frow" id="vsCats" role="group" aria-label="Product groups"></div>':''}</div><div class="grid4" id="vprods"></div></div></section>
+  ${s.about||s.town||s.hours?`<section class="s" id="vs-about"><div class="wrap vsabout"><div><h2>About ${esc(s.name)}</h2>${s.about?s.about.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join(''):''}</div>${s.town||s.hours?`<div class="panel">${s.town?`<p><b>Find us</b><br>${esc(s.town)}</p>`:''}${s.hours?`<p><b>Open</b><br>${esc(s.hours)}</p>`:''}</div>`:''}</div></section>`:''}
+  <section class="s"><div class="wrap"><div class="cta"><a class="btn soft" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Visit '+s.name+': '+url)}">Tell a friend on WhatsApp</a><button class="btn soft" type="button" data-copy="${esc(url)}">Copy address</button></div></div></section>`; }
+function dressSite(){ const s=SITE&&siteOf(SITE); document.body.classList.toggle('vsite',!!SITE); if(!SITE) return; const c=s?s.colour:VCOL[0]; document.body.style.setProperty('--vc',c); document.body.style.setProperty('--vci',ldInk(c));
+  let h=$('vsHead'); if(!h){ h=document.createElement('header'); h.id='vsHead'; h.className='vshead'; document.querySelector('header.top').after(h); const f=document.createElement('footer'); f.id='vsFoot'; f.className='vsfoot'; $('main').after(f); }
+  if(!s){ h.innerHTML=''; $('vsFoot').innerHTML=''; return; } const n=$('cartcount').textContent;
+  h.innerHTML=`<div class="wrap"><a class="vsbrand" href="#home">${s.logo?`<img src="${esc(s.logo)}" alt="">`:vMark(s.name,38)}<span>${esc(s.name)}</span></a><nav aria-label="Store"><a href="#vendor-products" data-sitego="vendor-products">Products</a>${s.about||s.town||s.hours?'<a href="#vs-about" data-sitego="vs-about">About</a>':''}</nav><button class="cartbtn" type="button" id="vsCart" aria-label="Open basket">Basket <i>${n}</i></button></div>`;
+  $('vsCart').onclick=()=>openCart(true);
+  h.querySelectorAll('[data-sitego]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const go=()=>{ const el=$(a.dataset.sitego); if(el) el.scrollIntoView({behavior:'smooth'}); }; if(CUR!=='home'){ location.hash='home'; setTimeout(go,80); } else go(); });
+  $('vsFoot').innerHTML=`<div class="wrap"><b>${esc(s.name)}</b><span>Orders and delivery by <a href="/#store">LindsMarket</a> · <a href="/#terms">Terms</a> · <a href="/#privacy">Privacy</a></span></div>`; }
+
 let DB=null, USER=null, UID=null, CAN_ADMIN=false, SHARED=false, INBOX_SHARED=[], DIRTY=false, DRAFT=clone(CFG);
 (async()=>{
+  if(LD.on) return ldStart();
   if(!window.claude || !claude.use) return;
   try{ DB = await claude.use('db'); USER = await claude.use('user'); }catch(e){}
   if(USER){ try{ UID = await USER.id(); CAN_ADMIN = await USER.canEdit(); }catch(e){} }
@@ -2956,8 +3124,9 @@ let DB=null, USER=null, UID=null, CAN_ADMIN=false, SHARED=false, INBOX_SHARED=[]
   await loadMyListings(); const lb=$('listBox'); if(lb){ lb.innerHTML=listingsHTML(); wireListings(); }
   refreshAdmin();
 })();
-async function submitEntry(type, fields){
+async function submitEntry(type, fields, strict){
   const entry = {ref:mkRef(), type, page:(location.hash||'#homes').slice(1), fields, at:new Date().toISOString(), status:'new'};
+  if(LD.on){ const row={ref:entry.ref,type,page:(SITE?'shop/'+SITE+' ':'')+entry.page,fields}; try{ await ldAdd('entries',row); }catch(e){ entry.failed=true; if(!strict){ const q=lsGet('linds-tosend',[]); q.push(row); lsSet('linds-tosend',q.slice(-50)); } } return entry; }
   let shared=false;
   if(DB && UID){
     try{ const ref=DB.doc('inbox/'+UID); const snap=await ref.get(); const items=snap.exists?[...(snap.data().items||[])]:[]; items.push(entry); await ref.set({items, updatedAt:entry.at}); shared=true; }catch(e){}
@@ -2965,20 +3134,26 @@ async function submitEntry(type, fields){
   if(!shared){ const local=lsGet('linds-inbox',[]); local.push(entry); lsSet('linds-inbox',local); }
   return entry;
 }
+/* Anything that could not be sent goes again when the connection is back */
+let ldFlushing=false;
+async function ldFlush(){ if(!LD.on||ldFlushing) return; ldFlushing=true; try{ let q; while((q=lsGet('linds-tosend',[])).length){ await ldAdd('entries',q[0]); lsSet('linds-tosend',lsGet('linds-tosend',[]).slice(1)); } }catch(e){} ldFlushing=false; }
+window.addEventListener('online',ldFlush); setTimeout(ldFlush,4000);
 /* ----- Institution registrations: exam bodies, schools and associations apply, Linds reviews, approved ones go live on Pay Bills ----- */
 const INST_TYPES=[['exam','Exam or examination body','edu'],['school','School, college or university','edu'],['assoc','Professional body or association','dues'],['other','Other membership body (alumni, trade, union)','dues']];
 const instType = k => INST_TYPES.find(t=>t[0]===k)||INST_TYPES[0];
 let INST_SHARED=[], MY_INST=[], INST_NOTE={};
 async function loadMyInst(){ if(DB&&UID){ try{ const sn=await DB.doc('instapps/'+UID).get(); MY_INST=sn.exists?(sn.data().items||[]):[]; }catch(e){} } }
 const myInst = () => (DB&&UID) ? MY_INST : lsGet('linds-instapps',[]);
-const allInst = () => [...INST_SHARED, ...lsGet('linds-instapps',[]).map(it=>({...it,_local:true}))].sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+const allInst = () => LD.on ? INST_SHARED : [...INST_SHARED, ...lsGet('linds-instapps',[]).map(it=>({...it,_local:true}))].sort((a,b)=>String(b.at).localeCompare(String(a.at)));
 async function saveInst(item){
+  if(LD.on){ try{ await ldAdd('institutions',{id:item.id,data:item}); }catch(e){ return false; } }
   if(DB&&UID){ try{ const ref=DB.doc('instapps/'+UID), sn=await ref.get(), items=sn.exists?[...(sn.data().items||[])]:[]; items.push(item); await ref.set({items, updatedAt:item.at}); MY_INST=items; return true; }catch(e){} }
   const l=lsGet('linds-instapps',[]); l.push(item); try{ localStorage.setItem('linds-instapps', JSON.stringify(l)); return true; }catch(e){ return false; }
 }
 async function setInstStatus(it, status, note, extra){
   const upd = x => { x.status=status; if(note!=null) x.note=note; x.reviewedAt=new Date().toISOString(); (x.log=x.log||[]).push({at:x.reviewedAt, status, note:note||''}); Object.assign(x, extra||{}); };
   if(it._local){ const l=lsGet('linds-instapps',[]); const x=l.find(y=>y.id===it.id); if(x) upd(x); lsSet('linds-instapps',l); return; }
+  if(LD.on){ try{ const x=INST_SHARED.find(y=>y.id===it.id), d={...x}; delete d._doc; d.log=[...(d.log||[])]; upd(d); await ldSet('institutions','id=eq.'+encodeURIComponent(it._doc),{data:d,status}); Object.assign(x,d); }catch(e){ toast('Could not update that registration. Try again.'); } return; }
   try{ const ref=DB.doc('instapps/'+it._doc), sn=await ref.get(), items=[...(sn.data().items||[])]; const x=items.find(y=>y.id===it.id); if(x) upd(x); await ref.update({items}); }catch(e){ toast('Could not update that registration. Try again.'); }
 }
 const instPill = st => st==='approved'?pill('Approved · live','good'):st==='declined'?pill('Declined','bad'):st==='suspended'?pill('Suspended','bad'):st==='info'?pill('More information needed','warn'):pill('Waiting for review','warn');
@@ -3072,25 +3247,29 @@ function bindInstAdmin(){
 /* ----- Vendor/OEM product listings: vendors submit, Linds reviews, approved items join the store ----- */
 let LST_SHARED=[], MY_LST=[];
 async function loadMyListings(){ if(DB&&UID){ try{ const sn=await DB.doc('listings/'+UID).get(); MY_LST=sn.exists?(sn.data().items||[]):[]; }catch(e){} } }
-const myListings = () => (DB&&UID) ? MY_LST : lsGet('linds-listings',[]);
-const allListings = () => [...LST_SHARED, ...lsGet('linds-listings',[]).map((it,i)=>({...it,_local:i}))].sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+const myListings = () => LD.on ? LD.mine : (DB&&UID) ? MY_LST : lsGet('linds-listings',[]);
+const allListings = () => LD.on ? LST_SHARED : [...LST_SHARED, ...lsGet('linds-listings',[]).map((it,i)=>({...it,_local:i}))].sort((a,b)=>String(b.at).localeCompare(String(a.at)));
 async function saveListing(item){
+  if(LD.on){ try{ const imgs=[]; for(const u of item.imgs) imgs.push(await ldPhoto(u)); await ldAdd('listings',{vendor_id:LD.s.id,name:item.name,cat:item.cat,country:item.country,cur:item.cur,price:item.price,imgs,stock:item.stock,delivery:item.delivery,descr:item.desc,buyers:item.buyers}); await ldMe(); return true; }catch(e){ return false; } }
   if(DB&&UID){ try{ const ref=DB.doc('listings/'+UID), sn=await ref.get(), items=sn.exists?[...(sn.data().items||[])]:[]; items.push(item); await ref.set({items, updatedAt:item.at}); MY_LST=items; return true; }catch(e){} }
   const l=lsGet('linds-listings',[]); l.push(item); try{ localStorage.setItem('linds-listings', JSON.stringify(l)); return true; }catch(e){ return false; }
 }
 async function removeMyListing(id){
+  if(LD.on){ try{ await ldDel('listings','id=eq.'+id); await ldRefresh(); }catch(e){ toast('Could not remove that listing. Try again.'); } return; }
   if(DB&&UID){ try{ const ref=DB.doc('listings/'+UID), sn=await ref.get(), items=(sn.exists?(sn.data().items||[]):[]).filter(x=>x.id!==id); await ref.set({items, updatedAt:new Date().toISOString()}); MY_LST=items; }catch(e){ toast('Could not remove that listing. Try again.'); } return; }
   lsSet('linds-listings', lsGet('linds-listings',[]).filter(x=>x.id!==id));
 }
 async function setListingStatus(it, status, note){
+  if(LD.on){ try{ await ldSet('listings','id=eq.'+it._doc,{status,note:note||'',reviewed_at:new Date().toISOString()}); await ldPublic(); await ldTeam(); renderFooter(); return true; }catch(e){ toast('Could not update that listing. Try again.'); return false; } }
   if(it._local!=null){ const l=lsGet('linds-listings',[]); const x=l.find(y=>y.id===it.id); if(x){ x.status=status; x.note=note||''; x.reviewedAt=new Date().toISOString(); } lsSet('linds-listings',l); return; }
   try{ const ref=DB.doc('listings/'+it._doc), sn=await ref.get(), items=[...(sn.data().items||[])]; const x=items.find(y=>y.id===it.id); if(x){ x.status=status; x.note=note||''; x.reviewedAt=new Date().toISOString(); } await ref.update({items}); }catch(e){ toast('Could not update that listing. Try again.'); }
 }
 const lstPill = st => st==='approved'?pill('Live in store','good'):st==='rejected'?pill('Not approved','bad'):st==='removed'?pill('Taken down'):pill('Waiting for review','warn');
-function listingsHTML(){
+function listingsHTML(){ return LD.on ? vendorDesk() : lstPanelHTML(); }
+function lstPanelHTML(){
   const mine=myListings().slice().reverse();
   return `<div class="two"><form class="panel" id="listForm" novalidate><h3>List a product</h3>
-    <div class="fgrid"><label class="f" for="ls-merchant">Business name<input type="text" id="ls-merchant" required></label><label class="f" for="ls-contact">Phone or email<input type="text" id="ls-contact" required></label>
+    <div class="fgrid">${LD.on?'':`<label class="f" for="ls-merchant">Business name<input type="text" id="ls-merchant" required></label><label class="f" for="ls-contact">Phone or email<input type="text" id="ls-contact" required></label>`}
     <label class="f wide" for="ls-name">Product name<input type="text" id="ls-name" maxlength="70" required placeholder="e.g. 12.5kg gas cylinder with regulator"></label>
     <label class="f" for="ls-cat">Category<select id="ls-cat">${CATS.slice(1).filter(c=>c[0]!=='eng').map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></label>
     <label class="f" for="ls-country">Country the product ships from<select id="ls-country">${COUNTRIES.map(c=>`<option value="${c[0]}" ${c[0]==='NG'?'selected':''}>${esc(c[1])}</option>`).join('')}</select></label>
@@ -3108,12 +3287,15 @@ function listingsHTML(){
     <div id="ls-err"></div><button class="btn red" type="submit">Submit for review</button>
     <p class="mini">Linds checks each listing for accuracy and safety before it goes live, usually within one working day. Prices include VAT where it applies. Linds takes a ${CFG.econ.storeMargin}% example commission on each sale, to be confirmed in your vendor agreement.</p></form>
   <div class="panel"><div class="rowh"><h3>Your listings</h3><span class="mini">${mine.length} submitted</span></div>
-    ${mine.length?`<div class="tbl"><table><thead><tr><th>Product</th><th class="r">Price</th><th>State</th><th></th></tr></thead><tbody>${mine.map(l=>`<tr><td><b>${esc(l.name)}</b><span class="sub">${esc((CATS.find(c=>c[0]===l.cat)||['',''])[1])} · ${esc(countryName(l.country))} · ${fmtD(l.at)}${l.note?' · '+esc(l.note):''}</span>${imgStrip(l.imgs)}</td><td class="r">${lstPrice(l)}</td><td>${lstPill(l.status)}</td><td class="acts">${l.status==='approved'?`<a class="btn soft small" href="#products">View</a>`:`<button class="btn soft small" type="button" data-unlist="${esc(l.id)}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>`
+    ${mine.length?`<div class="tbl"><table><thead><tr><th>Product</th><th class="r">Price</th><th>State</th><th></th></tr></thead><tbody>${mine.map(l=>`<tr><td><b>${esc(l.name)}</b><span class="sub">${esc((CATS.find(c=>c[0]===l.cat)||['',''])[1])} · ${esc(countryName(l.country))} · ${fmtD(l.at)}${l.note?' · '+esc(l.note):''}</span>${imgStrip(l.imgs)}</td><td class="r">${lstPrice(l)}</td><td>${lstPill(l.status)}</td><td class="acts">${LD.on?`<button class="btn soft small" type="button" data-ledit="${esc(l.id)}">Price and stock</button> `:''}${l.status==='approved'&&!LD.on?`<a class="btn soft small" href="#products">View</a>`:`<button class="btn soft small" type="button" data-unlist="${esc(l.id)}">Remove</button>`}</td></tr>${LD.on?`<tr id="le-${esc(l.id)}" hidden><td colspan="4"><form class="ledit" data-lform="${esc(l.id)}"><label class="f">Price in ${esc(l.cur)}<input type="number" name="price" min="0" step="0.01" value="${l.price??''}"></label><label class="f">Units in stock<input type="number" name="stock" min="0" step="1" value="${l.stock??''}"></label><button class="btn red small" type="submit">Save</button></form></td></tr>`:''}`).join('')}</tbody></table></div>`
       :'<p class="muted">Nothing listed yet. Your products show here with their review status.</p>'}
     <p class="mini">${SHARED?'Your listings are saved to your Linds vendor account.':'Preview mode: listings are saved in this browser, and the Linds team reviews them in the Admin portal.'}</p></div></div>`;
 }
 function wireListings(){
-  const box=$('listBox'); if(!box) return;
+  const box=$('listBox'); if(!box) return; if(LD.on) wireDesk();
+  box.querySelectorAll('[data-ledit]').forEach(b=>b.onclick=()=>{ const r=$('le-'+b.dataset.ledit); r.hidden=!r.hidden; if(!r.hidden) r.querySelector('input').focus(); });
+  box.querySelectorAll('[data-lform]').forEach(f=>f.onsubmit=async e=>{ e.preventDefault(); const p=f.price.value, s=f.stock.value; if(p!==''&&!(+p>0)) return toast('Enter a price above zero, or leave it empty to sell on quotation.'); const b=f.querySelector('button'); b.disabled=true;
+    try{ await ldSet('listings','id=eq.'+f.dataset.lform,{price:p===''?null:+p,stock:s===''?null:Math.round(+s)}); await ldRefresh(); toast('Saved'); }catch(x){ b.disabled=false; toast('That was not saved. Try again.'); } });
   box.querySelectorAll('[data-unlist]').forEach(b=>b.onclick=async()=>{ await removeMyListing(b.dataset.unlist); box.innerHTML=listingsHTML(); wireListings(); toast('Listing removed'); });
   const f=$('listForm'); if(!f) return;
   LST_IMGS=[]; drawLstImgs(); lstFx();
@@ -3124,13 +3306,14 @@ function wireListings(){
     if(skipped) toast(`Up to ${LST_MAXIMG} photos per listing.`); drawLstImgs(); };
   f.onsubmit=async e=>{ e.preventDefault(); const v=id=>$(id).value.trim(), err=$('ls-err');
     const buyers=BUYERS.slice(1).map(b=>b[0]).filter(k=>$('ls-b-'+k).checked), pr=v('ls-price');
-    if(v('ls-merchant').length<2||v('ls-contact').length<5) return err.innerHTML='<p class="err">Enter your business name and a phone number or email.</p>';
+    if(!LD.on&&(v('ls-merchant').length<2||v('ls-contact').length<5)) return err.innerHTML='<p class="err">Enter your business name and a phone number or email.</p>';
     if(v('ls-name').length<3) return err.innerHTML='<p class="err">Enter the product name.</p>';
     if(pr!=='' && !(+pr>0)) return err.innerHTML='<p class="err">Enter a price above zero, or leave it empty to sell on quotation.</p>';
     if(LST_IMGS.length<LST_MINIMG){ $('ls-imgup').classList.add('need'); return err.innerHTML=`<p class="err">Add at least ${LST_MINIMG} photos of the product.</p>`; }
     if(!buyers.length) return err.innerHTML='<p class="err">Choose at least one type of customer.</p>';
-    const item={id:rid('LST-'), at:new Date().toISOString(), merchant:v('ls-merchant'), contact:v('ls-contact'), name:v('ls-name'), cat:v('ls-cat'), country:v('ls-country'), cur:v('ls-cur'), price:pr===''?null:+pr, imgs:LST_IMGS.slice(), stock:v('ls-stock')===''?null:+v('ls-stock'), delivery:v('ls-del'), desc:v('ls-desc'), buyers, status:'pending'};
-    const ok=await saveListing(item); if(!ok) return err.innerHTML='<p class="err">That listing could not be saved. The photos may be too large: try fewer or smaller photos.</p>';
+    const item={id:rid('LST-'), at:new Date().toISOString(), merchant:LD.on?LD.vendor.name:v('ls-merchant'), contact:LD.on?'':v('ls-contact'), name:v('ls-name'), cat:v('ls-cat'), country:v('ls-country'), cur:v('ls-cur'), price:pr===''?null:+pr, imgs:LST_IMGS.slice(), stock:v('ls-stock')===''?null:+v('ls-stock'), delivery:v('ls-del'), desc:v('ls-desc'), buyers, status:'pending'};
+    const sb=f.querySelector('[type=submit]'); sb.disabled=true; if(LD.on) sb.textContent='Sending photos…';
+    const ok=await saveListing(item); if(!ok){ sb.disabled=false; sb.textContent='Submit for review'; return err.innerHTML=`<p class="err">${LD.on?'That listing was not saved. Check your connection and try again.':'That listing could not be saved. The photos may be too large: try fewer or smaller photos.'}</p>`; }
     toast('Submitted. The Linds team will review it.'); box.innerHTML=listingsHTML(); wireListings(); };
 }
 /* ----- Listing helpers: countries, currency, photos ----- */
@@ -3152,7 +3335,8 @@ function drawLstImgs(){ const t=$('ls-thumbs'); if(!t) return;
   t.querySelectorAll('[data-rmimg]').forEach(b=>b.onclick=()=>{ LST_IMGS.splice(+b.dataset.rmimg,1); drawLstImgs(); }); }
 function shrinkImg(file,max=720,q=0.72){ return new Promise((res,rej)=>{ if(!/^image\//.test(file.type)) return rej(new Error('type'));
   const fr=new FileReader(); fr.onerror=rej; fr.onload=()=>{ const im=new Image(); im.onerror=rej; im.onload=()=>{ const sc=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*sc)); c.height=Math.max(1,Math.round(im.height*sc)); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',q)); }; im.src=fr.result; }; fr.readAsDataURL(file); }); }
-function approveListing(it){
+async function approveListing(it){
+  if(LD.on){ if(await setListingStatus(it,'approved')){ refreshAdmin(); toast('Approved. It is in the store now.'); } return; }
   const id='m'+String(it.id).replace(/\W/g,'');
   if(!DRAFT.products.find(x=>x.id===id)) DRAFT.products.push({id, cat:it.cat, name:it.name, price:it.price==null?null:(!it.cur||it.cur==='NGN'?it.price:toNGN(it.price,it.cur)), listPrice:it.price, listCur:it.cur||'NGN', country:it.country||'NG', imgs:(it.imgs||[]).slice(0,LST_MAXIMG), buyers:it.buyers||['home'], active:true, merchant:it.merchant, desc:it.desc||'', listing:it.id});
   DIRTY=true; setListingStatus(it,'approved'); refreshAdmin(); toast('Approved. Press Publish changes to put it in the store.');
@@ -3160,10 +3344,14 @@ function approveListing(it){
 function allInbox(){ const local=lsGet('linds-inbox',[]).map((it,i)=>({...it,_local:i})); return [...INBOX_SHARED, ...local].sort((a,b)=>String(b.at).localeCompare(String(a.at))); }
 async function toggleHandled(it){
   const next = it.status==='handled' ? 'new' : 'handled';
+  if(LD.on&&it._local==null){ try{ await ldSet('entries','id=eq.'+it._doc,{status:next}); const x=INBOX_SHARED.find(y=>y._doc===it._doc); if(x) x.status=next; refreshAdmin(); }catch(e){ toast('Could not update that enquiry. Try again.'); } return; }
   if(it._local!=null){ const l=lsGet('linds-inbox',[]); if(l[it._local]) l[it._local].status=next; lsSet('linds-inbox',l); refreshAdmin(); return; }
   try{ const ref=DB.doc('inbox/'+it._doc); const snap=await ref.get(); const items=[...(snap.data().items||[])]; if(items[it._i]) items[it._i]={...items[it._i],status:next}; await ref.update({items}); }catch(e){ toast('Could not update that enquiry. Try again.'); }
 }
 async function publishSettings(){
+  if(LD.on){ if(!LD.team) return toast('Sign in as a Linds team member to publish.'); if(LD.stale) return toast('The latest settings have not loaded. Refresh the page before you publish.');
+    const c=noLive(clone(DRAFT)); try{ await ldPut('site_config',{id:'main',cfg:c,updated_at:new Date().toISOString()}); }catch(e){ return toast('Not published. Your changes are still here, so check your connection and try again.'); }
+    LD.hasCfg=true; CFG=withLive(clone(c)); DIRTY=false; route(true); return toast('Published. Every visitor now sees these settings.'); }
   CFG = clone(DRAFT); DIRTY=false;
   if(DB && CAN_ADMIN){
     try{ await DB.doc('site/config').set({cfg:clone(CFG), updatedAt:new Date().toISOString()}); toast('Published. Every visitor now sees these settings.'); }
@@ -3710,13 +3898,13 @@ function storeBody(){
    Vendors' phone numbers and emails are never shown. BACKEND: give each vendor a unique ID so two with the same name stay apart. */
 const isSample = p => !!p.example && /^Example /.test(p.merchant||'');
 const vendorName = p => isSample(p) ? 'LindsMarket Showcase' : (String(p.merchant||'').trim()||'Linds');
-const vendorKey = p => slugify(String(vendorName(p)).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and '))||'linds';
+const vendorKey = p => p.vslug || (slugify(String(vendorName(p)).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and '))||'linds');
 const onShelf = () => CFG.products.filter(p=>p.active && p.imgs && p.imgs.length);
 function vendorsAll(){ const m={}; onShelf().forEach(p=>{ const k=vendorKey(p); (m[k]=m[k]||{key:k,name:vendorName(p),items:[]}).items.push(p); });
   return Object.values(m).sort((a,b)=>isSample(a.items[0])-isSample(b.items[0])||b.items.length-a.items.length||a.name.localeCompare(b.name)); }
 const vendorOf = k => vendorsAll().find(v=>v.key===k);
 const vendorFrom = v => [...new Set(v.items.map(p=>p.country).filter(Boolean))].map(countryName).join(', ');
-const vendorUrl = k => (/(^|\.)lindsutils\.com$|\.vercel\.app$|^localhost$/.test(location.hostname)?location.origin:'https://www.lindsutils.com')+'/#vendor-'+k;
+const vendorUrl = k => siteUrl(k);
 const vMark = (n,z) => `<span class="vmark" aria-hidden="true" style="width:${z}px;height:${z}px;font-size:${Math.round(z*.36)}px">${esc(n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</span>`;
 const catName = c => (CATS.find(x=>x[0]===c)||['',''])[1];
 let shopBy='cat', VQ='', VS={k:'',q:'',cat:''};
@@ -3733,7 +3921,7 @@ function pageVendor(k){ const v=vendorOf(k);
   if(!v) return `<section class="s"><div class="wrap"><div class="panel" style="max-width:640px"><h1 style="font-size:28px">We could not find this vendor</h1><p class="muted">There is plenty more waiting for you on LindsMarket.</p><a class="btn red" style="align-self:flex-start" href="#store">Visit LindsMarket</a></div></div></section>`;
   if(VS.k!==k) VS={k,q:'',cat:''}; const f=v.items[0], url=vendorUrl(k), from=vendorFrom(v), cats=[...new Set(v.items.map(p=>p.cat))];
   return `<section class="phead"><div class="wrap"><div><div class="eyebrow">${esc(svcBrand('store'))}</div><h1 class="mkh1">${esc(v.name)}</h1><p>${esc(cats.slice(0,4).map(catName).join(', '))}${from?'. Ships from '+esc(from):''}.</p>
-    <div class="cta"><a class="btn lemon" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('See everything from '+v.name+' on LindsMarket: '+url)}">Share on WhatsApp</a><button class="btn ghost" type="button" data-copy="${esc(url)}">Copy link</button></div></div>
+    <div class="cta"><a class="btn lemon" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('See everything from '+v.name+' on LindsMarket: '+url)}">Share on WhatsApp</a><button class="btn ghost" type="button" data-copy="${esc(url)}">Copy link</button><a class="btn ghost" href="${esc(url)}">Visit their website</a></div></div>
     <figure class="heroimg"><img src="${esc(f.imgs[0])}" alt="${esc(f.name)}">${f.credit?`<figcaption><a href="${esc(f.creditUrl||'#')}" target="_blank" rel="noopener">${esc(f.credit)}</a></figcaption>`:''}</figure></div></section>
   <section class="s" id="vendor-products"><div class="wrap"><div class="shead"><h2>Everything from ${esc(v.name)}</h2></div>
     <div class="filters">${v.items.length>6?`<input type="search" class="vsearch" id="vsQ" value="${esc(VS.q)}" placeholder="Search this store" aria-label="Search this store">`:''}${cats.length>1?'<div class="frow" id="vsCats" role="group" aria-label="Product groups"></div>':''}</div>
@@ -3743,8 +3931,8 @@ function renderVendorProds(){ if(!$('vprods')) return; const v=vendorOf(VS.k); i
   const L=v.items.filter(p=>(!VS.cat||p.cat===VS.cat)&&(!q||(p.name+' '+(p.desc||'')+' '+catName(p.cat)).toLowerCase().includes(q)));
   $('vprods').innerHTML=L.length?L.map(prodCard).join(''):'<p class="muted">Nothing here matches that. Try another word or group.</p>'; wireProds();
   if($('vsQ')) $('vsQ').oninput=e=>{ VS.q=e.target.value; renderVendorProds(); }; }
-const prodCard = p => `<div class="prod"><div class="artpanel">${(p.imgs&&p.imgs.length)?`<div class="pimgwrap"><img class="pimg" src="${esc(p.imgs[0])}" alt="${esc(p.name)}" data-cyc="${esc(p.id)}" data-ix="0" title="Tap for the next photo">${p.imgs.length>1?`<small>1 / ${p.imgs.length}</small>`:''}</div>`:prodArt(p.id,p.cat,p.name)}</div><span class="cat">${(CATS.find(c=>c[0]===p.cat)||['',''])[1]}</span><b>${esc(p.name)}</b>${p.desc?`<span class="mini">${esc(p.desc)}</span>`:''}${p.credit&&p.imgs&&p.imgs.length?`<a class="pcredit" href="${esc(p.creditUrl||'#')}" target="_blank" rel="noopener">${esc(p.credit)}</a>`:''}<span class="mini">Sold by ${CUR==='vendor-'+vendorKey(p)?esc(vendorName(p)):`<a class="vlink" href="#vendor-${vendorKey(p)}">${esc(vendorName(p))}</a>`}${isSample(p)?' (sample listing)':''}${p.country&&p.country!=='NG'?' · ships from '+esc(countryName(p.country)):''}${p.listCur&&p.listCur!=='NGN'&&p.listPrice?` · priced in ${esc(p.listCur)} at ${fmtCur(p.listPrice,p.listCur)}`:''}</span>
-    <div class="pr">${p.price==null||p.price===''?`<span>Quote</span><a class="add" href="#contact" data-topic="${esc('Quote: '+p.name)}">Request quote</a>`:`<span><span class="num">${mUSD(pNGN(p))}</span></span><button class="add${cart[p.id]?' done':''}" data-add="${p.id}">${cart[p.id]?'In basket':'Add to basket'}</button>`}</div></div>`;
+const prodCard = p => `<div class="prod"><div class="artpanel">${(p.imgs&&p.imgs.length)?`<div class="pimgwrap"><img class="pimg" src="${esc(p.imgs[0])}" alt="${esc(p.name)}" data-cyc="${esc(p.id)}" data-ix="0" title="Tap for the next photo">${p.imgs.length>1?`<small>1 / ${p.imgs.length}</small>`:''}</div>`:prodArt(p.id,p.cat,p.name)}</div><span class="cat">${(CATS.find(c=>c[0]===p.cat)||['',''])[1]}</span><b>${esc(p.name)}</b>${p.desc?`<span class="mini">${esc(p.desc)}</span>`:''}${p.credit&&p.imgs&&p.imgs.length?`<a class="pcredit" href="${esc(p.creditUrl||'#')}" target="_blank" rel="noopener">${esc(p.credit)}</a>`:''}<span class="mini">${SITE?'':`Sold by ${CUR==='vendor-'+vendorKey(p)?esc(vendorName(p)):`<a class="vlink" href="#vendor-${vendorKey(p)}">${esc(vendorName(p))}</a>`}${isSample(p)?' (sample listing)':''}`}${p.country&&p.country!=='NG'?(SITE?'Ships from ':' · ships from ')+esc(countryName(p.country)):''}${p.listCur&&p.listCur!=='NGN'&&p.listPrice?` · priced in ${esc(p.listCur)} at ${fmtCur(p.listPrice,p.listCur)}`:''}</span>
+    <div class="pr">${p.price==null||p.price===''?`<span>Quote</span><a class="add" href="#contact" data-topic="${esc('Quote: '+p.name)}">Request quote</a>`:`<span><span class="num">${SITE?(p.listCur&&p.listCur!=="NGN"&&p.listPrice?fmtCur(p.listPrice,p.listCur):N(pNGN(p))):mUSD(pNGN(p))}</span></span>${p.stock===0?'<span class="mini">Sold out</span>':`<button class="add${cart[p.id]?' done':''}" data-add="${p.id}">${cart[p.id]?'In basket':'Add to basket'}</button>`}`}</div></div>`;
 function wireProds(){
   document.querySelectorAll('[data-cyc]').forEach(im=>im.onclick=()=>{ const p=CFG.products.find(x=>x.id===im.dataset.cyc); if(!p||!p.imgs||p.imgs.length<2) return; const i=((+im.dataset.ix||0)+1)%p.imgs.length; im.dataset.ix=i; im.src=p.imgs[i]; const c=im.nextElementSibling; if(c) c.textContent=`${i+1} / ${p.imgs.length}`; });
   document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;lsSet('linds-cart',cart);renderProducts();renderCart();toast('Added to basket');});
@@ -3765,18 +3953,18 @@ function renderProducts(){
 }
 function renderCart(){
   const prods=CFG.products, ids=Object.keys(cart).filter(k=>cart[k]>0 && prods.find(x=>x.id===k));
-  $('cartcount').textContent=ids.reduce((a,k)=>a+cart[k],0);
-  $('cartItems').innerHTML=ids.length? ids.map(k=>{const p=prods.find(x=>x.id===k);return `<div class="ci"><b>${esc(p.name)}</b><span class="num">${mUSD(pNGN(p)*cart[k])}</span><div class="qty"><button data-d="${k}" aria-label="Remove one">−</button><span class="num">${cart[k]}</span><button data-u="${k}" aria-label="Add one">+</button></div></div>`}).join('') : '<p class="muted">Your basket is empty. <a href="#store">Browse LindsMarket</a>.</p>';
+  $('cartcount').textContent=ids.reduce((a,k)=>a+cart[k],0); { const vc=document.querySelector('#vsCart i'); if(vc) vc.textContent=$('cartcount').textContent; }
+  $('cartItems').innerHTML=ids.length? ids.map(k=>{const p=prods.find(x=>x.id===k);return `<div class="ci"><b>${esc(p.name)}</b><span class="num">${SITE?N(pNGN(p)*cart[k]):mUSD(pNGN(p)*cart[k])}</span><div class="qty"><button data-d="${k}" aria-label="Remove one">−</button><span class="num">${cart[k]}</span><button data-u="${k}" aria-label="Add one">+</button></div></div>`}).join('') : `<p class="muted">Your basket is empty.${SITE?'':' <a href="#store">Browse LindsMarket</a>.'}</p>`;
   const sub=ids.reduce((a,k)=>a+pNGN(prods.find(x=>x.id===k))*cart[k],0), md=sub-memberPrice(sub);
   if(ids.length && md>0) $('cartItems').insertAdjacentHTML('beforeend', `<div class="ci"><b>Member discount (${esc(MTIER)}, ${mdiscOf()}%)</b><span class="num">−${mUSD(md)}</span></div>`);
-  $('cartTotal').textContent=mUSD(sub-md);
+  $('cartTotal').textContent=SITE?N(sub-md):mUSD(sub-md);
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{cart[b.dataset.d]--;lsSet('linds-cart',cart);renderCart();renderProducts();});
   document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{cart[b.dataset.u]++;lsSet('linds-cart',cart);renderCart();renderProducts();});
 }
 const openCart=o=>{$('drawer').hidden=!o;$('scrim').hidden=!o;};
 $('cartbtn').onclick=()=>openCart(true); $('closeCart').onclick=()=>openCart(false); $('scrim').onclick=()=>openCart(false);
 $('checkoutBasket').onclick=()=>{ const ids=Object.keys(cart).filter(k=>cart[k]>0 && CFG.products.find(x=>x.id===k)); if(!ids.length){ toast('Your basket is empty.'); return; }
-  const lines=ids.map(k=>{const p=CFG.products.find(x=>x.id===k); return [`${p.name} × ${cart[k]}${p.listCur&&p.listCur!=='NGN'?` (${fmtCur(p.listPrice*cart[k],p.listCur)})`:''}`, pNGN(p)*cart[k]];}); openCart(false);
+  const lines=ids.map(k=>{const p=CFG.products.find(x=>x.id===k); return [`${p.name} × ${cart[k]}${p.live?' · '+p.merchant:''}${p.listCur&&p.listCur!=='NGN'?` (${fmtCur(p.listPrice*cart[k],p.listCur)})`:''}`, pNGN(p)*cart[k]];}); openCart(false);
   const sub=lines.reduce((a,l)=>a+l[1],0), md=sub-memberPrice(sub); if(md>0) lines.push([`Membership Card discount (${MTIER}, ${mdiscOf()}%)`, -md]);
   startCheckout({kind:'store', title:'LindsMarket order', lines, total:sub-md, monthly:false}); };
 
@@ -3788,7 +3976,7 @@ function pageCheckout(){
   if(CONFIRMED){
     h += `<section class="s"><div class="wrap" style="max-width:760px"><div class="panel"><span class="ok">Confirmed · reference ${esc(CONFIRMED.ref)}</span><h3>${esc(CONFIRMED.fields.Name)}, thank you.</h3>
       <p class="muted">${ORDER&&ORDER.monthly?'Your first delivery is booked and your plan is active. We will send the crew’s name and arrival window the day before.':'Your order will arrive with your next Linds visit, or within 48 hours.'} Keep your reference for any questions.</p>
-      <div class="cta"><a class="btn red" href="#account">Go to my account</a><a class="btn soft" href="#store">Visit LindsMarket</a><a class="btn soft" href="#home">Back to home</a></div></div></div></section>`;
+      <div class="cta">${SITE?'<a class="btn red" href="#home">Back to the store</a>':'<a class="btn red" href="#account">Go to my account</a><a class="btn soft" href="#store">Visit LindsMarket</a><a class="btn soft" href="#home">Back to home</a>'}</div></div></div></section>`;
     return h;
   }
   if(!ORDER||!ORDER.lines||!ORDER.lines.length){
@@ -3911,8 +4099,9 @@ function pageLegal(key){ const L=LEGAL[key], c=CFG.company;
    Admin portal
    ===================================================================== */
 let ATAB='rcm';
-const ATABS=[['-','Revenue'],['rcm','Collections'],['customers','Customers'],['billing','Invoices and payments'],['dunning','Past due'],['assets','Assets and meters'],['linili','Linili connection'],['-','Website'],['overview','Overview'],['cases','Case studies'],['partners','Partners and testimonials'],['inbox','Enquiries'],['company','Company and contact'],['water','Water pricing'],['services','Plans and services'],['store','Store products'],['text','Page text'],['blog','Blog'],['econ','Economics']];
+const ATABS=[['-','Revenue'],['rcm','Collections'],['customers','Customers'],['billing','Invoices and payments'],['dunning','Past due'],['assets','Assets and meters'],['linili','Linili connection'],['-','Website'],['overview','Overview'],['cases','Case studies'],['partners','Partners and testimonials'],['inbox','Enquiries'],['company','Company and contact'],['water','Water pricing'],['services','Plans and services'],['store','Store products'],...(LD.on?[['people','Vendors and team']]:[]),['text','Page text'],['blog','Blog'],['econ','Economics']];
 function pageAdmin(){
+  if(LD.on && !LD.team) return phead('Admin portal','Linds team','For the people who run Linds.','admin')+`<section class="s"><div class="wrap" style="max-width:620px">${!LD.ready?'<p class="muted">Opening…</p>':LD.s?`<div class="panel"><h3>This account is not on the team yet</h3><p class="muted">You are signed in as ${esc(LD.s.email)}. Ask a Linds team member to add you.</p><div class="cta"><button class="btn red" type="button" data-ldout>Sign out</button><a class="btn soft" href="#vendors">Go to vendors</a></div></div>`:ldSignHTML('Sign in to Admin','Use your Linds team email and password.')}</div></section>`;
   return phead('Admin portal','Run Linds','Customers, invoices, service rules, assets and meters, and every price, plan and page on the site.','admin')+
   `<section class="s"><div class="wrap"><div class="admin"><nav class="atabs" id="atabs" aria-label="Admin sections"></nav><div><div class="savebar" id="savebar"></div><div class="apanel" id="apanel"></div></div></div></div></section>`;
 }
@@ -3928,7 +4117,7 @@ function renderSaveBar(){
   const mode = SHARED ? (CAN_ADMIN?'Changes publish to every visitor.':'You can view settings. Only the site owner and editors can publish.') : 'Preview mode: changes are saved in this browser.';
   $('savebar').innerHTML=`<span class="st"><span class="dot${DIRTY?' dirty':''}"></span>${DIRTY?'Unpublished changes':'Live settings'} · <span class="muted">${mode}</span></span>
     <button class="btn soft small" id="aDiscard" ${DIRTY?'':'disabled'}>Discard</button><button class="btn soft small" id="aReset">Restore defaults</button><button class="btn red small" id="aPublish" ${DIRTY&&(!SHARED||CAN_ADMIN)?'':'disabled'}>Publish changes</button>`;
-  $('aDiscard').onclick=()=>{ DRAFT=clone(CFG); DIRTY=false; refreshAdmin(); };
+  $('aDiscard').onclick=()=>{ DRAFT=noLive(clone(CFG)); DIRTY=false; refreshAdmin(); };
   $('aReset').onclick=()=>{ DRAFT=clone(DEFAULTS); DIRTY=true; refreshAdmin(); toast('Defaults loaded. Publish to apply them.'); };
   $('aPublish').onclick=()=>publishSettings();
 }
@@ -3938,8 +4127,18 @@ const inp=(path,type='text',cls='',extra='')=>{ const v=getPath(DRAFT,path); con
   if(type==='bool') return `<input type="checkbox" id="${id}" data-k="${path}" data-t="bool" ${v?'checked':''} aria-label="${esc(path)}" ${extra}>`;
   return `<input type="${type==='num'||type==='numn'?'number':'text'}" id="${id}" data-k="${path}" data-t="${type}" class="${cls}" value="${esc(v??'')}" ${extra}>`; };
 const fld=(label,path,type='text')=>`<label class="f" for="a-${path.replace(/[^a-z0-9]/gi,'-')}">${label}${inp(path,type)}</label>`;
+function peopleHTML(){ const V=LD.vendorList||[];
+  return `<div class="panel"><div class="rowh"><h3>Vendors</h3><span class="mini">${V.length} store${V.length===1?'':'s'}</span></div>${V.length?`<div class="tbl"><table><thead><tr><th>Store</th><th>Contact</th><th>Website</th><th>Products</th><th>State</th><th></th></tr></thead><tbody>${V.map(v=>{ const n=LST_SHARED.filter(l=>l.slug===v.slug), a=n.filter(l=>l.status==='approved').length; return `<tr><td><b>${esc(v.name)}</b><span class="sub">${esc(v.town||'')}</span></td><td>${esc(v.contact)}</td><td><a href="${esc(siteUrl(v.slug))}" target="_blank" rel="noopener">/shop/${esc(v.slug)}</a></td><td>${a} live of ${n.length}</td><td>${v.blocked?pill('Paused','bad'):a?pill('Live','good'):pill('No live products','warn')}</td><td class="acts"><button class="btn soft small" type="button" data-vblock="${esc(v.user_id)}" data-on="${v.blocked?'':'1'}">${v.blocked?'Reopen':'Pause store'}</button></td></tr>`; }).join('')}</tbody></table></div>`:'<p class="muted">Vendors appear here when they open a store on the Vendors/OEMs page.</p>'}</div>
+  <div class="panel"><h3>Linds team</h3><p class="muted">Team members can open this portal, read enquiries and publish changes. Each person creates their own account first, then you add their email here.</p>${LD.teamList.map(t=>`<div class="ldbar" style="margin:0"><span>${esc(t.email)}</span>${t.user_id===LD.s.id?'<span class="mini">You</span>':`<button class="btn soft small" type="button" data-tdel="${esc(t.user_id)}">Remove</button>`}</div>`).join('')}
+  <form id="teamForm" class="ledit"><label class="f" for="tm-email">Email<input type="email" id="tm-email" required></label><button class="btn red small" type="submit">Add to team</button></form><div class="cta"><button class="btn soft small" type="button" data-ldout>Sign out</button></div></div>`; }
+function wirePeople(){
+  document.querySelectorAll('[data-vblock]').forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await ldSet('vendors','user_id=eq.'+b.dataset.vblock,{blocked:!!b.dataset.on}); await ldPublic(); await ldTeam(); refreshAdmin(); toast(b.dataset.on?'Store paused. Customers can no longer see it.':'Store reopened.'); }catch(e){ b.disabled=false; toast('That did not save. Try again.'); } });
+  document.querySelectorAll('[data-tdel]').forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await ldDel('team','user_id=eq.'+b.dataset.tdel); await ldTeam(); refreshAdmin(); toast('Removed from the team'); }catch(e){ b.disabled=false; toast('That did not save. Try again.'); } });
+  $('teamForm').onsubmit=async e=>{ e.preventDefault(); const m=$('tm-email').value.trim(); try{ const r=await ldReq('POST','/rest/v1/rpc/add_team',{p_email:m}); if(r==='none') return toast('No account with that email yet. Ask them to create one first.'); await ldTeam(); refreshAdmin(); toast('Added to the team'); }catch(x){ toast('That did not save. Try again.'); } }; }
+setInterval(()=>{ if(LD.on&&LD.team&&CUR==='admin'&&(ATAB==='inbox'||ATAB==='overview')&&!document.hidden) ldTeam().then(refreshAdmin).catch(()=>{}); },60000);
 function renderAdminPanel(){
   const P=$('apanel'), D=DRAFT; let h='';
+  if(ATAB==='people'){ P.innerHTML=peopleHTML(); wirePeople(); return; }
   if(RTABS.includes(ATAB)){ if(RC_MODE==='local' && !custs().length && !lsGet('linds-rcm-cleared',false)) loadExamples(); P.innerHTML=rcmPanel(ATAB); bindAdmin(); bindRcm(); return; }
   if(ATAB==='overview'){
     const inbox=allInbox(), byType={}; inbox.forEach(i=>{ if(i.status!=='handled') byType[i.type]=(byType[i.type]||0)+1; });
@@ -3986,7 +4185,7 @@ function renderAdminPanel(){
     const L=allListings(), pend=L.filter(x=>x.status==='pending');
     h=`<div class="panel"><div class="rowh"><h3>Vendor and OEM listings</h3>${pill(pend.length+' waiting for review', pend.length?'warn':'good')}</div>
       ${L.length?`<div class="tbl"><table><thead><tr><th>Product</th><th>Vendor/OEM</th><th>Category</th><th>Country</th><th class="r">Price</th><th>For</th><th>Delivery</th><th>State</th><th></th></tr></thead><tbody>${L.map((x,k)=>`<tr><td><b>${esc(x.name)}</b><span class="sub">${esc(x.desc||'')}${x.stock!=null?' · '+x.stock+' in stock':''}</span>${imgStrip(x.imgs)}${(x.imgs||[]).length<LST_MINIMG?'<span class="sub">'+pill('Fewer than '+LST_MINIMG+' photos','warn')+'</span>':''}</td><td>${esc(x.merchant)}<span class="sub">${esc(x.contact)}</span></td><td>${esc((CATS.find(c=>c[0]===x.cat)||['',''])[1])}</td><td>${esc(countryName(x.country))}<span class="sub">${esc(x.cur||'NGN')}</span></td><td class="r">${lstPrice(x)}</td><td class="mini">${(x.buyers||[]).map(b=>(BUYERS.find(y=>y[0]===b)||['',b])[1]).join(', ')}</td><td class="mini">${esc(x.delivery||'')}</td><td>${lstPill(x.status)}</td><td class="acts">${x.status==='pending'||x.status==='rejected'?`<button class="btn red small" data-lst="approve" data-k="${k}">Approve</button> `:''}${x.status==='pending'?`<button class="btn soft small" data-lst="reject" data-k="${k}">Decline</button>`:''}${x.status==='approved'?`<button class="btn soft small" data-lst="down" data-k="${k}">Take down</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No vendor listings yet. Vendors and OEMs list products on the Vendors/OEMs page, under Sell in LindsMarket.</p>'}
-      <p class="mini">Approving adds the item to the store catalogue below. Press Publish changes to put it live. ${SHARED?(CAN_ADMIN?'Showing listings from every vendor.':'Only editors can see listings.'):'Showing listings made in this browser.'}</p></div>
+      <p class="mini">${LD.on?'Approving puts the item in the store straight away.':'Approving adds the item to the store catalogue below. Press Publish changes to put it live.'} ${SHARED?(CAN_ADMIN?'Showing listings from every vendor.':'Only editors can see listings.'):'Showing listings made in this browser.'}</p></div>
     <p class="note">Leave the price empty for items sold on quotation.</p><div class="tbl"><table><thead><tr><th>On</th><th>Product</th><th>Category</th><th>Price ₦</th>${BUYERS.slice(1).map(b=>`<th>${b[1]}</th>`).join('')}<th></th></tr></thead><tbody>
       ${D.products.map((p,i)=>`<tr><td>${inp(`products.${i}.active`,'bool')}</td><td>${inp(`products.${i}.name`,'text','w-l')}<span class="sub">Sold by</span>${inp(`products.${i}.merchant`,'text','w-l')}${p.merchant?`<span class="sub">${p.country?'Ships from '+esc(countryName(p.country)):''}${p.listCur&&p.listCur!=='NGN'?' · listed at '+fmtCur(p.listPrice,p.listCur):''}</span>`:''}${imgStrip(p.imgs)}</td><td><select data-k="products.${i}.cat" data-t="text" id="a-pc-${i}" aria-label="Category">${CATS.slice(1).map(c=>`<option value="${c[0]}" ${p.cat===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></td><td>${inp(`products.${i}.price`,'numn','w-s')}</td>
         ${BUYERS.slice(1).map(b=>`<td><input type="checkbox" data-buyer-of="${i}" value="${b[0]}" ${(p.buyers||[]).includes(b[0])?'checked':''} aria-label="${b[1]}"></td>`).join('')}<td><button class="btn soft small" data-delprod="${i}">Remove</button></td></tr>`).join('')}</tbody></table></div>
@@ -4041,8 +4240,8 @@ function bindAdmin(){
   P.querySelectorAll('[data-buyer-of]').forEach(el=>{ if(ro){el.disabled=true;return;} el.onchange=()=>{ const p=DRAFT.products[+el.dataset.buyerOf]; const s=new Set(p.buyers||[]); el.checked?s.add(el.value):s.delete(el.value); p.buyers=[...s]; DIRTY=true; renderSaveBar(); }; });
   P.querySelectorAll('[data-lst]').forEach(b=>{ if(ro){b.disabled=true;return;} b.onclick=async()=>{ const it=allListings()[+b.dataset.k]; if(!it) return;
     if(b.dataset.lst==='approve') return approveListing(it);
-    if(b.dataset.lst==='reject'){ await setListingStatus(it,'rejected','Declined by Linds'); refreshAdmin(); return toast('Listing declined.'); }
-    if(b.dataset.lst==='down'){ const pr=DRAFT.products.find(x=>x.listing===it.id); if(pr) pr.active=false; DIRTY=true; await setListingStatus(it,'removed'); refreshAdmin(); return toast('Taken down. Publish to remove it from the store.'); } }; });
+    if(b.dataset.lst==='reject'){ const done=await setListingStatus(it,'rejected','Declined by Linds'); refreshAdmin(); if(LD.on&&!done) return; return toast('Listing declined.'); }
+    if(b.dataset.lst==='down'){ const pr=DRAFT.products.find(x=>x.listing===it.id); if(pr){ pr.active=false; DIRTY=true; } const done=await setListingStatus(it,'removed'); refreshAdmin(); if(LD.on) return done&&toast('Taken down.'); DIRTY=true; return toast('Taken down. Publish to remove it from the store.'); } }; });
   P.querySelectorAll('[data-delprod]').forEach(b=>{ if(ro){b.disabled=true;return;} b.onclick=()=>{ DRAFT.products.splice(+b.dataset.delprod,1); DIRTY=true; refreshAdmin(); }; });
   const ap=$('addProd'); if(ap){ if(ro) ap.disabled=true; else ap.onclick=()=>{ DRAFT.products.push({id:'n'+Date.now().toString(36),cat:'water',name:'New product',price:0,buyers:['home'],active:false}); DIRTY=true; refreshAdmin(); }; }
   P.querySelectorAll('[data-atab-go]').forEach(b=>b.onclick=()=>{ATAB=b.dataset.atabGo;refreshAdmin();});
@@ -4086,13 +4285,13 @@ function rcLocalLoad(){ const l=lsGet('linds-rcm',null); RCOLS.forEach(c=>RC[c]=
 function rcLocalSave(){ lsSet('linds-rcm',RC); }
 async function rcPut(col,obj){
   RC[col][obj.id]=obj;
-  if(RC_MODE==='shared'){ try{ await DB.doc(`rcm/data/${col}/${obj.id}`).set(clone(obj)); }catch(e){ toast('That change was not saved to the shared records. Check your editor access.'); } }
+  if(RC_MODE==='shared'){ try{ if(LD.on) await ldPut('records',{col,id:String(obj.id),data:obj,updated_at:new Date().toISOString()}); else await DB.doc(`rcm/data/${col}/${obj.id}`).set(clone(obj)); }catch(e){ toast('That change was not saved to the shared records. Check your editor access.'); } }
   else rcLocalSave();
   rcRefresh();
 }
 async function rcDel(col,id){
   delete RC[col][id];
-  if(RC_MODE==='shared'){ try{ await DB.doc(`rcm/data/${col}/${id}`).delete(); }catch(e){} } else rcLocalSave();
+  if(RC_MODE==='shared'){ try{ if(LD.on) await ldDel('records',`col=eq.${col}&id=eq.${encodeURIComponent(id)}`); else await DB.doc(`rcm/data/${col}/${id}`).delete(); }catch(e){ if(LD.on) toast('That was not removed. Try again.'); } } else rcLocalSave();
   rcRefresh();
 }
 let rcT; function rcRefresh(){ clearTimeout(rcT); rcT=setTimeout(()=>{ if($('apanel') && RTABS.includes(ATAB)){ const a=document.activeElement, id=a&&a.id, s=a&&a.selectionStart; renderAdminTabs(); renderAdminPanel(); if(id&&$(id)){ $(id).focus(); try{ if(s!=null) $(id).setSelectionRange(s,s); }catch(e){} } } if(MODAL && !['custForm','pay'].includes(MODAL.kind) && !(MODAL.kind==='asset'&&(MODAL.edit||!MODAL.id))) renderModal(); },120); }
@@ -4285,11 +4484,11 @@ function exampleData(){
 }
 async function loadExamples(){
   const d=exampleData();
-  if(RC_MODE==='shared'){ toast('Adding example records…'); for(const c of ['customers','invoices','payments','assets','vends','outbox']) for(const o of d[c]){ RC[c][o.id]=o; try{ await DB.doc(`rcm/data/${c}/${o.id}`).set(o); }catch(e){} } rcRefresh(); toast('Example records added. Clear them before you go live.'); }
+  if(RC_MODE==='shared'){ toast('Adding example records…'); for(const c of ['customers','invoices','payments','assets','vends','outbox']) for(const o of d[c]){ RC[c][o.id]=o; try{ if(LD.on) await ldPut('records',{col:c,id:String(o.id),data:o}); else await DB.doc(`rcm/data/${c}/${o.id}`).set(o); }catch(e){} } rcRefresh(); toast('Example records added. Clear them before you go live.'); }
   else { ['customers','invoices','payments','assets','vends','outbox'].forEach(c=>d[c].forEach(o=>RC[c][o.id]=o)); rcLocalSave(); rcRefresh(); }
 }
 async function clearExamples(){
-  for(const c of ['customers','invoices','payments','assets','vends','outbox']) for(const o of Object.values(RC[c])) if(o.example){ delete RC[c][o.id]; if(RC_MODE==='shared'){ try{ await DB.doc(`rcm/data/${c}/${o.id}`).delete(); }catch(e){} } }
+  for(const c of ['customers','invoices','payments','assets','vends','outbox']) for(const o of Object.values(RC[c])) if(o.example){ delete RC[c][o.id]; if(RC_MODE==='shared'){ try{ if(LD.on) await ldDel('records',`col=eq.${c}&id=eq.${encodeURIComponent(o.id)}`); else await DB.doc(`rcm/data/${c}/${o.id}`).delete(); }catch(e){} } }
   if(RC_MODE!=='shared'){ rcLocalSave(); lsSet('linds-rcm-cleared',true); } rcRefresh(); toast('Example records removed.');
 }
 const hasExamples = () => ['customers','invoices','assets'].some(c=>Object.values(RC[c]).some(o=>o.example));
@@ -4543,8 +4742,9 @@ async function buyToken(){
   if(s.id==='course'){ const p=(pv.plans||[]).find(x=>x.k===PAY.plan)||pv.plans[0]; const g=grantAccess(pv.id,p.k,v.token); v.plan=p.k; v.planLabel=p.label; v.until=g.until; v.name=PAY.name.trim(); v.email=PAY.email; }
   if(PAY.method==='Linili wallet'){ walletMove(-(a+r.fee), `${svcLabel(s.id)} · ${pv.name}`, v.id); const wm=$('walletMini'); if(wm) wm.textContent=N(walletGet().balance); }
   const l=lsGet('linds-vends',[]); l.push(v); lsSet('linds-vends',l.slice(-30)); saveBiller(v);
+  if(LD.on) ldAdd('vends',{id:v.id,data:v}).catch(()=>{});
   if(DB && UID){ try{ const ref=DB.doc('vends/'+UID), sn=await ref.get(), items=sn.exists?[...(sn.data().items||[])]:[]; items.push(v); await ref.set({items:items.slice(-100), updatedAt:v.at}); }catch(e){} }
-  if(RC_MODE!=='shared' && !DB){ RC.vends[v.id]=v; rcLocalSave(); }
+  if(RC_MODE!=='shared' && !DB && !LD.on){ RC.vends[v.id]=v; rcLocalSave(); }
   PAY.result=v; payRender(); window.scrollTo({top:($('payBox').getBoundingClientRect().top+window.scrollY-90)});
 }
 /* ----- Documents: invoice, receipt, statement, token receipt ----- */
@@ -6361,6 +6561,7 @@ if(typeof LEGAL!=='undefined') delete LEGAL['card-terms'];
 const BASE_TITLE=document.title;
 function route(soft){
   let h=(location.hash||'').slice(1), target=null;
+  if(SITE&&h&&!['home','checkout','contact','main'].includes(h)&&!document.getElementById(h)){ location.replace('/#'+h); return; }
   const sm=/^send-(\d{10})(?:-(\d+))?$/.exec(h); if(sm){ if(h!==LAST_DEEP){ LAST_DEEP=h; SEND.to='0'+sm[1]; SEND.amt=+(sm[2]||SEND.amt); SEND.step='form'; SEND.err=''; } h='send'; }
   if(/^pay-[se]-/.test(h)){ if(h!==LAST_DEEP){ LAST_DEEP=h; applyDeep(h); } h='pay'; } else if(!sm) LAST_DEEP='';
   const partner=/^pay-/.test(h)?(CFG.vend.partners||[]).find(p=>p.active&&'pay-'+p.id===h):null;
@@ -6384,7 +6585,8 @@ function route(soft){
   if(course && CUR!==course) LESSON=0;
   const y=window.scrollY;
   const M=$('main');
-  if(h==='home') M.innerHTML=pageHome();
+  if(SITE&&h==='home') M.innerHTML=pageSite(SITE);
+  else if(h==='home') M.innerHTML=pageHome();
   else if(AREA_KEYS.includes(h)) M.innerHTML=pageArea(h);
   else if(h==='household') M.innerHTML=pageSeg('homes');
   else if(SEGS.includes(h)) M.innerHTML=pageSeg(h);
@@ -6416,16 +6618,16 @@ function route(soft){
   else if(usvc) M.innerHTML=pageUtilSvc(h.slice(5));
   else if(gbill) M.innerHTML=pageGovBill(h.slice(9));
   if(!soft || CUR!==h){ if(BACKING) BACKING=false; else if(NAVSTACK[NAVSTACK.length-1]!==raw) NAVSTACK.push(raw); if(NAVSTACK.length>40) NAVSTACK=NAVSTACK.slice(-40); }
-  if(h!=='home') M.insertAdjacentHTML('afterbegin', backbarHTML(h, raw));
-  addHand(vst?'vendorstore':gsvc?svcArea(h.slice(8)):(gbill||gprog)?'transport':usvc?'power':post?'blog':LEGAL[h]?'legal':h);
+  if(h!=='home'&&!SITE) M.insertAdjacentHTML('afterbegin', backbarHTML(h, raw));
+  if(!SITE) addHand(vst?'vendorstore':gsvc?svcArea(h.slice(8)):(gbill||gprog)?'transport':usvc?'power':post?'blog':LEGAL[h]?'legal':h);
   { const bb=$('backBtn'); if(bb) bb.onclick=goBack; }
   if(h==='blog'||post) wireBlog();
   const navH = vst?'store':h==='linmap'?'transport':gsvc?svcArea(h.slice(8)):(gbill||gprog)?'transport':usvc?'power':post?'blog':h==='fund'?'membership':h==='pipes'?'wastewater':h==='water-chemicals'?'water':h;
   document.querySelectorAll('[data-page]').forEach(a=>{ if(a.dataset.page===navH) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   { const sb=$('serveBtn'); if(sb) sb.classList.toggle('on', ['household','estates','businesses','government','institutions','utilities','engineering','fault'].includes(navH)); serveOpen(false); }
   const changed = CUR!==h; CUR=h;
-  { const v=vst&&vendorOf(vst.slice(7)); document.title = v ? v.name+' | LindsMarket' : BASE_TITLE; }
-  wireBuilder(); wireCard(); renderProducts(); wirePay(); wireFund(); wireSend(); wireAccount(); refreshAdmin(); renderFooter(); renderCart();
+  { const v=vst&&vendorOf(vst.slice(7)); const s=SITE&&siteOf(SITE); document.title = s ? s.name : v ? v.name+' | LindsMarket' : BASE_TITLE; }
+  wireBuilder(); wireCard(); renderProducts(); wirePay(); wireFund(); wireSend(); wireAccount(); refreshAdmin(); renderFooter(); renderCart(); dressSite(); if(h==='admin') wireSign();
   wireHome(); wireLindsV2(); wireMerchant(); wireInstApp(); wireCheckout(); wireLinMap(); if(course) wireCourse(h.slice(7));
   if(target){ requestAnimationFrame(()=>{ const el=$(target); if(el) el.scrollIntoView(); }); }
   else if(target==='care'){ requestAnimationFrame(()=>{ const el=$('care'); if(el) el.scrollIntoView(); }); }
@@ -6451,7 +6653,8 @@ document.addEventListener('submit',async e=>{
   const type=f.dataset.form;
   if(type==='store order'||type==='subscription'){ fields.Order=ORDER.lines; fields.Total=N(ORDER.total)+(ORDER.monthly?' / month':''); if(fields.Currency&&fields.Currency!=='NGN') fields['Charged in '+fields.Currency]=fmtCur(fxQuote(ORDER.total,fields.Currency).amt,fields.Currency); }
   const btn=f.querySelector('button[type=submit]'); if(btn) btn.disabled=true;
-  const entry=await submitEntry(type, fields);
+  const entry=await submitEntry(type, fields, true);
+  if(entry.failed){ if(btn) btn.disabled=false; let m=f.querySelector('.sendfail'); if(!m){ m=document.createElement('p'); m.className='err sendfail'; m.setAttribute('role','alert'); (btn||f.lastElementChild).insertAdjacentElement('beforebegin',m); } m.textContent=`This was not sent. Check your connection and try again, or call ${CFG.company.phone}.`; return; }
   if(type==='store order'||type==='subscription'){
     CONFIRMED=entry; lsSet('linds-last',{lines:ORDER.lines,total:ORDER.total,monthly:ORDER.monthly,name:fields.Name});
     acctFromCheckout(fields);
@@ -6555,7 +6758,7 @@ function toggleChat(on){ const P=$('chatPanel'), F=$('chatFab'); P.hidden=!on; F
 async function chatToTeam(text){
   if(!CHAT.contact){ CHAT.pending=text; saveChat(); chatAdd('them','So our team can reply if you leave the page, what is your phone number or email?'); return; }
   const r=await submitEntry('chat message',{Contact:CHAT.contact, ...(CHAT.name?{Name:CHAT.name}:{}), Message:text, Page:(location.hash||'#home').slice(1)});
-  CHAT.ticket=CHAT.ticket||r.ref; saveChat();
+  if(r.failed){ chatAdd('them',`Your message has not reached us yet. We will send it as soon as your connection is back, or you can call ${esc(CFG.company.phone)}.`); return; } CHAT.ticket=CHAT.ticket||r.ref; saveChat();
   chatAdd('them', isOpenNow()?`Thanks, a Linds agent has your message (reference ${esc(r.ref)}) and will reply here and to ${esc(CHAT.contact)} in a few minutes.`:`Thanks, we have your message (reference ${esc(r.ref)}). We are away right now and will reply to ${esc(CHAT.contact)} from 8am.`);
 }
 $('chatFab').onclick=()=>toggleChat(true);
