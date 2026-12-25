@@ -1983,7 +1983,7 @@ body.vsite .prod .add{background:var(--vc);color:var(--vci);border-color:var(--v
       <nav aria-label="Connect"><strong>Connect</strong><button type="button" class="flink" data-open-news="">Newsletter</button><span class="mini fnote" id="fNewsNote">Tips, new services and offers, about twice a month</span><button type="button" class="flink" data-open-app="iPhone">Download for iPhone</button><button type="button" class="flink" data-open-app="Android">Download for Android</button><button type="button" class="flink" data-open-chat="">Chat with us</button><div class="social" id="fSocial" aria-label="Linds on social media"><a href="#" data-toast="Our Facebook page is coming soon" aria-label="Facebook (coming soon)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z" fill="currentColor"></path></svg></a><a href="#" data-toast="Our Instagram page is coming soon" aria-label="Instagram (coming soon)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="17" cy="7" r="1.2" fill="currentColor"></circle></svg></a><a href="#" data-toast="Our X page is coming soon" aria-label="X (coming soon)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></a><a href="#" data-toast="Our LinkedIn page is coming soon" aria-label="LinkedIn (coming soon)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="3.4" height="11" fill="currentColor"></rect><circle cx="5.7" cy="5.5" r="2" fill="currentColor"></circle><path d="M10 9h3.2v1.6c.6-1 1.8-1.9 3.6-1.9 3 0 3.6 2 3.6 4.6V20H17v-5.8c0-1.4-.3-2.6-1.8-2.6s-1.9 1.1-1.9 2.5V20H10z" fill="currentColor"></path></svg></a><a href="#" data-toast="Our YouTube page is coming soon" aria-label="YouTube (coming soon)" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M10 9l5 3-5 3z" fill="currentColor"></path></svg></a><a href="#" data-toast="Our TikTok page is coming soon" aria-label="TikTok (coming soon)" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path><path d="M14 3c.5 2.6 2.3 4.3 5 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></a><a href="#" data-toast="Our WhatsApp page is coming soon" aria-label="WhatsApp (coming soon)" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M9 9c.3 2.6 2.4 4.7 5 5l1-1.4-2-.9-.8.8c-.9-.4-1.5-1-1.9-1.9l.8-.8-.9-2z" fill="currentColor"></path></svg></a></div></nav>
       <nav aria-label="Legal"><strong>Legal</strong><a href="#terms">Terms of service</a><a href="#privacy">Privacy policy</a></nav>
     </div>
-    <div class="fbottom"><span id="fCopy">© 2026 Linds Utilities Ltd. All rights reserved.</span><span>Fleet and dispatch by SpacePlacers · Payments by Linili</span></div>
+    <div class="fbottom"><span id="fCopy">© 2026 Linds Utilities Ltd. All rights reserved.</span><span>Fleet and dispatch by SpacePlacers · Payments by Linilis</span></div>
   </div>
 </footer>
 
@@ -2037,7 +2037,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const clone = o => JSON.parse(JSON.stringify(o));
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 function merge(base, over){ if(!isObj(over)) return base; for(const k in over){ if(isObj(over[k]) && isObj(base[k])) merge(base[k], over[k]); else base[k]=over[k]; } return base; }
-const lsGet = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
+/* Linilis was called Linili until Dec 2026; saved records still carry the old name */
+const lnFix = t => String(t).replace(/Linili(?!s)/g,'Linilis').replace(/linili\.io/g,'linilis.com');
+const lsGet = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(lnFix(v)):d; }catch(e){ return d; } };
 const lsSet = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 const mkRef = () => 'LND-' + Math.random().toString(36).slice(2,8).toUpperCase();
 let tt; function toast(t){ const el=$('toast'); el.textContent=t; el.hidden=false; clearTimeout(tt); tt=setTimeout(()=>el.hidden=true,2800); }
@@ -2426,7 +2428,7 @@ const DEFAULTS = {
     in_branch:{seg:'institutions', name:'Branch and district splits', desc:'Each payment split automatically between national, district and branch accounts, with a statement for each', price:null, unit:'Included', active:true},
     in_good:{seg:'institutions', name:'Good-standing check', desc:'Employers and regulators confirm a member’s dues are paid by membership number, without calling the secretariat', price:null, unit:'Included', active:true},
     in_dash:{seg:'institutions', name:'Collections dashboard', desc:'Payments by fee, branch, cohort and channel as they land, with defaulter lists and export for the auditors', price:null, unit:'Included', active:true},
-    in_remind:{seg:'institutions', name:'Reminders and auto-pay', desc:'Reminders before each deadline by SMS, WhatsApp and email, and automatic payment from the payer’s Linili wallet for those who opt in', price:null, unit:'Included', active:true},
+    in_remind:{seg:'institutions', name:'Reminders and auto-pay', desc:'Reminders before each deadline by SMS, WhatsApp and email, and automatic payment from the payer’s Linilis wallet for those who opt in', price:null, unit:'Included', active:true},
     in_power:{seg:'institutions', name:'Campus and exam-centre power', desc:'Solar backup for exam centres, CBT halls, hostels and secretariats, owned and maintained by Linds', price:null, unit:'Quote', active:true},
     in_facility:{seg:'institutions', name:'Water, wastewater and cleaning', desc:'Water treatment, septic and sewage care and cleaning for campuses and secretariats', price:null, unit:'Quote', active:true},
     g_mon:{seg:'engineering', name:'Monitoring subscription', desc:'Live asset data, alarms and monthly reports', price:null, unit:'Monthly', active:true},
@@ -2459,8 +2461,8 @@ const DEFAULTS = {
     homes:[
       {name:'Home Essential', art:'water', tag:'Most popular', blurb:'Your water, wastewater and power, handled on a schedule.', ids:['w_starter','w_family','w_custom','puri','disp','token','septic','s3','s5']},
       {name:'Premium Comfort', art:'comfort', blurb:'Home care on the same trip as your deliveries. Discounted with any Home Essential plan.', ids:['wash','tidy','full']},
-      {name:'Mobility Pass', art:'mobility', blurb:'Commuter rides and EV charging, paid from your Linili wallet.', ids:['commute','ev']},
-      {name:'Health and Cover', art:'health', tag:'New', blurb:'Healthcare and insurance for your family and your home, through licensed partners, paid from your Linili wallet.', ids:['h_hmo','h_tele','h_home','h_kit']},
+      {name:'Mobility Pass', art:'mobility', blurb:'Commuter rides and EV charging, paid from your Linilis wallet.', ids:['commute','ev']},
+      {name:'Health and Cover', art:'health', tag:'New', blurb:'Healthcare and insurance for your family and your home, through licensed partners, paid from your Linilis wallet.', ids:['h_hmo','h_tele','h_home','h_kit']},
       {key:'pipes', name:'Pipe and Drain Care', art:'pipes', tag:'New', blurb:'Drains kept flowing and water lines kept clean on a schedule, with emergency unblocking when you need it.', ids:['ph_care','ph_water','ph_rain','ph_unblock','ph_cctv']}],
     estates:[
       {name:'Estate Essential', art:'estate', tag:'Most popular', blurb:'Water plant, wastewater and metering for the whole estate.', ids:['e_plant','e_evac','e_meter','e_dash']},
@@ -2568,7 +2570,7 @@ const DEFAULTS = {
     pay:{title:'Every bill, one checkout.', hand:'paid in a minute', lede:'Power and water tokens, airtime, TV and cooking gas. Estate levies, school fees, exam registration and professional dues. Government bills, bus and train fares, tolls, rides and event passes. Pay in naira or your own currency, get a receipt on screen and by SMS.'},
     store:{title:'Kit that keeps it all running.', hand:'Shop with Confidence', lede:'Water filters and purifiers, meters and meter protectors, inverter batteries and solar controllers, gas regulators and leak alarms, septic treatment, sensors, relays and streetlights. Listed by verified vendors and OEMs, checked by Linds, delivered and fitted by the Linds fleet.'},
     utilities:{eyebrow:'Utilities · field services and network systems', title:'Keep every network <em>live</em>, protected and in control.', lede:'For power, water, wastewater and gas networks. Linds crews do the work in the field: line clearing, pole and cable replacement, transformer care, leak repairs, tank cleaning, sewer jetting, gas line checks and 24-hour fault response. Linds engineers protect, control and manage the network behind them, with protection schemes, SCADA and field controls, microgrids, network management platforms, and studies that model your system before anything changes on site.'},
-    homes:{eyebrow:'Household', title:'Your home, <em>sorted</em> every month.', lede:'Water by the carton, backup power and septic care on a schedule. Car washes, cleaning and commuter rides on the same Linds trip. Family health plans and home insurance through licensed partners. Plans are paid from your Linili wallet on their due dates, with member prices in LindsMarket and a pause button for when you travel.'},
+    homes:{eyebrow:'Household', title:'Your home, <em>sorted</em> every month.', lede:'Water by the carton, backup power and septic care on a schedule. Car washes, cleaning and commuter rides on the same Linds trip. Family health plans and home insurance through licensed partners. Plans are paid from your Linilis wallet on their due dates, with member prices in LindsMarket and a pause button for when you travel.'},
     estates:{eyebrow:'For estates and residents’ associations', title:'One contract. <em>Every</em> unit covered.', lede:'Linds runs the estate’s water plant, evacuation schedule and meters, collects service charges and levies from every unit, keeps common areas clean, runs the morning shuttle and installs EV charging. The facility manager sees it all on one dashboard, and every resident gets member pricing on their own home plans.'},
     businesses:{eyebrow:'Corporates · offices, shops and clinics', title:'Your premises, your people, <em>one</em> invoice.', lede:'Water, solar backup and wastewater for your premises. Cleaning and fleet washing for your sites. Health plans, group life and insurance for your staff. Staff buses and executive rides to get them to work. All on one monthly VAT invoice, with a named account manager and records ready for audit.'},
     government:{eyebrow:'For governments, agencies and local councils', title:'Roads kept <em>moving</em>. Public revenue collected.', lede:'Traffic control rooms, smart signals and enforcement cameras that make roads safer and can help pay for themselves. Street and address maps, vehicle routing and drones for traffic and disasters. Rates, levies, fines and fares settled the same day to the Treasury Single Account or the state account. And streetlights, water schemes and public power kept working on monthly care contracts.'},
@@ -2696,11 +2698,11 @@ Questions about a price? [Ask us](#contact) and we will walk you through it.`}
 };
 function co0(cfg){ const c=cfg.company||(cfg.company={}); c.social=Object.assign({facebook:'',instagram:'',x:'',linkedin:'',youtube:'',tiktok:''},c.social||{}); if(/homes, estates, businesses(, governments)? and utilities\.$/.test(c.tagline||'')) c.tagline=DEFAULTS.company.tagline; }
 /* =====================================================================
-   Linds v2: utilities as a service. Payments, wallets and bill vending run on Linili.
+   Linds v2: utilities as a service. Payments, wallets and bill vending run on Linilis.
    These changes to the defaults run before the saved settings are merged in.
    ===================================================================== */
-DEFAULTS.company.linili = 'https://linili.io';
-DEFAULTS.vend.names.pay = 'Linili';
+DEFAULTS.company.linili = 'https://linilis.com';
+DEFAULTS.vend.names.pay = 'Linilis';
 (()=>{
   const B=DEFAULTS.bundles;
   B.homes=B.homes.filter(b=>!['Premium Comfort','Health and Cover'].includes(b.name)).map(b=>b.name==='Mobility Pass'?{...b, name:'Transport by SpacePlacers', tag:'', blurb:'Commuter rides and EV charging, run by our sister company SpacePlacers and billed with your Linds plans.'}:b);
@@ -2710,11 +2712,11 @@ DEFAULTS.vend.names.pay = 'Linili';
   const C=DEFAULTS.content;
   C.home={title:'Your water and power, handled. Your networks, kept running.', hand:'Serving Utilities With Trust',
     lede:'Water, solar, septic and drain plans for homes, estates, businesses and campuses. Crews and engineers for the power, water, wastewater and gas networks behind them. Equipment we own, insure and maintain for you, service levels we publish.'};
-  C.homes={...C.homes, lede:'Water by the carton, backup power, septic and drain care on a schedule. Solar and purifiers on Linds Care, with no upfront cost. Commuter rides through SpacePlacers on the same account. Plans are paid from your Linili wallet on their due dates, with a pause button for when you travel.'};
+  C.homes={...C.homes, lede:'Water by the carton, backup power, septic and drain care on a schedule. Solar and purifiers on Linds Care, with no upfront cost. Commuter rides through SpacePlacers on the same account. Plans are paid from your Linilis wallet on their due dates, with a pause button for when you travel.'};
   C.businesses={eyebrow:'Corporates & Campuses · offices, shops, clinics, schools and campuses', title:'Your premises, <em>always</em> on. One invoice.',
     lede:'Water, solar backup and wastewater for offices, shops, clinics, schools, campuses and secretariats. Cleaning, fleet washing, grease traps and water hygiene on a schedule. Staff transport through SpacePlacers. All on one monthly VAT invoice, with a named account manager, published response times and records ready for audit.'};
   C.government={...C.government, title:'Roads kept <em>moving</em>. Public assets kept running.',
-    lede:'Traffic control rooms, smart signals and enforcement cameras that make roads safer. Street and address maps, vehicle routing and drones for traffic and disasters. Streetlights, community water schemes, solar for schools and clinics, and public metering kept working on monthly care contracts. Revenue collection runs through our sister company Linili.'};
+    lede:'Traffic control rooms, smart signals and enforcement cameras that make roads safer. Street and address maps, vehicle routing and drones for traffic and disasters. Streetlights, community water schemes, solar for schools and clinics, and public metering kept working on monthly care contracts. Revenue collection runs through our sister company Linilis.'};
   /* Linds Care: equipment Linds owns, insures and maintains, paid monthly */
   Object.entries(DEFAULTS.services).forEach(([k,s])=>{
     if(/^Owned/.test(s.desc||'') || /-month term/.test(s.unit||'')){ s.care=true; if(!/^Linds Care/.test(s.desc||'')) s.desc='Linds Care: '+(s.desc||'').replace(/^./,c=>c.toLowerCase()); } });
@@ -2744,7 +2746,7 @@ DEFAULTS.cases = [
 /* =====================================================================
    Linds v3 (Nov 2026): four areas — Water, Power, Wastewater, Transportation.
    Solar systems and water equipment are sold outright, with optional care plans.
-   Bills, tokens, wallets and collections live on Linili. Non-utility add-ons removed.
+   Bills, tokens, wallets and collections live on Linilis. Non-utility add-ons removed.
    ===================================================================== */
 (()=>{
   const S=DEFAULTS.services;
@@ -2775,7 +2777,7 @@ DEFAULTS.cases = [
   set('us_model',{desc:'Load-flow and short-circuit models of power networks, hydraulic models of water mains, and sewer and storm models.'});
   set('up_speed',{desc:'Very fast fault clearing and light-sensing arc-flash detection for substations, switchrooms, pump stations and treatment plants.'});
   set('up_audit',{desc:'Settings, records and maintenance checked against the regulator’s rules, with a report you can hand to an inspector.'});
-  /* Retired: bills and tokens (now on Linili), home care, rides, health and insurance, fee collection, gas */
+  /* Retired: bills and tokens (now on Linilis), home care, rides, health and insurance, fee collection, gas */
   ['token','wash','tidy','full','commute','ev','e_common','e_wash','e_shuttle','e_evp','b_clean','b_fleet','b_bus','b_exec',
    'h_hmo','h_tele','h_home','h_kit','c_hmo','c_life','c_asset','c_clinic','u_gas','gv_collect','gv_fines','gv_fare',
    'in_exam','in_school','in_portal','in_dues','in_cpd','in_branch','in_good','in_dash','in_remind','in_facility'].forEach(k=>{ if(S[k]) S[k].active=false; });
@@ -2902,7 +2904,7 @@ function ensureNew(cfg){
   if((+cfg.lindsVer||0)<1){ cfg.bundles=cfg.bundles||{}; ['homes','businesses','government'].forEach(k=>cfg.bundles[k]=clone(DEFAULTS.bundles[k]));
     cfg.content=cfg.content||{}; ['home','homes','businesses','government'].forEach(k=>cfg.content[k]=clone(DEFAULTS.content[k]));
     cfg.services=cfg.services||{}; Object.entries(DEFAULTS.services).forEach(([k,d])=>{ if(d.care&&cfg.services[k]){ cfg.services[k].care=true; cfg.services[k].desc=d.desc; } });
-    cfg.vend.names=cfg.vend.names||{}; cfg.vend.names.pay='Linili'; cfg.lindsVer=1; }
+    cfg.vend.names=cfg.vend.names||{}; cfg.vend.names.pay='Linilis'; cfg.lindsVer=1; }
   if(!co.linili) co.linili=DEFAULTS.company.linili;
   if(!cfg.sla) cfg.sla=clone(DEFAULTS.sla);
   if(!Array.isArray(cfg.cases)) cfg.cases=clone(DEFAULTS.cases);
@@ -2915,7 +2917,7 @@ DEFAULTS.partners = {
   intro:'The companies, agencies and communities Linds works with, and what customers say about the work.',
   showSamples:true,
   list:[
-    {id:'p-linili', name:'Linili', kind:'Sister company', blurb:'Payments. Tokens, bills, wallet top-ups and settlement for every Linds plan.', url:'https://linili.io', logo:'', active:true},
+    {id:'p-linili', name:'Linilis', kind:'Sister company', blurb:'Payments. Tokens, bills, wallet top-ups and settlement for every Linds plan.', url:'https://linilis.com', logo:'', active:true},
     {id:'p-spaceplacers', name:'SpacePlacers', kind:'Sister company', blurb:'Fleet and dispatch for Linds crews and commuter rides, and the Trauma and Relief Network after a disaster.', url:'', logo:'', active:true},
     {id:'p-s1', name:'Power distribution partner', kind:'Utility', blurb:'Sample entry. Name the DisCo or utility Linds works for, and what Linds does for it.', url:'', logo:'', active:true, example:true},
     {id:'p-s2', name:'Equipment maker', kind:'Supplier or OEM', blurb:'Sample entry. A maker whose meters, inverters or pumps Linds installs and supports.', url:'', logo:'', active:true, example:true},
@@ -2970,7 +2972,7 @@ async function ldToken(){ if(!LD.s) return ''; if(Date.now()<LD.s.exp) return LD
   ldRf=ldRf||ldAuth('token?grant_type=refresh_token',{refresh_token:LD.s.rt}).then(ldKeep).catch(e=>{ if(e.status>=400&&e.status<500){ ldKeep(null); LD.team=false; LD.vendor=null; LD.mine=[]; } else throw e; }).finally(()=>{ ldRf=null; });
   await ldRf; return LD.s?LD.s.at:''; }
 async function ldReq(method,path,body,headers={}){ const t=await ldToken(), h={apikey:LINDS_DB.key,...headers}; if(t) h.Authorization='Bearer '+t; const raw=body instanceof Blob; if(body!=null&&!raw) h['Content-Type']='application/json';
-  const r=await fetch(LINDS_DB.url+path,{method,headers:h,body:body==null?undefined:raw?body:JSON.stringify(body)}); if(!r.ok) throw await ldErr(r); const x=await r.text(); return x?JSON.parse(x):null; }
+  const r=await fetch(LINDS_DB.url+path,{method,headers:h,body:body==null?undefined:raw?body:JSON.stringify(body)}); if(!r.ok) throw await ldErr(r); const x=await r.text(); return x?JSON.parse(lnFix(x)):null; }
 const ldGet=p=>ldReq('GET','/rest/v1/'+p);
 const ldAdd=(t,row,back)=>ldReq('POST','/rest/v1/'+t,row,{Prefer:back?'return=representation':'return=minimal'});
 const ldPut=(t,row)=>ldReq('POST','/rest/v1/'+t,row,{Prefer:'resolution=merge-duplicates,return=minimal'});
@@ -3365,7 +3367,7 @@ async function publishSettings(){
    ===================================================================== */
 const SEGS=['homes','estates','businesses','institutions','utilities','government','engineering'];
 const HOW = {
-  homes:['Three steps, then it runs itself',[['plan','Pick your plan','Choose your cartons from 50cl to 19L, add power, home care or mobility. Prices are fixed for the month with VAT and payment fees included.'],['card','Fund your Linili wallet','Top up by transfer, card, USSD or direct debit. Each plan is paid from the wallet on its due date, and you see every deduction.'],['van','We arrive on schedule','Our crews travel in the SpacePlacers fleet, on the day and time you chose, with any store items you ordered.']]],
+  homes:['Three steps, then it runs itself',[['plan','Pick your plan','Choose your cartons from 50cl to 19L, add power, home care or mobility. Prices are fixed for the month with VAT and payment fees included.'],['card','Fund your Linilis wallet','Top up by transfer, card, USSD or direct debit. Each plan is paid from the wallet on its due date, and you see every deduction.'],['van','We arrive on schedule','Our crews travel in the SpacePlacers fleet, on the day and time you chose, with any store items you ordered.']]],
   estates:['From survey to steady service',[['survey','Site survey','We inspect your water plant, wastewater system and metering and agree service levels with the facility manager.'],['contract','One estate contract','A single monthly price per unit, billed to the estate, with a live dashboard for the manager.'],['residents','Residents join too','Residents get member pricing on their own Linds home plans and book the shuttle in the app.']]],
   businesses:['Set up once, invoiced monthly',[['survey','Site survey','We size your water and power needs and agree delivery days and response times.'],['invoice','One monthly invoice','All plans on a single VAT invoice, with a named account manager.'],['records','Service records','Every delivery, visit and fault is logged and ready for audit.']]],
   utilities:['From first inspection to a network that runs better',[['survey','Inspect, test and model','We patrol the line, test the equipment or trace the fault, and model the network where the job needs it. You get a priced report.'],['contract','Plan and permit','We agree outage windows, permits-to-work and test plans with the network owner, so customers are warned in time.'],['wrench','Deliver, test and support','Crews and engineers do the work, test it and hand over photos, settings, drawings and test results, with care retainers after.']]],
@@ -3391,8 +3393,8 @@ const PROPOSE = {
   engineering:['Utilities, governments and industry','Share the scope and our engineers will respond with a proposal.',[['Organisation','text'],['Discipline (water, power, wastewater, automation)','text'],['Scope, e.g. water treatment plant upgrade','text'],['Work email','email']],'Request an engineering proposal']
 };
 const APP = {
-  homes:{title:'Your home, in one app', lede:'See deliveries, change your carton mix, check solar output and see what your plans cost.', feats:[['card','Paid from Linili','Plans are paid from your Linili wallet on their due dates.'],['spark','Reminders before each visit','A day before your delivery, the app reminds you what is coming and lets you change it.'],['pause','Pause or change in a tap','Pause deliveries while you travel, or change your carton mix before the next drop.']],
-    phone:()=>({who:'A. Okafor · Home account', label:'Linili wallet', bal:'₦64,200', sub:'Plans paid from here on their due dates', cards:`
+  homes:{title:'Your home, in one app', lede:'See deliveries, change your carton mix, check solar output and see what your plans cost.', feats:[['card','Paid from Linilis','Plans are paid from your Linilis wallet on their due dates.'],['spark','Reminders before each visit','A day before your delivery, the app reminds you what is coming and lets you change it.'],['pause','Pause or change in a tap','Pause deliveries while you travel, or change your carton mix before the next drop.']],
+    phone:()=>({who:'A. Okafor · Home account', label:'Linilis wallet', bal:'₦64,200', sub:'Plans paid from here on their due dates', cards:`
       <div class="card"><span class="t">Tomorrow · 8–10am</span><b>Water delivery</b><span class="muted">${mixText(CFG.presets.Family.q)} · Crew: Tunde and Musa</span></div>
       <div class="card alert"><span class="t">Coming up</span><b>Purifier filter change due in 6 days</b><span class="muted">Included in your purifier plan. Pick a time.</span><div class="acts"><button data-toast="Filter change booked for Saturday, 10am">Pick a time</button><button class="l" data-toast="We will remind you tomorrow">Later</button></div></div>
       <div class="card"><span class="t">Solar 5kVA · this month</span><b>214 kWh generated</b><div class="bar"><i style="width:78%"></i></div><span class="muted">About ₦96,000 of generator fuel avoided</span></div>
@@ -3639,7 +3641,7 @@ const SEG_EXTRA = {
     <section class="s"><div class="wrap"><div class="two"><div class="prose"><div class="eyebrow">Why institutions use Linds</div><h2>Recurring revenue, without the queues.</h2>
       <p>Exam bodies, schools and associations collect the same fees from the same people every cycle. Linds turns each cycle into a schedule: reminders go out before the deadline, payments arrive by the channel each person prefers, and the money settles to your account with a record your auditors can follow.</p>
       <ul><li>Federal bodies settle to the Treasury Single Account. Schools and associations settle to the account they designate.</li><li>Associations can split each payment between national, district and branch accounts.</li><li>Members abroad pay in dollars, pounds or euros and you receive naira.</li><li>Bulk payments: an employer or firm can pay dues or fees for a whole list of staff in one transfer.</li></ul></div>
-    <div class="panel"><h3>Ways candidates and members can pay</h3><div class="cl"><span>Online</span><b>Card, bank transfer and the Linili wallet</b><span></span><span>Phone</span><b>USSD on any network, no data needed</b><span></span><span>In person</span><b>Linds partner outlets and estate offices</b><span></span><span>Abroad</span><b>Pay in dollars, pounds or euros, settled in naira</b><span></span><span>Employer</span><b>One bulk payment for a list of staff</b><span></span></div>
+    <div class="panel"><h3>Ways candidates and members can pay</h3><div class="cl"><span>Online</span><b>Card, bank transfer and the Linilis wallet</b><span></span><span>Phone</span><b>USSD on any network, no data needed</b><span></span><span>In person</span><b>Linds partner outlets and estate offices</b><span></span><span>Abroad</span><b>Pay in dollars, pounds or euros, settled in naira</b><span></span><span>Employer</span><b>One bulk payment for a list of staff</b><span></span></div>
       <a class="btn red" href="#propose" data-scroll="propose" style="align-self:start">Talk to us about your institution</a></div></div></div></section>`; },
   government:()=>{ const gp=allProv().filter(p=>['gov','transit'].includes(p.svc)&&p.active);
     return `<section class="s" id="roads"><div class="wrap"><div class="two"><div class="prose"><div class="eyebrow">Smart roads · new</div><h2>Safer roads that help pay their way.</h2>
@@ -3656,7 +3658,7 @@ const SEG_EXTRA = {
     <section class="s"><div class="wrap"><div class="two"><div class="prose"><div class="eyebrow">Where the money goes</div><h2>Settled to the right account, every time.</h2>
       <p>Each payment carries the agency, revenue head and payer reference from the moment it is made. Federal agency collections settle to the Treasury Single Account at the Central Bank of Nigeria. State and local collections settle to the account each government designates.</p>
       <ul><li>Same-day settlement with a daily reconciliation file for the agency’s finance team.</li><li>No money is held in Linds accounts beyond the settlement window.</li><li>Every citizen gets an official receipt by SMS, email and in the Linds app.</li></ul></div>
-    <div class="panel"><h3>Ways citizens can pay</h3><div class="cl"><span>Online</span><b>Card, bank transfer and the Linili wallet</b><span></span><span>Phone</span><b>USSD on any network, no data needed</b><span></span><span>In person</span><b>Linds partner outlets and estate offices</b><span></span><span>Abroad</span><b>Pay in dollars, pounds or euros, settled in naira</b><span></span></div>
+    <div class="panel"><h3>Ways citizens can pay</h3><div class="cl"><span>Online</span><b>Card, bank transfer and the Linilis wallet</b><span></span><span>Phone</span><b>USSD on any network, no data needed</b><span></span><span>In person</span><b>Linds partner outlets and estate offices</b><span></span><span>Abroad</span><b>Pay in dollars, pounds or euros, settled in naira</b><span></span></div>
       <a class="btn red" href="#propose" data-scroll="propose" style="align-self:start">Talk to us about your agency</a></div></div></div></section>`; },
   homes:()=>`<section class="s"><div class="wrap"><div class="shead"><div class="eyebrow">What a Household plan covers</div><h2>Everything a home runs on, on one schedule.</h2></div>
     <div class="grid3">${[
@@ -3665,7 +3667,7 @@ const SEG_EXTRA = {
       ['Wastewater','Septic care with a yearly inspection and desludging on a calendar, so you never wait for an emergency truck.'],
       ['Home care and getting around','Car washes and cleaning on the same trip as your water, ' + CFG.pricing.comfortDiscount + '% cheaper with any Household essential, plus a Commuter Pass and EV charging.'],
       ['Health and cover','A family health plan, telemedicine, and insurance for your home and equipment, through licensed HMOs and insurers.'],
-      ['Bills and top-ups','Electricity and water tokens, cooking gas delivery, airtime and data, cable TV and estate levies, paid from your Linili wallet in a minute.']
+      ['Bills and top-ups','Electricity and water tokens, cooking gas delivery, airtime and data, cable TV and estate levies, paid from your Linilis wallet in a minute.']
     ].map(x=>`<div class="panel"><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`).join('')}</div>
     <div class="cta"><a class="btn red" href="#build" data-scroll="build">Build my plan</a><a class="btn soft" href="#bills" data-scroll="bills">Pay a bill</a><a class="btn soft" href="#retail">Shop home kit</a></div></div></section>
   <section class="s" id="bills"><div class="wrap"><div class="shead"><div class="eyebrow">Household bills with ${esc(svcBrand('pay'))}</div><h2>Tokens, gas, airtime and the bills in between.</h2><p>Tap a bill and you land in the checkout with it ready to go.</p></div>
@@ -3827,7 +3829,7 @@ function updateSummary(){
   PLAN={lines,total};
   $('sumLines').innerHTML = lines.length? lines.map(l=>`<div class="${l[1]<0?'disc':''}"><span>${esc(l[0])}</span><b>${l[1]<0?'−'+N(-l[1]):N(l[1])}</b></div>`).join('') : '<div><span>Pick at least one service</span></div>';
   $('sumTotal').textContent=N(total);
-  const perks=['Paid automatically from your Linili wallet','Pause or change your carton mix before any delivery'];
+  const perks=['Paid automatically from your Linilis wallet','Pause or change your carton mix before any delivery'];
   if(sel.power==='s3'||sel.power==='s5') perks.push('Free EV charging credit with your solar plan');
   if(ess) perks.push('Priority booking for Premium Comfort');
   $('sumPerks').innerHTML=perks.map(p=>`<li>${p}</li>`).join('');
@@ -3996,7 +3998,7 @@ function pageCheckout(){
         <label class="f" for="co-ref">Referral code (optional)<input type="text" id="co-ref" name="Referral code" placeholder="LIN-000000" autocomplete="off"></label>
         ${o.monthly?`<label class="f" for="co-start">Start date<input type="date" id="co-start" name="Start date" required></label><label class="f" for="co-day">Preferred delivery day<select id="co-day" name="Delivery day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option selected>Saturday</option></select></label>`:''}
       </div>
-      <h3>Pay with ${liniliMark(18)}</h3><p class="mini" style="margin:-6px 0 0">Payments are processed by Linili, our sister payments company. Linds never sees your card details.</p>
+      <h3>Pay with ${liniliMark(18)}</h3><p class="mini" style="margin:-6px 0 0">Payments are processed by Linilis, our sister payments company. Linds never sees your card details.</p>
       <div class="fgrid">${curSelect('co-cur',CURSEL,'Currency')}</div>
       <div class="paym opts" id="co-paym">${coMethods(CURSEL)}</div>
       <div id="co-fxnote">${fxNote(CURSEL)}${o.monthly&&CURSEL!=='NGN'?'<p class="fxnote">Monthly plans are priced in naira. Each month your card is charged in your currency at that day’s rate.</p>':''}</div>
@@ -4007,7 +4009,7 @@ function pageCheckout(){
   </div></div></section>`;
 }
 
-function coMethods(c){ const ms=c==='NGN'?['Linili wallet','Debit card','Bank transfer','USSD','Direct debit']:methodsFor(c), d={'Linili wallet':'Pay from your balance','Debit card':'Visa, Mastercard, Verve','Bank transfer':'From any Nigerian bank','USSD':'Dial a short code','Direct debit':'Monthly from your bank'};
+function coMethods(c){ const ms=c==='NGN'?['Linilis wallet','Debit card','Bank transfer','USSD','Direct debit']:methodsFor(c), d={'Linilis wallet':'Pay from your balance','Debit card':'Visa, Mastercard, Verve','Bank transfer':'From any Nigerian bank','USSD':'Dial a short code','Direct debit':'Monthly from your bank'};
   return ms.map((m,i)=>`<div class="opt"><input type="radio" name="Payment" id="pm-${i}" value="${m}" ${i===0?'checked':''}><label for="pm-${i}"><b>${m}</b><span>${d[m]||'Charged in '+c}</span></label></div>`).join(''); }
 const coBtn = (o,c) => { const t=c==='USD'?fmtCur(fxQuote(o.total,c).amt,'USD'):`${fmtCur(fxQuote(o.total,c).amt,c)} · ${fmtCur(usdOf(fxQuote(o.total,c).amt,c),'USD')}`; return o.monthly?`Start plan · ${t} / month`:`Pay ${t}`; };
 function wireCheckout(){ const s=$('co-cur'); if(!s||!ORDER) return; s.onchange=()=>{ CURSEL=s.value; lsSet('linds-cur',CURSEL); PAY.cur=CURSEL;
@@ -4028,7 +4030,7 @@ function pageAccountOld(){
   const lines=last?last.lines:[]; const total=last?last.total:0;
   let t=CFG.tiers[0]; CFG.tiers.forEach(x=>{ if(total>=x.min && x.mo===0) t=x; });
   return h+`<section class="s"><div class="wrap"><div class="two">
-    <div class="panel"><h3>Your plans</h3>${lines.length?`<div class="cl">${lines.map(l=>`<span>${l[1]<0?'Discount':'Plan'}</span><b>${esc(l[0])}</b><span class="num">${l[1]<0?'−'+N(-l[1]):N(l[1])}</span>`).join('')}</div><p class="muted">${last.monthly?`Total ${N(total)} a month, paid from your Linili wallet.`:`Order total ${N(total)}.`}</p>
+    <div class="panel"><h3>Your plans</h3>${lines.length?`<div class="cl">${lines.map(l=>`<span>${l[1]<0?'Discount':'Plan'}</span><b>${esc(l[0])}</b><span class="num">${l[1]<0?'−'+N(-l[1]):N(l[1])}</span>`).join('')}</div><p class="muted">${last.monthly?`Total ${N(total)} a month, paid from your Linilis wallet.`:`Order total ${N(total)}.`}</p>
       <div class="cta" style="margin-top:0"><a class="btn soft small" href="#build">Change plan</a><button class="btn soft small" data-toast="Deliveries paused until you resume them">Pause deliveries</button><button class="btn soft small" data-toast="Your next delivery is now Saturday">Reschedule next visit</button></div>`:`<p class="muted">No plans yet.</p><div class="cta" style="margin-top:0"><a class="btn red" href="#build">Build a plan</a></div>`}
       <h3 style="margin-top:10px">Contact details</h3><p class="muted">${esc(acc.id)}</p>
       <div class="cta" style="margin-top:0"><button class="btn soft small" id="signout">Sign out</button></div></div>
@@ -4087,7 +4089,7 @@ const FAQ = [
 function pageHelp(){ return phead('Help','Help and FAQs','Answers to the questions we hear most. Still stuck? Contact us and we will help.','help')+
   `<section class="s"><div class="wrap" style="max-width:860px">${FAQ.map(g=>`<h3 style="margin-top:20px">${g[0]}</h3>${g[1].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}`).join('')}<div class="cta"><a class="btn red" href="#contact">Contact us</a></div></div></section>`; }
 const LEGAL = {
-  terms:['Terms of service',[['Who we are','These terms cover services provided by '+'{name}'+' through the Linds website and app.'],['Your plan','Monthly plans renew each month until you pause or cancel. Fixed-term plans for solar systems and purifiers run for the term shown at checkout.'],['Prices and payment','Prices include VAT where it applies and payment processing fees. Plans are paid from your Linili wallet on their due dates. Companies on invoice terms pay within the days stated on the invoice.'],['Equipment we install','Equipment installed under a fixed-term plan remains the property of Linds until the end of the term. You agree to give our crews reasonable access for servicing.'],['Late payment','If an invoice stays unpaid after its due date, we send reminders and retry your saved payment method. After the number of days shown on your invoice we may pause Linds services and switch off Linds-owned equipment until the balance is cleared. We never disconnect supply from your electricity company.'],['Cancelling','You can cancel a monthly plan before its next billing date. Cancelling a fixed-term plan early may carry a charge for the unrecovered equipment cost, shown before you confirm.'],['Contact','Questions about these terms: {email}.']]],
+  terms:['Terms of service',[['Who we are','These terms cover services provided by '+'{name}'+' through the Linds website and app.'],['Your plan','Monthly plans renew each month until you pause or cancel. Fixed-term plans for solar systems and purifiers run for the term shown at checkout.'],['Prices and payment','Prices include VAT where it applies and payment processing fees. Plans are paid from your Linilis wallet on their due dates. Companies on invoice terms pay within the days stated on the invoice.'],['Equipment we install','Equipment installed under a fixed-term plan remains the property of Linds until the end of the term. You agree to give our crews reasonable access for servicing.'],['Late payment','If an invoice stays unpaid after its due date, we send reminders and retry your saved payment method. After the number of days shown on your invoice we may pause Linds services and switch off Linds-owned equipment until the balance is cleared. We never disconnect supply from your electricity company.'],['Cancelling','You can cancel a monthly plan before its next billing date. Cancelling a fixed-term plan early may carry a charge for the unrecovered equipment cost, shown before you confirm.'],['Contact','Questions about these terms: {email}.']]],
   privacy:['Privacy policy',[['What we collect','Your name, phone number, contact details, service address, plan, wallet and payment history, and the information you send us in forms. Identity checks (BVN or NIN) are carried out by our licensed partner; Linds keeps only the result.'],['Why we use it','To deliver your services, schedule visits, manage your plans and payments, and contact you about your account.'],['Who we share it with','Our fleet partner SpacePlacers receives the address and time of each visit. Payment providers process your payments. We do not sell your information.'],['How long we keep it','For as long as you have an account with us, and afterwards only as long as the law requires.'],['Your rights','You can ask to see, correct or delete your information by contacting {email}.']]],
   'card-terms':['Membership Card terms',[['What the card is','The Linds Membership Card is your Linds membership and account. It holds your balance, pays your Linds plans and LindsMarket purchases, and gives you member prices.'],['Member prices','Vendors and OEMs on LindsMarket offer a discount to card holders. The discount depends on your status and is shown as the member price on each listing and in your basket.'],['Pay-later limit','Silver, Gold and Premium members can use a pay-later limit on Linds plans and store purchases only. It is not a cash loan. Limits depend on your monthly plan spend, months paid on time and bundles used, and are reviewed monthly.'],['Card status','Your status is Standard, Silver, Gold or Premium. It rises when you meet the requirements shown on the Membership Card page.'],['Missed payments','If a payment is missed, the card drops one status and the pay-later limit falls with it. Clear the balance and pay on time for three months to move back up.'],['Monthly parts','At Gold and Premium, larger store purchases can be split into monthly parts as shown at checkout.']]]
 };
@@ -4099,7 +4101,7 @@ function pageLegal(key){ const L=LEGAL[key], c=CFG.company;
    Admin portal
    ===================================================================== */
 let ATAB='rcm';
-const ATABS=[['-','Revenue'],['rcm','Collections'],['customers','Customers'],['billing','Invoices and payments'],['dunning','Past due'],['assets','Assets and meters'],['linili','Linili connection'],['-','Website'],['overview','Overview'],['cases','Case studies'],['partners','Partners and testimonials'],['inbox','Enquiries'],['company','Company and contact'],['water','Water pricing'],['services','Plans and services'],['store','Store products'],...(LD.on?[['people','Vendors and team']]:[]),['text','Page text'],['blog','Blog'],['econ','Economics']];
+const ATABS=[['-','Revenue'],['rcm','Collections'],['customers','Customers'],['billing','Invoices and payments'],['dunning','Past due'],['assets','Assets and meters'],['linili','Linilis connection'],['-','Website'],['overview','Overview'],['cases','Case studies'],['partners','Partners and testimonials'],['inbox','Enquiries'],['company','Company and contact'],['water','Water pricing'],['services','Plans and services'],['store','Store products'],...(LD.on?[['people','Vendors and team']]:[]),['text','Page text'],['blog','Blog'],['econ','Economics']];
 function pageAdmin(){
   if(LD.on && !LD.team) return phead('Admin portal','Linds team','For the people who run Linds.','admin')+`<section class="s"><div class="wrap" style="max-width:620px">${!LD.ready?'<p class="muted">Opening…</p>':LD.s?`<div class="panel"><h3>This account is not on the team yet</h3><p class="muted">You are signed in as ${esc(LD.s.email)}. Ask a Linds team member to add you.</p><div class="cta"><button class="btn red" type="button" data-ldout>Sign out</button><a class="btn soft" href="#vendors">Go to vendors</a></div></div>`:ldSignHTML('Sign in to Admin','Use your Linds team email and password.')}</div></section>`;
   return phead('Admin portal','Run Linds','Customers, invoices, service rules, assets and meters, and every price, plan and page on the site.','admin')+
@@ -4145,7 +4147,7 @@ function renderAdminPanel(){
     const live=Object.values(D.services).filter(s=>s.active).length, prods=D.products.filter(p=>p.active).length;
     h=`<div class="kpis"><div class="kpi"><small>New enquiries</small><strong>${inbox.filter(i=>i.status!=='handled').length}</strong></div><div class="kpi"><small>Live services</small><strong>${live}</strong></div><div class="kpi"><small>Store products</small><strong>${prods}</strong></div><div class="kpi"><small>Water Family price</small><strong class="num">${N(svc('w_family',D).price)}</strong></div></div>
     <div class="panel"><h3>New enquiries by type</h3>${Object.keys(byType).length?`<div class="cl">${Object.entries(byType).map(([k,v])=>`<span>${esc(k)}</span><b>${v}</b><span></span>`).join('')}</div>`:'<p class="muted">No new enquiries.</p>'}<button class="btn soft small" data-atab-go="inbox" style="align-self:start">Open enquiries</button></div>
-    <div class="panel"><h3>What each section controls</h3><div class="cl">${[['Collections','Billing, collection health and the outbox'],['Customers','Customer records, plans and statements'],['Past due','Reminders, retries, pausing and restoring services'],['Assets and meters','Meters, solar kits and equipment with their technical data'],['Linili connection','Payments, events from Linili and the service rules Linds applies'],['Company and contact','Footer, contact page and legal pages'],['Water pricing','Carton costs, margins, VAT and the Starter, Family and Office mixes'],['Plans and services','Every plan and field service on the Household, Estates, Businesses, Utilities and Engineering pages, and the plan builder'],['Institutions','Review and approve exam bodies, schools and associations that register to collect through Linds'],['Store products','LindsMarket catalogue and prices, and the review queue for vendor and OEM listings'],['Blog','Posts on the Journal and the latest three in the footer'],['Page text','Home hero, the Payments headline and handwritten line, and hero text and bundle names on Household, Estates, Businesses, Utilities and Engineering'],['Economics','Subscriber mix and profit view, for you only']].map(r=>`<span>${r[0]}</span><b style="font-weight:500">${r[1]}</b><span></span>`).join('')}</div></div>
+    <div class="panel"><h3>What each section controls</h3><div class="cl">${[['Collections','Billing, collection health and the outbox'],['Customers','Customer records, plans and statements'],['Past due','Reminders, retries, pausing and restoring services'],['Assets and meters','Meters, solar kits and equipment with their technical data'],['Linilis connection','Payments, events from Linilis and the service rules Linds applies'],['Company and contact','Footer, contact page and legal pages'],['Water pricing','Carton costs, margins, VAT and the Starter, Family and Office mixes'],['Plans and services','Every plan and field service on the Household, Estates, Businesses, Utilities and Engineering pages, and the plan builder'],['Institutions','Review and approve exam bodies, schools and associations that register to collect through Linds'],['Store products','LindsMarket catalogue and prices, and the review queue for vendor and OEM listings'],['Blog','Posts on the Journal and the latest three in the footer'],['Page text','Home hero, the Payments headline and handwritten line, and hero text and bundle names on Household, Estates, Businesses, Utilities and Engineering'],['Economics','Subscriber mix and profit view, for you only']].map(r=>`<span>${r[0]}</span><b style="font-weight:500">${r[1]}</b><span></span>`).join('')}</div></div>
     ${SHARED&&!CAN_ADMIN?'<p class="anote">You are viewing as a visitor. Ask the site owner for editor access to publish changes.</p>':''}`;
   }
   if(ATAB==='inbox'){
@@ -4318,8 +4320,8 @@ const cBalance = cid => invsOf(cid).reduce((a,i)=>a+bal(i),0);
 const cOldest = cid => invsOf(cid).filter(i=>bal(i)>0 && invStatus(i)==='overdue').reduce((m,i)=>Math.max(m,dpd(i)),0);
 const cMonthly = c => { const sub=(c.plans||[]).reduce((a,p)=>a+(+p.amount||0),0); return sub - r10(sub*tierCfg(c.tier).disc/100); };
 const custName = id => (RC.customers[id]||{}).name || id || 'Walk-in customer';
-const MANDATES = ['Linili wallet','Card on file','Direct debit','Bank transfer','USSD'];
-const autoCharge = m => ['Linili wallet','Card on file','Direct debit'].includes(m);
+const MANDATES = ['Linilis wallet','Card on file','Direct debit','Bank transfer','USSD'];
+const autoCharge = m => ['Linilis wallet','Card on file','Direct debit'].includes(m);
 
 function buildInvoice(c, date){
   const t=tierCfg(c.tier), lines=(c.plans||[]).map(p=>[p.name, +p.amount||0]);
@@ -4330,7 +4332,7 @@ function buildInvoice(c, date){
 /* A charge attempt against the customer's mandate. Preview rule: a mandate marked with a failure reason fails; a wallet fails when short. */
 function attemptCharge(c, inv){
   const at=new Date().toISOString(), amt=bal(inv);
-  if(c.mandate==='Linili wallet'){ if((+c.wallet||0)>=amt){ c.wallet=(+c.wallet)-amt; return {at, ok:true, amt}; } return {at, ok:false, reason:'Wallet balance too low'}; }
+  if(c.mandate==='Linilis wallet'){ if((+c.wallet||0)>=amt){ c.wallet=(+c.wallet)-amt; return {at, ok:true, amt}; } return {at, ok:false, reason:'Wallet balance too low'}; }
   if(c.mandateFail) return {at, ok:false, reason:c.mandateFail};
   return {at, ok:true, amt};
 }
@@ -4438,14 +4440,14 @@ function monthsHTML(){
 function exampleData(){
   const T=TODAY(), S=id=>svc(id), P=id=>({svc:id, name:S(id).name, amount:S(id).price});
   const C=[
-    {id:'C-1001', name:'A. Okafor', kind:'Home', tier:'Gold', email:'a.okafor@example.com', phone:'0803 000 1001', address:'14 Palm Close', city:'Lekki', state:'Lagos', mandate:'Linili wallet', wallet:164200, plans:[P('w_family'),P('token'),P('septic'),P('wash')], off:2, sc:'good'},
+    {id:'C-1001', name:'A. Okafor', kind:'Home', tier:'Gold', email:'a.okafor@example.com', phone:'0803 000 1001', address:'14 Palm Close', city:'Lekki', state:'Lagos', mandate:'Linilis wallet', wallet:164200, plans:[P('w_family'),P('token'),P('septic'),P('wash')], off:2, sc:'good'},
     {id:'C-1002', name:'B. Adeyemi', kind:'Home', tier:'Silver', email:'b.adeyemi@example.com', phone:'0805 000 1002', address:'3 Ring Road', city:'Ibadan', state:'Oyo', mandate:'Card on file', mandateRef:'Visa •••• 4821', mandateFail:'Card expired', wallet:0, plans:[P('w_starter'),P('puri')], off:20, sc:'retry'},
     {id:'C-1003', name:'Greenfield Estate', kind:'Estate', tier:'Premium', email:'fm@greenfield.example.com', phone:'0809 000 1003', address:'Greenfield Estate, Block A office', city:'Gwarinpa', state:'FCT', mandate:'Bank transfer', mandateRef:'Virtual account 99••••1003', wallet:0, partner:'greenfield', plans:[{name:'Water plant care · 120 units', amount:300000},{name:'Smart metering · 120 units', amount:180000},{name:'Evacuation schedule · 120 units', amount:360000}], off:25, sc:'partial'},
     {id:'C-1004', name:'Harbour Dental Clinic', kind:'Business', tier:'Gold', email:'accounts@harbourdental.example.com', phone:'0812 000 1004', address:'22 Aba Road', city:'Port Harcourt', state:'Rivers', mandate:'Direct debit', mandateRef:'Mandate MND-55120', wallet:0, plans:[P('w_office'),P('s15')], off:8, sc:'good'},
     {id:'C-1005', name:'C. Nwosu', kind:'Home', tier:'Standard', email:'c.nwosu@example.com', phone:'0706 000 1005', address:'9 Ogui Road', city:'Enugu', state:'Enugu', mandate:'Card on file', mandateRef:'Verve •••• 0912', mandateFail:'Insufficient funds', wallet:0, plans:[P('w_starter'),P('token')], off:3, sc:'bad'},
     {id:'C-1006', name:'Sabon Gari Agro Processors', kind:'Business', tier:'Silver', email:'finance@sabongariagro.example.com', phone:'0810 000 1006', address:'Plot 7, Industrial Layout', city:'Kano', state:'Kano', mandate:'Bank transfer', mandateRef:'Virtual account 99••••1006', wallet:0, plans:[P('s10'),{name:'Fleet wash · 10 vehicles', amount:35000}], off:15, sc:'late'},
     {id:'C-1007', name:'D. Bello', kind:'Home', tier:'Premium', email:'d.bello@example.com', phone:'0802 000 1007', address:'5 Aminu Kano Crescent', city:'Wuse II', state:'FCT', mandate:'Direct debit', mandateRef:'Mandate MND-55177', wallet:0, plans:[P('s5'),P('full'),P('commute')], off:12, sc:'good'},
-    {id:'C-1008', name:'E. Eze', kind:'Home', tier:'Standard', email:'e.eze@example.com', phone:'0701 000 1008', address:'18 Ikwerre Road', city:'Port Harcourt', state:'Rivers', mandate:'Linili wallet', wallet:8500, plans:[], off:0, sc:'none'},
+    {id:'C-1008', name:'E. Eze', kind:'Home', tier:'Standard', email:'e.eze@example.com', phone:'0701 000 1008', address:'18 Ikwerre Road', city:'Port Harcourt', state:'Rivers', mandate:'Linilis wallet', wallet:8500, plans:[], off:0, sc:'none'},
     {id:'C-1009', name:'Northern Grid Services', kind:'Utility', tier:'Premium', email:'ap@northerngrid.example.com', phone:'0909 000 1009', address:'Network office, Ahmadu Bello Way', city:'Kaduna', state:'Kaduna', mandate:'Bank transfer', mandateRef:'PO-2026-118', terms:30, wallet:0, plans:[{name:'Network care retainer', amount:4500000}], off:5, sc:'utility'}
   ];
   const out={customers:[],invoices:[],payments:[],assets:[],vends:[],outbox:[]};
@@ -4536,7 +4538,7 @@ const fxOf = c => { const r=(CFG.fx.rates||[]).find(x=>x.c===c) || (CFG.fx.rates
   const ngn=+(((CFG.fx.rates||[]).find(x=>x.c==='NGN')||{}).usd)||1550; return {...r, rate: ngn/(+r.usd||1)}; };   /* rate = naira per unit, derived from the USD rates */
 function fxQuote(ngn, c){ const r=fxOf(c); if(r.c==='NGN') return {c:'NGN', amt:ngn, rate:1}; return {c:r.c, amt:ngn/(+r.rate||1)*(1+(+CFG.fx.margin||0)/100), rate:+r.rate||1}; }
 function fmtCur(amt, c){ const r=fxOf(c); if(r.c==='NGN') return NGNfmt(amt); const d=['XOF','KES'].includes(r.c)?0:2; return r.sym+(+amt||0).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}); }
-const METHODS_BY = {NGN:['Linili wallet','Debit card','Bank transfer','USSD'], USD:['International card','Apple Pay or Google Pay','Bank transfer (SWIFT)'], GBP:['International card','Apple Pay or Google Pay','Bank transfer (Faster Payments)'], EUR:['International card','Apple Pay or Google Pay','Bank transfer (SEPA)'], CAD:['International card','Apple Pay or Google Pay'], GHS:['Mobile money','Card'], KES:['M-Pesa and mobile money','Card'], ZAR:['Card','Instant EFT'], XOF:['Mobile money','Card']};
+const METHODS_BY = {NGN:['Linilis wallet','Debit card','Bank transfer','USSD'], USD:['International card','Apple Pay or Google Pay','Bank transfer (SWIFT)'], GBP:['International card','Apple Pay or Google Pay','Bank transfer (Faster Payments)'], EUR:['International card','Apple Pay or Google Pay','Bank transfer (SEPA)'], CAD:['International card','Apple Pay or Google Pay'], GHS:['Mobile money','Card'], KES:['M-Pesa and mobile money','Card'], ZAR:['Card','Instant EFT'], XOF:['Mobile money','Card']};
 const methodsFor = c => METHODS_BY[c] || ['International card'];
 const curSelect = (id, val, name) => `<label class="f" for="${id}">Pay in<select id="${id}"${name?` name="${name}"`:''}>${fxList().map(r=>`<option value="${r.c}" ${r.c===val?'selected':''}>${r.c} · ${esc(r.name)}</option>`).join('')}</select></label>`;
 function fxRows(ngn, c){ if(c==='NGN') return ''; const q=fxQuote(ngn,c);
@@ -4554,7 +4556,7 @@ function vendCalc(pv, amount, band, tier){
   return {fee, vat:amount-energy, energy, rate, units:energy/rate, unit:water?'m³':'kWh', charge:amount+fee};
 }
 const allVends = () => [...Object.values(RC.vends), ...VEND_SHARED.map(v=>({...v,id:v.id||v.ref}))].sort((a,b)=>String(b.at).localeCompare(String(a.at)));
-const PAY={cur:CURSEL, plan:'month', email:'', svc:'elec', prov:'', type:'Prepaid', meter:'', check:null, amount:5000, band:'A', tier:lsGet('linds-mtier','Standard'), method:'Linili wallet', contact:'', result:null, partner:null, vclass:'Car', tix:'Regular', qty:1, size:12.5, name:''};
+const PAY={cur:CURSEL, plan:'month', email:'', svc:'elec', prov:'', type:'Prepaid', meter:'', check:null, amount:5000, band:'A', tier:lsGet('linds-mtier','Standard'), method:'Linilis wallet', contact:'', result:null, partner:null, vclass:'Car', tix:'Regular', qty:1, size:12.5, name:''};
 const partnerIds = () => PAY.partner ? String(PAY.partner.providers||'').split(/[ ,]+/).filter(Boolean) : null;
 function payProviders(svcId=PAY.svc){
   const ids=partnerIds();
@@ -4578,7 +4580,7 @@ function payBody(partner){
   const s=psvc(PAY.svc);
   return `<div class="two"><div class="stack" id="payBox">${payFormHTML()}</div>
     <div class="stack" id="payAside">${payAsideHTML(s)}
-      <div class="panel"><div class="rowh"><h3>Linili wallet</h3><b class="num" id="walletMini">${N(walletGet().balance)}</b></div><p class="mini">${signedIn()?`${esc(svcBrand('pay'))} ID ${fmtId(lpId(acctGet().phone))}. `:''}Pay from your wallet for the lowest fees. Top up by transfer, card or USSD.</p><div class="qa"><a class="btn soft small" href="#fund">Top up card</a><a class="btn soft small" href="#membership">Card benefits</a></div></div>
+      <div class="panel"><div class="rowh"><h3>Linilis wallet</h3><b class="num" id="walletMini">${N(walletGet().balance)}</b></div><p class="mini">${signedIn()?`${esc(svcBrand('pay'))} ID ${fmtId(lpId(acctGet().phone))}. `:''}Pay from your wallet for the lowest fees. Top up by transfer, card or USSD.</p><div class="qa"><a class="btn soft small" href="#fund">Top up card</a><a class="btn soft small" href="#membership">Card benefits</a></div></div>
       <div class="panel"><h3>Fees by Membership Card status</h3><div class="cl">${CFG.tiers.map(t=>`<span>${tierPill(t.n)}</span><b>${tierCfg(t.n).vfee?N(tierCfg(t.n).vfee)+' per payment':'No fee'}</b><span class="mini">${tierCfg(t.n).disc?tierCfg(t.n).disc+'% off plans':''}</span>`).join('')}</div><a class="note" href="#membership">How membership status works</a></div>
       ${partner?'':`<form class="panel" data-form="invoice payment"><h3>Pay a Linds invoice</h3><div class="fgrid"><label class="f" for="ip-no">Invoice number<input type="text" id="ip-no" name="Invoice" placeholder="INV-…" required></label><label class="f" for="ip-amt">Amount (₦)<input type="number" id="ip-amt" name="Amount" min="100" required></label><label class="f wide" for="ip-ct">Phone or email for the receipt<input type="text" id="ip-ct" name="Contact" required></label></div><button class="btn red" type="submit">Pay invoice</button></form>`}
       ${recentVendsHTML()}</div></div>`;
@@ -4662,7 +4664,7 @@ function payFormHTML(){
       ${curSelect('pv-cur',PAY.cur)}</div>
     <div class="calc" id="pv-calc" aria-live="polite"></div>
     <h3>${s.id==='event'||s.id==='course'?3:4}. Pay</h3>
-    <div class="paym opts">${payMethods().map((m,i)=>`<div class="opt"><input type="radio" name="pvm" id="pvm-${i}" value="${m}" ${PAY.method===m?'checked':''}><label for="pvm-${i}"><b>${m}</b>${m==='Linili wallet'?`<span>Balance ${N(walletGet().balance)}</span>`:PAY.cur!=='NGN'?`<span>Charged in ${PAY.cur}</span>`:''}</label></div>`).join('')}</div>
+    <div class="paym opts">${payMethods().map((m,i)=>`<div class="opt"><input type="radio" name="pvm" id="pvm-${i}" value="${m}" ${PAY.method===m?'checked':''}><label for="pvm-${i}"><b>${m}</b>${m==='Linilis wallet'?`<span>Balance ${N(walletGet().balance)}</span>`:PAY.cur!=='NGN'?`<span>Charged in ${PAY.cur}</span>`:''}</label></div>`).join('')}</div>
     <div id="pv-err"></div>
     <button class="btn red" type="submit" id="pv-buy">${{token:'Pay and get token', voucher:'Pay and top up', pass:'Pay and get passes', receipt:'Pay now', order:'Pay and book delivery', access:'Pay and unlock'}[s.out]}</button>
   </form>`;
@@ -4732,7 +4734,7 @@ async function buyToken(){
   if(!['event','gas','course'].includes(s.id) && (a<pv.min||a>pv.max)){ err.innerHTML=`<p class="err">Enter an amount between ${N(pv.min)} and ${N(pv.max)}.</p>`; return; }
   if(!/^[0-9 +]{10,16}$/.test(PAY.contact)){ err.innerHTML='<p class="err">Enter a phone number for the SMS receipt.</p>'; return; }
   const r=vendCalc(pv,a,PAY.band,PAY.tier), qty=Math.max(1,+PAY.qty||1);
-  if(PAY.method==='Linili wallet' && walletGet().balance < r.charge){ err.innerHTML=`<p class="err">Your Linili wallet balance is ${N(walletGet().balance)}, short of ${N(r.charge)}. <a href="#fund">Top up your card</a> or choose another way to pay.</p>`; return; }
+  if(PAY.method==='Linilis wallet' && walletGet().balance < r.charge){ err.innerHTML=`<p class="err">Your Linilis wallet balance is ${N(walletGet().balance)}, short of ${N(r.charge)}. <a href="#fund">Top up your card</a> or choose another way to pay.</p>`; return; }
   err.innerHTML='';
   const pre={toll:'TOLL', ride:'RIDE', airtime:'AIR', tv:'TV', gas:'GAS', levy:'LEVY', event:'PASS', gov:'GOV', transit:'TRN', course:'LRN', edu:'EDU', dues:'DUES'}[s.id];
   const v={id:rid('VND-'), at:new Date().toISOString(), cust:(PAY.check&&PAY.check.cust)||'', meter:(s.id==='event'||s.id==='course')?PAY.name.trim():PAY.meter, cur:PAY.cur, curAmt:+fxQuote(a+r.fee,PAY.cur).amt.toFixed(2), prov:pv.id, svc:s.id, type:s.id==='elec'?PAY.type:'', amount:a, fee:r.fee, units:r.units?+r.units.toFixed(1):0, unit:r.unit||'',
@@ -4740,7 +4742,7 @@ async function buyToken(){
   if(s.id==='event'){ v.qty=qty; v.tix=PAY.tix; v.name=PAY.name.trim(); v.codes=Array.from({length:qty},()=>mkCode('PASS')); v.token=v.codes.join(' '); }
   if(s.id==='toll') v.vclass=PAY.vclass; if(s.id==='gas') v.size=PAY.size;
   if(s.id==='course'){ const p=(pv.plans||[]).find(x=>x.k===PAY.plan)||pv.plans[0]; const g=grantAccess(pv.id,p.k,v.token); v.plan=p.k; v.planLabel=p.label; v.until=g.until; v.name=PAY.name.trim(); v.email=PAY.email; }
-  if(PAY.method==='Linili wallet'){ walletMove(-(a+r.fee), `${svcLabel(s.id)} · ${pv.name}`, v.id); const wm=$('walletMini'); if(wm) wm.textContent=N(walletGet().balance); }
+  if(PAY.method==='Linilis wallet'){ walletMove(-(a+r.fee), `${svcLabel(s.id)} · ${pv.name}`, v.id); const wm=$('walletMini'); if(wm) wm.textContent=N(walletGet().balance); }
   const l=lsGet('linds-vends',[]); l.push(v); lsSet('linds-vends',l.slice(-30)); saveBiller(v);
   if(LD.on) ldAdd('vends',{id:v.id,data:v}).catch(()=>{});
   if(DB && UID){ try{ const ref=DB.doc('vends/'+UID), sn=await ref.get(), items=sn.exists?[...(sn.data().items||[])]:[]; items.push(v); await ref.set({items:items.slice(-100), updatedAt:v.at}); }catch(e){} }
@@ -4779,7 +4781,7 @@ function docInvoice(i){ const st=invStatus(i), c=RC.customers[i.cust]||{};
   <div class="foot">${autoCharge(c.mandate)?`This invoice is collected from your ${esc(c.mandate)}${c.mandateRef?' ('+esc(c.mandateRef)+')':''} on the due date.`:`Pay by bank transfer to your Linds account number${c.mandateRef?' ('+esc(c.mandateRef)+')':''}, or in the Linds app. Quote ${esc(i.id)}.`} Prices include VAT where it applies.</div></div>`; }
 function docReceipt(p){ return `<div class="paper">${letterhead('Receipt')}<div class="rowh">${billTo(p.cust)}<span class="stamp">Paid</span></div>
   <div class="meta"><div><small>Receipt</small>${esc(p.id)}</div><div><small>Date</small>${fmtD(p.date)}</div><div><small>Method</small>${esc(p.method)}</div><div><small>Reference</small>${esc(p.ref||'—')}</div></div>
-  <table><thead><tr><th>Applied to</th><th class="r">Amount</th></tr></thead><tbody>${(p.applied||[]).map(a=>`<tr><td>${esc(a[0])}</td><td class="r">${N(a[1])}</td></tr>`).join('')}${p.credit?`<tr><td>Added to Linili wallet</td><td class="r">${N(p.credit)}</td></tr>`:''}<tr class="tot"><td>Total received</td><td class="r">${N(p.amount)}</td></tr></tbody></table>
+  <table><thead><tr><th>Applied to</th><th class="r">Amount</th></tr></thead><tbody>${(p.applied||[]).map(a=>`<tr><td>${esc(a[0])}</td><td class="r">${N(a[1])}</td></tr>`).join('')}${p.credit?`<tr><td>Added to Linilis wallet</td><td class="r">${N(p.credit)}</td></tr>`:''}<tr class="tot"><td>Total received</td><td class="r">${N(p.amount)}</td></tr></tbody></table>
   <div class="foot">Thank you. Keep this receipt for your records.</div></div>`; }
 function docVend(v){ const pv=provOf(v.prov)||{}, s=psvc(v.svc||'elec');
   const title={token:v.svc==='water'?'Water token receipt':'Electricity token receipt', voucher:v.svc==='toll'?'Toll top-up receipt':v.svc==='transit'?'Transit top-up receipt':'Ride credit receipt', pass:'Event pass', receipt:svcName(v.svc)+' receipt', order:'Gas delivery receipt', access:'Access receipt'}[s.out];
@@ -4897,7 +4899,7 @@ function custModal(id){
   <div class="grid2"><div class="panel"><h3>Tokens bought</h3>${vs.length?`<div class="tbl"><table><tbody>${vs.map(v=>`<tr class="click" data-mx="vendo" data-id="${esc(v.id)}" tabindex="0"><td>${fmtT(v.at)}<span class="sub">${esc(v.meter)}</span></td><td>${v.units} ${esc(v.unit||'')}</td><td class="r">${N(v.amount)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No token purchases.</p>'}</div>
   <div class="panel"><h3>Messages</h3>${msgs.length?`<div class="tbl"><table><tbody>${msgs.map(m=>`<tr><td>${fmtT(m.at)}<span class="sub">${esc(m.kind)}</span></td><td>${esc(m.subject)}</td><td>${pill(m.status,m.status==='Sent'?'good':'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Nothing sent yet.</p>'}</div></div>`;
 }
-function custForm(id){ const c=id?RC.customers[id]:{tier:'Standard', kind:'Home', mandate:'Linili wallet'}; const parts=(CFG.vend.partners||[]);
+function custForm(id){ const c=id?RC.customers[id]:{tier:'Standard', kind:'Home', mandate:'Linilis wallet'}; const parts=(CFG.vend.partners||[]);
   const sel=(n,opts,v)=>`<select id="cf-${n}" name="${n}">${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
   const t=(n,l,v,ty='text',extra='')=>`<label class="f" for="cf-${n}">${l}<input type="${ty}" id="cf-${n}" name="${n}" value="${esc(v??'')}" ${extra}></label>`;
   return `<div class="mhead"><h3>${id?'Edit '+esc(c.name):'Add a customer'}</h3><div class="mact"><button class="btn soft small" data-mx="${id?'back':'close'}">${id?'Back':'Cancel'}</button></div></div>
@@ -4912,10 +4914,10 @@ function payModal(){ const M=MODAL, u=M.match?RC.payments[M.match]:null, cid=M.c
   return `<div class="mhead"><h3>${u?'Match a payment':'Record a payment'}</h3><div class="mact"><button class="btn soft small" data-mx="close">Cancel</button></div></div>
   ${u?`<p class="found"><b>${N(u.amount)}</b> received ${fmtD(u.date)} by ${esc(u.method)} · reference “${esc(u.ref)}”</p>`:''}
   <form class="panel" id="payFormEl"><div class="fgrid"><label class="f" for="pf-cust">Customer<select id="pf-cust" name="cust" required><option value="">Choose a customer</option>${custs().map(c=>`<option value="${esc(c.id)}" ${c.id===cid?'selected':''}>${esc(c.name)} · ${esc(c.id)}</option>`).join('')}</select></label>
-  <label class="f" for="pf-inv">Apply to invoice<select id="pf-inv" name="inv"><option value="">Oldest open invoices first</option><option value="__wallet" ${M.inv==='__wallet'?'selected':''}>Linili wallet only (top-up)</option>${open.map(i=>`<option value="${esc(i.id)}" ${i.id===M.inv?'selected':''}>${esc(i.id)} · ${N(bal(i))} due</option>`).join('')}</select></label>
+  <label class="f" for="pf-inv">Apply to invoice<select id="pf-inv" name="inv"><option value="">Oldest open invoices first</option><option value="__wallet" ${M.inv==='__wallet'?'selected':''}>Linilis wallet only (top-up)</option>${open.map(i=>`<option value="${esc(i.id)}" ${i.id===M.inv?'selected':''}>${esc(i.id)} · ${N(bal(i))} due</option>`).join('')}</select></label>
   <label class="f" for="pf-amt">Amount received ₦<input type="number" id="pf-amt" name="amount" min="1" value="${u?u.amount:(M.inv&&RC.invoices[M.inv]?bal(RC.invoices[M.inv]):'')}" ${u?'readonly':''} required></label>
   ${u?'':`<label class="f" for="pf-method">Method<select id="pf-method" name="method">${MANDATES.concat(['Cash at office','Cheque']).map(m=>`<option>${m}</option>`).join('')}</select></label><label class="f" for="pf-ref">Bank or gateway reference<input type="text" id="pf-ref" name="ref"></label><label class="f" for="pf-date">Date received<input type="date" id="pf-date" name="date" value="${TODAY()}"></label>`}</div>
-  <p class="mini">Anything above the invoices owed goes to the customer's Linili wallet. A receipt is queued for the customer.</p><button class="btn red" type="submit">Post payment</button></form>`; }
+  <p class="mini">Anything above the invoices owed goes to the customer's Linilis wallet. A receipt is queued for the customer.</p><button class="btn red" type="submit">Post payment</button></form>`; }
 
 /* ----- Assets ----- */
 const ASSET_TYPES = ['Prepaid electricity meter','Postpaid electricity meter','Smart water meter','Smart water meter fleet','Solar kit 3kVA','Solar kit 5kVA','Solar kit 10kVA','Solar kit 15kVA','Inverter battery','Under-sink purifier','Bottleless dispenser','EV charger','Telemetry unit','Water treatment plant','Transformer'];
@@ -5095,7 +5097,7 @@ document.addEventListener('click',e=>{ const c=e.target.closest('[data-open-cust
 rcLocalLoad();
 
 /* =====================================================================
-   Linili wallet: funding window, confirmation and history
+   Linilis wallet: funding window, confirmation and history
    (per browser in this preview; live balances sit on the Linds server)
    ===================================================================== */
 const walletGet = () => { const w=lsGet('linds-wallet',null)||{}; return {balance:+w.balance||0, history:w.history||[], va:w.va||null, auto:w.auto||null}; };
@@ -5151,7 +5153,7 @@ function wireFund(){
   const au=$('fundAuto'); if(au) au.onclick=()=>{ const w=walletGet(); w.auto={below:+$('au-below').value||2000, add:+$('au-add').value||10000}; walletSave(w); submitEntry('auto top-up mandate', {'Top up when below':N(w.auto.below), 'Add':N(w.auto.add)}); toast('Automatic top-up saved. Approve the mandate in your bank app.'); fundRender(); };
   const off=$('fundAutoOff'); if(off) off.onclick=()=>{ const w=walletGet(); w.auto=null; walletSave(w); toast('Automatic top-up turned off.'); fundRender(); };
   const ag=$('fundAgain'); if(ag) ag.onclick=()=>{ FUND.state='idle'; FUND.step=0; FUND.ref=''; fundRender(); };
-  const rc=$('fundRcpt'); if(rc) rc.onclick=()=>saveDoc(`Linds wallet receipt ${FUND.ref}.html`, `<div class="paper">${letterhead('Wallet top-up receipt')}<div class="meta"><div><small>Reference</small>${esc(FUND.ref)}</div><div><small>Date</small>${fmtT(new Date().toISOString())}</div><div><small>Method</small>${esc({transfer:'Bank transfer',card:'Debit card',ussd:'USSD'}[FUND.method])}</div><div><small>New balance</small>${N(walletGet().balance)}</div></div><table><tbody><tr class="tot"><td>Added to Linili wallet</td><td class="r">${N(FUND.credited)}</td></tr></tbody></table><div class="foot">Preview receipt: the credit was simulated.</div></div>`);
+  const rc=$('fundRcpt'); if(rc) rc.onclick=()=>saveDoc(`Linds wallet receipt ${FUND.ref}.html`, `<div class="paper">${letterhead('Wallet top-up receipt')}<div class="meta"><div><small>Reference</small>${esc(FUND.ref)}</div><div><small>Date</small>${fmtT(new Date().toISOString())}</div><div><small>Method</small>${esc({transfer:'Bank transfer',card:'Debit card',ussd:'USSD'}[FUND.method])}</div><div><small>New balance</small>${N(walletGet().balance)}</div></div><table><tbody><tr class="tot"><td>Added to Linilis wallet</td><td class="r">${N(FUND.credited)}</td></tr></tbody></table><div class="foot">Preview receipt: the credit was simulated.</div></div>`);
 }
 
 /* ----- Deep links: #pay-s-<service> opens a service, #pay-e-<event> opens an event ----- */
@@ -5204,7 +5206,7 @@ function pageAccount(){
         <div class="cl">${kycTiers().map((k,i)=>`<span>${i+1<=t.n?pill('Done','good'):pill('Next')}</span><b>${esc(k.name)}<span class="sub mini">${esc(k.needs)}</span></b><span class="num mini">${N(k.daily)}/day · ${k.maxBal?'hold '+N(k.maxBal):'no balance cap'}</span>`).join('')}</div>
         ${nxt?`<form class="stackform" id="kycForm"><label class="f" for="kyc-no">${t.n===1?'Your BVN or NIN (11 digits)':'Utility bill or tenancy reference for your address'}<input type="text" id="kyc-no" inputmode="${t.n===1?'numeric':'text'}" autocomplete="off" required></label><button class="btn red small" type="submit" style="align-self:start">Verify and move to ${esc(nxt.name)}</button><p class="mini">Checked by Linds' licensed partner. Linds keeps only the result, never the number itself.</p></form>`:'<p class="ok">You are fully verified.</p>'}</div>
       <div class="panel"><h3>Saved billers</h3>${billersGet().filter(b=>provOf(b.prov)).length?`<div class="cl">${billersGet().filter(b=>provOf(b.prov)).map(b=>`<span>${brandBadge(b.svc,13)}</span><b>${esc(b.meter)}<span class="sub mini">${esc((provOf(b.prov)||{}).name)}</span></b><button class="btn soft small" data-gosvc="${b.svc}" data-prov="${esc(b.prov)}" data-meter="${esc(b.meter)}">Pay again</button>`).join('')}</div><button class="btn soft small" id="billersClear" style="align-self:start">Clear saved billers</button>`:'<p class="muted">Meters, smartcards, membership and student numbers you pay for are saved here, so the next payment is one tap.</p>'}</div>
-      <div class="panel" id="refer"><h3>Invite friends, earn wallet credit</h3><p>Share your code. When a friend starts their first Linds plan with it, you both get <b>₦2,000</b> in your Linili wallet.</p>
+      <div class="panel" id="refer"><h3>Invite friends, earn wallet credit</h3><p>Share your code. When a friend starts their first Linds plan with it, you both get <b>₦2,000</b> in your Linilis wallet.</p>
         <div class="token" style="font-size:24px">LIN-${esc(lpId(a.phone).slice(-6))}</div>
         <div class="qa"><button class="btn soft small" data-copy="LIN-${esc(lpId(a.phone).slice(-6))}">Copy code</button><a class="btn soft small" href="https://wa.me/?text=${encodeURIComponent('Join me on Linds Utilities: trusted water, power, wastewater and transportation services for homes, estates and businesses. Use my code LIN-'+lpId(a.phone).slice(-6)+' when you start a plan. '+fullLink('household'))}" target="_blank" rel="noopener">Share on WhatsApp</a></div>
         <p class="mini">Example offer for the preview. Linds sets the amount and conditions before launch.</p></div>
@@ -5219,7 +5221,7 @@ function signinHTML(){
     <div class="qa">${['SMS','WhatsApp'].map(c=>`<button type="button" class="chip" data-sich="${c}" aria-pressed="${s.channel===c}">Code by ${c}</button>`).join('')}</div>${err}
     <button class="btn red" type="submit">Send my code</button><p class="note">New to Linds? Enter your number and we create your account after the code.</p>`;
   if(s.step===2) return `<h3>Enter the 6-digit code</h3><p class="muted">Sent by ${esc(s.channel)} to ${esc(s.phone)}.</p><label class="f" for="si-code">Code<input type="text" id="si-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><p class="note">In this preview any 6 digits work.</p>${err}<button class="btn red" type="submit">Continue</button><button type="button" class="btn soft small" id="si-back" style="align-self:start">Use a different number</button>`;
-  if(s.step===3 && s.isNew) return `<h3>Create your account</h3><p class="muted">Your ${esc(svcBrand('pay'))} ID will be <b class="num">${fmtId(lpId(s.phone))}</b>.</p><label class="f" for="si-name">Full name<input type="text" id="si-name" autocomplete="name"></label><div class="fgrid"><label class="f" for="si-pin">Choose a 4-digit PIN<input type="password" id="si-pin" inputmode="numeric" maxlength="4" autocomplete="new-password"></label><label class="f" for="si-pin2">Repeat PIN<input type="password" id="si-pin2" inputmode="numeric" maxlength="4" autocomplete="new-password"></label></div><p class="mini">Your PIN approves every payment from your Linili wallet. Never share it, even with Linds staff.</p>${err}<button class="btn red" type="submit">Create account</button>`;
+  if(s.step===3 && s.isNew) return `<h3>Create your account</h3><p class="muted">Your ${esc(svcBrand('pay'))} ID will be <b class="num">${fmtId(lpId(s.phone))}</b>.</p><label class="f" for="si-name">Full name<input type="text" id="si-name" autocomplete="name"></label><div class="fgrid"><label class="f" for="si-pin">Choose a 4-digit PIN<input type="password" id="si-pin" inputmode="numeric" maxlength="4" autocomplete="new-password"></label><label class="f" for="si-pin2">Repeat PIN<input type="password" id="si-pin2" inputmode="numeric" maxlength="4" autocomplete="new-password"></label></div><p class="mini">Your PIN approves every payment from your Linilis wallet. Never share it, even with Linds staff.</p>${err}<button class="btn red" type="submit">Create account</button>`;
   return '';
 }
 function numChangeHTML(){ const c=NC;
@@ -5480,12 +5482,12 @@ const GOV_DETAIL = {
     model:'Priced per campaign and per training group. Yearly refreshers can run on a retainer.',
     live:'Ready to quote now.'},
   gv_collect:{who:'State revenue services, ministries, agencies and local councils that collect recurring payments from citizens and businesses.',
-    steps:[['Agency onboarding','Linds and the agency agree the revenue heads, fees, settlement account and reporting format, and connect to the agency’s assessment records.'],['Bill reaches the citizen','The agency issues a demand notice or assessment. Linds adds a payment reference and a one-tap payment link by SMS, WhatsApp or email.'],['Citizen checks the bill','On LinGov the citizen enters the reference. Linds confirms the payer name and amount due with the agency before any money moves.'],['Payment','The citizen pays by Linili wallet, card, bank transfer, USSD, at a partner outlet or from abroad.'],['Official receipt','A receipt with the agency’s reference is issued at once and the agency’s record is marked paid.'],['Settlement and reporting','Collections settle to the TSA or state revenue account the same day, with a daily reconciliation file.']],
+    steps:[['Agency onboarding','Linds and the agency agree the revenue heads, fees, settlement account and reporting format, and connect to the agency’s assessment records.'],['Bill reaches the citizen','The agency issues a demand notice or assessment. Linds adds a payment reference and a one-tap payment link by SMS, WhatsApp or email.'],['Citizen checks the bill','On LinGov the citizen enters the reference. Linds confirms the payer name and amount due with the agency before any money moves.'],['Payment','The citizen pays by Linilis wallet, card, bank transfer, USSD, at a partner outlet or from abroad.'],['Official receipt','A receipt with the agency’s reference is issued at once and the agency’s record is marked paid.'],['Settlement and reporting','Collections settle to the TSA or state revenue account the same day, with a daily reconciliation file.']],
     gets:['Every revenue head in one collection channel','A live dashboard by revenue head, LGA and channel, with arrears lists','Reminders and autopilot payments that cut defaulters','Same-day settlement with a daily reconciliation file'],
-    sees:['One place to pay every government bill','Payer name and amount shown before paying','Reminders before each due date, and autopilot from their Linili wallet if they want it','An official receipt they can show anytime'],
+    sees:['One place to pay every government bill','Payer name and amount shown before paying','Reminders before each due date, and autopilot from their Linilis wallet if they want it','An official receipt they can show anytime'],
     live:'Approval as a collection platform, an agreement with each agency and a connection to its assessment records.'},
   gv_fare:{who:'State transport authorities, BRT and city bus operators, and rail operators.',
-    steps:[['Operator onboarding','Linds agrees fares, routes, card types and settlement with the transport authority and operators.'],['Rider tops up','Riders top up a transit card on LinTra, by USSD, at a partner outlet or from a Linili wallet.'],['Ride','Riders tap the card at the bus or station gate, or show a QR ticket bought on LinTra.'],['Fare deducted','The fare is deducted and the trip recorded against the route and vehicle.'],['Settlement','Fares settle to the authority and operators daily, split by the agreed shares.'],['Ridership reports','The authority sees trips by route, hour and station to plan services.']],
+    steps:[['Operator onboarding','Linds agrees fares, routes, card types and settlement with the transport authority and operators.'],['Rider tops up','Riders top up a transit card on LinTra, by USSD, at a partner outlet or from a Linilis wallet.'],['Ride','Riders tap the card at the bus or station gate, or show a QR ticket bought on LinTra.'],['Fare deducted','The fare is deducted and the trip recorded against the route and vehicle.'],['Settlement','Fares settle to the authority and operators daily, split by the agreed shares.'],['Ridership reports','The authority sees trips by route, hour and station to plan services.']],
     gets:['Cashless fares with less leakage','Ridership data by route and hour','Daily settlement split between authority and operators'],
     sees:['Top up anywhere, any time','No hunting for change at the bus stop','Card balance and trip history in the Linds app'],
     live:'An agreement with the transport authority and integration with the existing card and gate system, or new validators where none exist.'},
@@ -5621,8 +5623,8 @@ function pageGovSvc(id){
 }
 function pageGovBill(id){
   const pv=provOf(id), transit=pv.svc==='transit', brand=svcBrand(pv.svc), others=allProv().filter(p=>['gov','transit'].includes(p.svc)&&p.active&&p.id!==id);
-  const steps = transit ? [['Get a card or booking','Riders use the operator’s transit card, or book an intercity seat and get a booking reference.'],['Top up on '+brand,'Enter the card number or booking reference and choose an amount. Linds checks it with the operator first.'],['Pay','Pay by Linili wallet, card, transfer, USSD, at a partner outlet or from abroad.'],['Credit lands','The credit reaches the card or the booking is paid, with a receipt by SMS.'],['Ride','Tap the card at the gate or show the booking reference.'],['Settlement','Fares settle to the transport authority and operator daily.']]
-    : [['Assessment or bill','The agency issues a demand notice, assessment or bill for '+pv.name.toLowerCase()+', with a reference number.'],['Open '+brand,'The payer picks '+pv.name+' and enters the reference from the notice.'],['Check before paying','Linds confirms the payer name, period and amount due with the agency.'],['Pay','By Linili wallet, card, bank transfer, USSD, at a partner outlet, or from abroad in another currency.'],['Official receipt','A receipt with the agency’s reference arrives on screen and by SMS and email, and the agency’s record is marked paid.'],['Settlement','The money settles to the TSA or the state revenue account the same day, with a daily reconciliation file for the agency.']];
+  const steps = transit ? [['Get a card or booking','Riders use the operator’s transit card, or book an intercity seat and get a booking reference.'],['Top up on '+brand,'Enter the card number or booking reference and choose an amount. Linds checks it with the operator first.'],['Pay','Pay by Linilis wallet, card, transfer, USSD, at a partner outlet or from abroad.'],['Credit lands','The credit reaches the card or the booking is paid, with a receipt by SMS.'],['Ride','Tap the card at the gate or show the booking reference.'],['Settlement','Fares settle to the transport authority and operator daily.']]
+    : [['Assessment or bill','The agency issues a demand notice, assessment or bill for '+pv.name.toLowerCase()+', with a reference number.'],['Open '+brand,'The payer picks '+pv.name+' and enters the reference from the notice.'],['Check before paying','Linds confirms the payer name, period and amount due with the agency.'],['Pay','By Linilis wallet, card, bank transfer, USSD, at a partner outlet, or from abroad in another currency.'],['Official receipt','A receipt with the agency’s reference arrives on screen and by SMS and email, and the agency’s record is marked paid.'],['Settlement','The money settles to the TSA or the state revenue account the same day, with a daily reconciliation file for the agency.']];
   return phead('Government · '+esc(brand), esc(pv.name), esc(pv.area||''), 'government')+
   `<section class="s"><div class="wrap"><div class="qa" style="margin-bottom:18px">${pill('Preview · agency not yet connected','warn')}${pill('From '+N(pv.min))}</div>
     <div class="shead"><div class="eyebrow">How it works</div><h2>From ${transit?'top-up to ride':'notice to receipt'}.</h2></div>${flowHTML(steps)}
@@ -5655,7 +5657,7 @@ function pagePipes(){
   const opt=PIPE.groups.flatMap(g=>{ const b=(CFG.bundles[g[0]]||[]).find(x=>x.key==='pipes'); return b?b.ids.map(id=>svc(id)).filter(s=>s&&s.active).map(s=>`<option>${esc(g[2])}: ${esc(s.name)}</option>`):[]; }).join('');
   return phead('Service · For every customer', 'Pipe and pipeline <em>cleaning</em>', esc(PIPE.lede), 'pipes')+
   `<section class="s"><div class="wrap"><div class="two"><div class="prose"><div class="eyebrow">The problem</div><h2>Why lines block, and keep blocking.</h2><ul>${PIPE.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="artpanel">${banner('pipes','A pipe with a jetting nozzle clearing it, a manhole and a Linds van')}</div></div></div></section>
-  <section class="s"><div class="wrap"><div class="shead"><div class="eyebrow">Who it is for</div><h2>Pick the one that sounds like you.</h2><p>Plans with a monthly price are paid from your Linili wallet. Everything else is priced after a quick inspection.</p></div><div class="grid2">${panels}</div></div></section>
+  <section class="s"><div class="wrap"><div class="shead"><div class="eyebrow">Who it is for</div><h2>Pick the one that sounds like you.</h2><p>Plans with a monthly price are paid from your Linilis wallet. Everything else is priced after a quick inspection.</p></div><div class="grid2">${panels}</div></div></section>
   <section class="s"><div class="wrap"><div class="shead"><div class="eyebrow">How we clean</div><h2>The right method for the pipe.</h2></div><div class="grid3">${PIPE.methods.map(m=>`<div class="panel"><h3>${esc(m[0])}</h3><p class="muted">${esc(m[1])}</p></div>`).join('')}</div></div></section>
   <section class="s"><div class="wrap"><div class="shead"><div class="eyebrow">How it works</div><h2>From blocked to proven clear.</h2></div>${flowHTML(PIPE.steps)}</div></section>
   <section class="s"><div class="wrap"><div class="grid3">
@@ -5738,11 +5740,11 @@ function goBack(){ if(NAVSTACK.length>1){ NAVSTACK.pop(); BACKING=true; location
 
 /* =====================================================================
    Linds v2 pages: service plans and service levels, Linds Care, Report a fault,
-   Linili handoffs (bills, top-up), the account with an equipment register and a
-   monthly service report, case studies, and the Linili connection in Admin.
+   Linilis handoffs (bills, top-up), the account with an equipment register and a
+   monthly service report, case studies, and the Linilis connection in Admin.
    ===================================================================== */
 const LINILI = () => ((CFG.company||{}).linili) || DEFAULTS.company.linili;
-const liniliMark = (sz=15) => `<span class="lnlmark" style="font-size:${sz}px"><span class="l">Lin</span><span class="p">ili</span></span>`;
+const liniliMark = (sz=15) => `<span class="lnlmark" style="font-size:${sz}px"><span class="l">Lin</span><span class="p">ilis</span></span>`;
 const payByLinili = () => `<span class="pbl">Payments by ${liniliMark(13)}</span>`;
 const liniliLink = (path, label, cls='btn soft') => `<a class="${cls}" href="${esc(LINILI()+path)}" target="_blank" rel="noopener">${label}</a>`;
 const SEG_PAGE = {homes:'household', estates:'estates', businesses:'businesses'};
@@ -5764,7 +5766,7 @@ QLINKS.splice(0, QLINKS.length,
   ['fault','Report a fault','van','No water, a power fault or a blocked drain? A crew is assigned and you can track it.'],
   ['store','LindsMarket','van','Utility accessories and automation parts from verified vendors and OEMs.'],
   ['partners','Partners','residents','The companies and agencies Linds works with, and what customers say.']);
-HOW.homes[1][1] = ['card','Link your Linili ID','Your Linili wallet pays your plans. Top up by transfer, card or USSD, and each plan is paid on its due date.'];
+HOW.homes[1][1] = ['card','Link your Linilis ID','Your Linilis wallet pays your plans. Top up by transfer, card or USSD, and each plan is paid on its due date.'];
 CTA.government = [['propose','Request a government proposal','red'],['roads','Smart roads','ghost']];
 CTA.businesses = [['propose','Book a site survey','red'],['plans','See plans','ghost']];
 PROPOSE.businesses = ['Companies, schools, campuses and secretariats','Tell us about your sites and we will book a survey within five working days.',[['Organisation name','text'],['Number of sites','number'],['Your name','text'],['Work email','email']],'Book a site survey'];
@@ -5871,35 +5873,35 @@ submitEntry = async function(type, fields){ const e=await submitEntryBase(type, 
   if(type==='fault report'){ const L=lsGet('linds-faults',[]); L.unshift({ref:e.ref, at:e.at, fault:fields.Fault, where:fields.Location, urgent:!!fields.Urgent}); lsSet('linds-faults', L.slice(0,20)); }
   return e; };
 
-/* ----- Bills, top-ups and transfers now live on Linili ----- */
+/* ----- Bills, top-ups and transfers now live on Linilis ----- */
 function pagePay(){
   const T=[['Power tokens','Prepaid electricity for any DisCo. The token arrives on screen and by SMS.','LinPow'],['Linds water meters','Tokens for estates and buildings on Linds smart water metering.','LinWat'],['Linds cooking gas','Refills and cylinder swaps, delivered by Linds crews.','LinGas'],['Estate service charge','For estates that Linds runs: service charge, waste and levies by unit number.','LinEst']];
-  return phead('Pay a bill','Linds bills, paid on <em>Linili</em>.','Linds tokens, water meters, cooking gas and estate charges are paid through Linili, our sister payments company. Pay from your Linili wallet, by card or by bank transfer.','pay')
-  + `<section class="s"><div class="wrap"><div class="grid2 four">${T.map(t=>`<div class="panel"><span class="eyebrow">${esc(t[2])}</span><h3>${esc(t[0])}</h3><p class="muted">${esc(t[1])}</p>${liniliLink('/#bills','Pay on Linili →','btn red small')}</div>`).join('')}</div>
-    <p class="note" style="margin-top:12px">${payByLinili()} Linds never sees your card details. Receipts come from Linili and show on your Linds account.</p></div></section>
+  return phead('Pay a bill','Linds bills, paid on <em>Linilis</em>.','Linds tokens, water meters, cooking gas and estate charges are paid through Linilis, our sister payments company. Pay from your Linilis wallet, by card or by bank transfer.','pay')
+  + `<section class="s"><div class="wrap"><div class="grid2 four">${T.map(t=>`<div class="panel"><span class="eyebrow">${esc(t[2])}</span><h3>${esc(t[0])}</h3><p class="muted">${esc(t[1])}</p>${liniliLink('/#pay-collector','Pay on Linilis →','btn red small')}</div>`).join('')}</div>
+    <p class="note" style="margin-top:12px">${payByLinili()} Linds never sees your card details. Receipts come from Linilis and show on your Linds account.</p></div></section>
   <section class="s"><div class="wrap"><div class="two">
     <div class="panel"><h3>Never run out: token autopilot</h3><p class="muted">A Linds plan that buys your power tokens before your units run low, so an empty meter never means a generator night.</p><div class="rowh"><b class="num">${priceTxt(svc('token')||{unit:'Quote'})}</b>${svc('token')?`<button class="btn red small" data-sub="token">Start autopilot</button>`:''}</div></div>
-    <div class="panel"><h3>Everything else is on Linili</h3><p class="muted">Airtime and data, TV, tolls, transit fares, event passes, school and exam fees, membership dues and government bills, plus sending and requesting money with your phone number.</p>${liniliLink('','Go to Linili →','btn soft small')}</div>
+    <div class="panel"><h3>Everything else is on Linilis</h3><p class="muted">Airtime and data, TV, tolls, transit fares, event passes, school and exam fees, membership dues and government bills, plus sending and requesting money with your phone number.</p>${liniliLink('','Go to Linilis →','btn soft small')}</div>
   </div>
   <div class="panel" style="margin-top:16px"><h3>Token will not load?</h3><p class="muted">Check all 20 digits and press Enter. If the meter shows a key change message, your electricity company has updated its keys and you need two key change tokens first. <a href="#fault">Report it here</a> with your meter number and we send them free.</p></div></div></section>`;
 }
 function pageFund(){
-  return phead('Top up','Top up on <em>Linili</em>.','Your Linds plans are paid from your Linili wallet. Top it up there by transfer, card or USSD, and Linds plans are paid from it on their due dates.','account')
-  + `<section class="s"><div class="wrap" style="max-width:760px"><div class="panel"><ol class="howto"><li>Open Linili and sign in with the same phone number you use for Linds.</li><li>Top up by bank transfer to your own Linili account number, by card or by USSD. Automatic top-ups keep plans from failing.</li><li>Your new balance shows on your Linds account.</li></ol>
-    <div class="cta">${liniliLink('/#wallet','Top up on Linili →','btn red')}<a class="btn soft" href="#account">Back to my account</a></div><p class="note">${payByLinili()}</p></div></div></section>`;
+  return phead('Top up','Top up on <em>Linilis</em>.','Your Linds plans are paid from your Linilis wallet. Top it up there by transfer, card or USSD, and Linds plans are paid from it on their due dates.','account')
+  + `<section class="s"><div class="wrap" style="max-width:760px"><div class="panel"><ol class="howto"><li>Open Linilis and sign in with the same phone number you use for Linds.</li><li>Top up by bank transfer to your own Linilis account number, by card or by USSD. Automatic top-ups keep plans from failing.</li><li>Your new balance shows on your Linds account.</li></ol>
+    <div class="cta">${liniliLink('/#pay','Top up on Linilis →','btn red')}<a class="btn soft" href="#account">Back to my account</a></div><p class="note">${payByLinili()}</p></div></div></section>`;
 }
 function pageGovBill(){ return pagePay(); }
 
 /* ----- (v3.5) retired ----- */
 function pageMembership(){
   const mk=svcBrand('store');
-  return hero('Linds Membership Card','Member prices on <em>everything</em> Linds sells.','One card for every Linds customer. Save with every vendor and OEM on '+esc(mk)+', have your plans paid on their due dates, pay lower fees on Linds tokens, and grow into a pay-later limit on Linds plans as you pay on time. The card’s balance sits in your Linili wallet.','<a class="btn lemon" href="#household">Get your card with a plan</a><a class="btn ghost" href="'+esc(LINILI()+'/#wallet')+'" target="_blank" rel="noopener">Top up on Linili</a>',HERO_ART.account())
+  return hero('Linds Membership Card','Member prices on <em>everything</em> Linds sells.','One card for every Linds customer. Save with every vendor and OEM on '+esc(mk)+', have your plans paid on their due dates, pay lower fees on Linds tokens, and grow into a pay-later limit on Linds plans as you pay on time. The card’s balance sits in your Linilis wallet.','<a class="btn lemon" href="#household">Get your card with a plan</a><a class="btn ghost" href="'+esc(LINILI()+'/#pay')+'" target="_blank" rel="noopener">Top up on Linilis</a>',HERO_ART.account())
   + `<section class="s"><div class="wrap"><div class="perkrow"><div><b>Discounts from vendors</b>${mdiscOf(CFG.tiers[0].n)}% to ${maxMdisc()}% off every item on ${esc(mk)}, shown as a member price on each listing.</div><div><b>Plans paid on time</b>Your card pays each plan on its due date, with every deduction in the app.</div><div><b>Lower token fees</b>Fees on Linds tokens fall as your status rises. Premium members pay none.</div><div><b>Status that grows</b>Standard, Silver, Gold and Premium, earned by your plan spend and on-time payments.</div></div>
     <div class="tbl"><table><thead><tr><th>Status</th><th class="r">Off vendor products</th><th class="r">Off monthly plans</th><th class="r">Token fee</th><th>Also</th></tr></thead><tbody>${CFG.tiers.map(t=>{ const c=tierCfg(t.n); return `<tr><td>${tierPill(t.n)}</td><td class="r">${mdiscOf(t.n)}%</td><td class="r">${c.disc?c.disc+'%':'—'}</td><td class="r">${c.vfee?N(c.vfee):'Free'}</td><td>${esc(t.extra||'')}</td></tr>`; }).join('')}</tbody></table></div>
     <p class="note">Example rates for the preview. Linds confirms them with vendors before launch.</p></div></section>`
   + cardHTML()
   + `<section class="s"><div class="wrap"><div class="two">
-    <div class="panel"><h3>Your card and Linili</h3><p class="muted">Linds runs the membership: your status, member prices, plan discounts and pay-later limit on Linds plans. Linili, our sister payments company, holds the balance in your wallet with its licensed partners. One phone number signs you in to both.</p><p class="note">${payByLinili()}</p></div>
+    <div class="panel"><h3>Your card and Linilis</h3><p class="muted">Linds runs the membership: your status, member prices, plan discounts and pay-later limit on Linds plans. Linilis, our sister payments company, holds the balance in your wallet with its licensed partners. One phone number signs you in to both.</p><p class="note">${payByLinili()}</p></div>
     <div class="panel"><h3>Partner perks, coming soon</h3><p class="muted">Family health plans, telemedicine and home and equipment insurance through licensed partners, offered to card holders at member prices. Linds introduces the partner; the partner provides the cover.</p><button class="btn soft small" data-toast="We will let you know when partner perks open" style="align-self:start">Tell me when it opens</button></div>
   </div></div></section>`
   + `<section class="s"><div class="wrap"><div class="split"><div><div class="eyebrow">For vendors and OEMs</div><h3 style="margin-top:6px">Reach card holders with member prices</h3><p class="muted" style="margin-top:8px">Vendors and OEMs who list on ${esc(mk)} offer member prices in return for promotion to every Linds customer.</p></div><div class="stack"><a class="btn red" href="#vendors">Sell as a vendor or OEM</a><a class="btn soft" href="#store">Shop ${esc(mk)}</a></div></div></div></section>`;
@@ -5907,7 +5909,7 @@ function pageMembership(){
 
 /* ----- Account: plans, equipment register, monthly service report ----- */
 function idCardHTML(){ const a=acctGet(), w=walletGet(), last=lsGet('linds-last',null), total=last?last.total:0; let t=CFG.tiers[0]; CFG.tiers.forEach(x=>{ if(total>=x.min && x.mo===0) t=x; });
-  return `<div class="lcard" style="max-width:100%"><div class="lt"><span class="lb">LINDS</span><span class="status ${t.cls}">${esc(t.n)}</span></div><div><small style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#BDB3A6">Linili ID · card number</small><strong class="lpid">${a&&a.phone?fmtId(lpId(a.phone)):'Sign in'}</strong></div><div class="lim"><div><small>Balance in your Linili wallet</small><strong class="num">${N(w.balance)}</strong></div><span class="holder">${esc((a&&a.name)||'Linds member')}</span></div></div>`; }
+  return `<div class="lcard" style="max-width:100%"><div class="lt"><span class="lb">LINDS</span><span class="status ${t.cls}">${esc(t.n)}</span></div><div><small style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#BDB3A6">Linilis ID · card number</small><strong class="lpid">${a&&a.phone?fmtId(lpId(a.phone)):'Sign in'}</strong></div><div class="lim"><div><small>Balance in your Linilis wallet</small><strong class="num">${N(w.balance)}</strong></div><span class="holder">${esc((a&&a.name)||'Linds member')}</span></div></div>`; }
 const ASSET_RULES = [
   [/Solar 3kVA/i, 'Solar 3kVA kit', 'Panels, 3kVA inverter and batteries', 180, true],
   [/Solar 5kVA/i, 'Solar 5kVA kit', 'Panels, 5kVA inverter and batteries', 180, true],
@@ -5940,18 +5942,18 @@ function reportHTML(R){
     <p class="${R.met?'ok':'err'}" style="margin:0">${R.met?'Every service level was met this month. No credit due.':'A service level was missed. The credit is on your card.'}</p>`;
 }
 function reportDoc(a,R){
-  return `<div class="paper"><h1 style="margin:0">Linds service report · ${esc(R.month)}</h1><p>${esc((a&&a.name)||'Linds member')} · Linili ID ${a&&a.phone?fmtId(lpId(a.phone)):''}</p>
+  return `<div class="paper"><h1 style="margin:0">Linds service report · ${esc(R.month)}</h1><p>${esc((a&&a.name)||'Linds member')} · Linilis ID ${a&&a.phone?fmtId(lpId(a.phone)):''}</p>
   <table style="width:100%;border-collapse:collapse"><tbody>${[['Deliveries on time',R.deliveries?`${R.onTime} of ${R.deliveries}`:'—'],['Water delivered',R.litres?R.litres+' litres':'—'],['Backup power supplied',R.hrs?R.hrs+' hours':'—'],['Service visits',R.visits],['Faults reported',R.faults?`${R.faults}, fixed in ${R.fixH} hours`:'None'],['Service levels',R.met?'All met':'Missed: credit applied']].map(r=>`<tr><td style="padding:8px;border-bottom:1px solid #D9CFBF">${r[0]}</td><td style="padding:8px;border-bottom:1px solid #D9CFBF;text-align:right"><b>${r[1]}</b></td></tr>`).join('')}</tbody></table>
   ${R.example?'<p><i>Example figures for the preview.</i></p>':''}<div class="foot">${esc(CFG.company.name)} · ${esc(CFG.company.email)} · ${esc(CFG.company.phone)}</div></div>`;
 }
 function pageAccount(){
   const a=acctGet();
-  if(!signedIn()) return phead('Login / Sign up','Sign in to <em>Linds</em>','Use the phone or WhatsApp number you registered with. It is also your Linili ID. New to Linds? Enter your number and we create your account.','account')+`<section class="s"><div class="wrap" style="max-width:560px"><form class="panel" id="signinForm" novalidate>${signinHTML()}</form><p class="note" style="margin-top:10px">${payByLinili()} One number signs you in to Linds and Linili.</p></div></section>`;
+  if(!signedIn()) return phead('Login / Sign up','Sign in to <em>Linds</em>','Use the phone or WhatsApp number you registered with. It is also your Linilis ID. New to Linds? Enter your number and we create your account.','account')+`<section class="s"><div class="wrap" style="max-width:560px"><form class="panel" id="signinForm" novalidate>${signinHTML()}</form><p class="note" style="margin-top:10px">${payByLinili()} One number signs you in to Linds and Linilis.</p></div></section>`;
   const last=lsGet('linds-last',null), lines=last?last.lines:[], total=last?last.total:0, assets=myAssets(a,lines), R=monthReport(a);
   return phead('My account','Welcome back'+(a.name?', '+esc(a.name.split(' ')[0]):''),'','account')+`<section class="s"><div class="wrap"><div class="two">
     <div class="stack">${idCardHTML()}
-      <div class="qa">${liniliLink('/#wallet','Top up on Linili','btn red')}<a class="btn soft" href="#fault">Report a fault</a><a class="btn soft" href="#store">Shop ${esc(svcBrand('store'))}</a></div>
-      <div class="panel"><h3>Your plans</h3>${lines.length?`<div class="cl">${lines.map(l=>`<span>${l[1]<0?'Discount':'Plan'}</span><b>${esc(l[0])}</b><span class="num">${l[1]<0?'−'+N(-l[1]):N(l[1])}</span>`).join('')}</div><p class="muted">${last.monthly?`Total ${N(total)} a month, paid from your Linili wallet on the due date.`:`Order total ${N(total)}.`}</p>
+      <div class="qa">${liniliLink('/#pay','Top up on Linilis','btn red')}<a class="btn soft" href="#fault">Report a fault</a><a class="btn soft" href="#store">Shop ${esc(svcBrand('store'))}</a></div>
+      <div class="panel"><h3>Your plans</h3>${lines.length?`<div class="cl">${lines.map(l=>`<span>${l[1]<0?'Discount':'Plan'}</span><b>${esc(l[0])}</b><span class="num">${l[1]<0?'−'+N(-l[1]):N(l[1])}</span>`).join('')}</div><p class="muted">${last.monthly?`Total ${N(total)} a month, paid from your Linilis wallet on the due date.`:`Order total ${N(total)}.`}</p>
         <div class="cta" style="margin-top:0"><a class="btn soft small" href="#build">Change plan</a><button class="btn soft small" data-toast="Deliveries paused until you resume them">Pause deliveries</button><button class="btn soft small" data-toast="Your next visit is now Saturday">Reschedule next visit</button></div>
         <details class="slamini"><summary>Moving house?</summary><form data-form="moving house" class="stackform"><label class="f" for="mv-addr">New address<input type="text" id="mv-addr" name="New address" required></label><label class="f" for="mv-date">Moving date<input type="date" id="mv-date" name="Moving date" required></label><button class="btn red small" type="submit" style="align-self:start">Move my plans</button><p class="mini">Your plans and Linds Care equipment move with you. We survey the new address first.</p></form></details>`
         :`<p class="muted">No plans yet.</p><div class="cta" style="margin-top:0"><a class="btn red" href="#build">Build a plan</a><a class="btn soft" href="#household">See home plans</a></div>`}</div>
@@ -5962,16 +5964,16 @@ function pageAccount(){
         <div class="assets">${assets.map(x=>`<div class="asset"><div class="rowh"><b>${esc(x.name)}</b>${x.care?'<span class="carepill">Linds Care</span>':'<span class="pill">Yours</span>'}</div><span class="mini">${esc(x.parts)} · ${esc(x.id)}</span>
           <dl class="dl"><dt>Since</dt><dd>${fmtD(x.installed)}</dd><dt>Last service</dt><dd>${x.last?fmtD(x.last):'Not yet due'}</dd><dt>Next visit</dt><dd>${x.next?fmtD(x.next):'When you need us'}</dd></dl></div>`).join('')}</div>
         <a class="btn soft small" href="#fault" style="align-self:start">Report a fault on this equipment</a></div>
-      <div class="panel"><h3>Your Linili ID</h3><dl class="dl"><dt>Linili ID</dt><dd class="num">${fmtId(lpId(a.phone))}</dd><dt>Customer number</dt><dd>${esc(a.uid||'—')} <span class="mini">· stays the same if you change your number</span></dd><dt>Customer since</dt><dd>${fmtD(a.created||TODAY())}</dd></dl>
-        <p class="mini">Identity checks, wallet limits, number changes and transfers are managed on Linili.</p>${liniliLink('/#wallet','Manage on Linili →','btn soft small')}</div>
-      <div class="panel" id="refer"><h3>Invite friends, earn wallet credit</h3><p>Share your code. When a friend starts their first Linds plan with it, you both get <b>₦2,000</b> in your Linili wallet.</p>
+      <div class="panel"><h3>Your Linilis ID</h3><dl class="dl"><dt>Linilis ID</dt><dd class="num">${fmtId(lpId(a.phone))}</dd><dt>Customer number</dt><dd>${esc(a.uid||'—')} <span class="mini">· stays the same if you change your number</span></dd><dt>Customer since</dt><dd>${fmtD(a.created||TODAY())}</dd></dl>
+        <p class="mini">Identity checks, wallet limits, number changes and transfers are managed on Linilis.</p>${liniliLink('/#pay','Manage on Linilis →','btn soft small')}</div>
+      <div class="panel" id="refer"><h3>Invite friends, earn wallet credit</h3><p>Share your code. When a friend starts their first Linds plan with it, you both get <b>₦2,000</b> in your Linilis wallet.</p>
         <div class="token" style="font-size:24px">LIN-${esc(lpId(a.phone).slice(-6))}</div>
         <div class="qa"><button class="btn soft small" data-copy="LIN-${esc(lpId(a.phone).slice(-6))}">Copy code</button><a class="btn soft small" href="https://wa.me/?text=${encodeURIComponent('Join me on Linds Utilities: trusted water, power, wastewater and transportation services for homes, estates and businesses. Use my code LIN-'+lpId(a.phone).slice(-6)+' when you start a plan. '+fullLink('household'))}" target="_blank" rel="noopener">Share on WhatsApp</a></div>
         <p class="mini">Example offer for the preview. Linds sets the amount and conditions before launch.</p></div>
       <div class="cta" style="margin-top:0"><button class="btn soft small" id="signout">Sign out</button></div>
     </div></div></div></section>`;
 }
-function coMethods(c){ const ms=c==='NGN'?['Linili wallet','Debit card','Bank transfer','USSD','Direct debit']:methodsFor(c), lab={'Linili wallet':'Linili wallet'}, d={'Linili wallet':'Your Linili wallet balance','Debit card':'Visa, Mastercard, Verve','Bank transfer':'From any Nigerian bank','USSD':'Dial a short code','Direct debit':'Monthly from your bank'};
+function coMethods(c){ const ms=c==='NGN'?['Linilis wallet','Debit card','Bank transfer','USSD','Direct debit']:methodsFor(c), lab={'Linilis wallet':'Linilis wallet'}, d={'Linilis wallet':'Your Linilis wallet balance','Debit card':'Visa, Mastercard, Verve','Bank transfer':'From any Nigerian bank','USSD':'Dial a short code','Direct debit':'Monthly from your bank'};
   return ms.map((m,i)=>`<div class="opt"><input type="radio" name="Payment" id="pm-${i}" value="${m}" ${i===0?'checked':''}><label for="pm-${i}"><b>${lab[m]||m}</b><span>${d[m]||'Charged in '+c}</span></label></div>`).join(''); }
 
 /* ----- Case studies (Utility companies and Engineering) ----- */
@@ -5994,14 +5996,14 @@ document.addEventListener('click',e=>{
   const d=e.target.closest('[data-case-del]'); if(d){ DRAFT.cases.splice(+d.dataset.caseDel,1); DIRTY=true; refreshAdmin(); }
 });
 
-/* ----- Admin: the Linili connection replaces vending, institutions and the payments API ----- */
+/* ----- Admin: the Linilis connection replaces vending, institutions and the payments API ----- */
 function liniliPanel(){
   const cs=custs().slice(0,6), types=[['charge.success','Payment succeeded'],['subscription.renewed','Plan renewed'],['charge.failed','Renewal failed'],['charge.success','Payment succeeded'],['subscription.past_due','Past due'],['refund.processed','Refund processed']];
-  return `<div class="panel"><div class="rowh"><h3>Linili connection</h3>${pill('Connected · test mode','good')}</div>
-    <p class="note">Linds no longer holds customer money. Checkout, wallets, Linds tokens and transfers run on Linili. Linds receives signed events from Linili and applies its own service rules.</p>
-    <dl class="dl"><dt>Linili account</dt><dd>${esc(CFG.company.name)} · merchant</dd><dt>Webhook address</dt><dd class="mono">https://${esc(String(CFG.company.website||'lindsutils.com').replace(/^www\./,''))}/linili/events</dd><dt>Events</dt><dd>charge.success, charge.failed, subscription.renewed, subscription.past_due, refund.processed</dd><dt>Linili site</dt><dd>${inp('company.linili')}</dd></dl>
-    ${liniliLink('/#dash','Open the Linili dashboard →','btn soft small')}</div>
-  <div class="panel"><h3>Service rules</h3><div class="tbl"><table><thead><tr><th>When Linili reports</th><th>Linds does</th></tr></thead><tbody>
+  return `<div class="panel"><div class="rowh"><h3>Linilis connection</h3>${pill('Connected · test mode','good')}</div>
+    <p class="note">Linds no longer holds customer money. Checkout, wallets, Linds tokens and transfers run on Linilis. Linds receives signed events from Linilis and applies its own service rules.</p>
+    <dl class="dl"><dt>Linilis account</dt><dd>${esc(CFG.company.name)} · merchant</dd><dt>Webhook address</dt><dd class="mono">https://${esc(String(CFG.company.website||'lindsutils.com').replace(/^www\./,''))}/linili/events</dd><dt>Events</dt><dd>charge.success, charge.failed, subscription.renewed, subscription.past_due, refund.processed</dd><dt>Linilis site</dt><dd>${inp('company.linili')}</dd></dl>
+    ${liniliLink('/#dash','Open the Linilis dashboard →','btn soft small')}</div>
+  <div class="panel"><h3>Service rules</h3><div class="tbl"><table><thead><tr><th>When Linilis reports</th><th>Linds does</th></tr></thead><tbody>
     <tr><td>Payment succeeded or plan renewed</td><td>Marks the invoice paid, books the next visit and restores any paused service</td></tr>
     <tr><td>Renewal failed</td><td>Sends a reminder and keeps the service running through the customer’s grace days</td></tr>
     <tr><td>Past due</td><td>Pauses deliveries and moves prepaid meters to emergency credit only, by the Past due rules</td></tr>
@@ -6010,28 +6012,28 @@ function liniliPanel(){
 }
 
 
-/* FAQ and legal text for the Linili split */
+/* FAQ and legal text for the Linilis split */
 (()=>{
   const g = name => FAQ.find(x=>x[0]===name);
   const card = g('Membership Card and payments');
   if(card) card[1] = [
     ['What do I get with the Membership Card?','Member prices from every vendor and OEM on LindsMarket, lower fees on Linds tokens, plans paid on their due dates, and a pay-later limit on Linds plans once you reach Silver. The discount grows with your status.'],
-    ['Where is my card balance kept?','In your Linili wallet. Linili is our sister payments company and holds wallet balances with its licensed partners. Linds runs the membership: your status, member prices and plan discounts.'],
-    ['How do I top up?','Open Linili with the same phone number you use for Linds and top up by transfer, card or USSD. Your new balance shows on your Linds account straight away.']];
+    ['Where is my card balance kept?','In your Linilis wallet. Linilis is our sister payments company and holds wallet balances with its licensed partners. Linds runs the membership: your status, member prices and plan discounts.'],
+    ['How do I top up?','Open Linilis with the same phone number you use for Linds and top up by transfer, card or USSD. Your new balance shows on your Linds account straight away.']];
   const bills = g('Paying bills and fees'), tok = g('Tokens and bills');
   if(bills) FAQ.splice(FAQ.indexOf(bills), 1);
   if(tok) tok[1] = [
-    ['Where do I buy power or water tokens?','Linds tokens are paid through Linili. Start on the Pay a bill page, or turn on token autopilot so a Linds plan buys your units before they run out.'],
+    ['Where do I buy power or water tokens?','Linds tokens are paid through Linilis. Start on the Pay a bill page, or turn on token autopilot so a Linds plan buys your units before they run out.'],
     ['My meter rejects the token. What now?','Check all 20 digits. If the meter shows a key change message, load the two key change tokens (KCT) first. Report it on the Report a fault page and we send them free.'],
-    ['Can I pay airtime, TV, school fees or government bills here?','Those are on Linili, our sister payments company, together with sending and requesting money by phone number.'],
-    ['Can I pay in dollars, pounds or another currency?','Yes. Pick your currency at the top of any page and every price shows in it. At checkout Linili shows the rate and the amount before you pay.']];
+    ['Can I pay airtime, TV, school fees or government bills here?','Those are on Linilis, our sister payments company, together with sending and requesting money by phone number.'],
+    ['Can I pay in dollars, pounds or another currency?','Yes. Pick your currency at the top of any page and every price shows in it. At checkout Linilis shows the rate and the amount before you pay.']];
   const pl = g('Plans and deliveries');
   if(pl) pl[1].push(['What are Linds service levels?','Every plan states how often we visit, how fast we attend a fault and what you get back if we miss. See them under each plan on the Household, Estates and Corporates & Campuses pages. You also get a one-page service report each month in your account.'],
                     ['What is Linds Care?','Equipment Linds owns, insures and maintains for you on a monthly plan: solar systems, purifiers, dispensers and campus power. No upfront cost, parts replaced when they fail, and at the end of the term you can renew, upgrade or buy the kit.']);
   const pv = LEGAL.privacy && LEGAL.privacy[1].find(s=>s[0]==='What we collect');
-  if(pv) pv[1] = 'Your name, phone number, contact details, service address, plans, equipment and service history, and the information you send us in forms. Payments, wallet balances and identity checks are handled by Linili and its licensed partners; Linds receives the payment result.';
+  if(pv) pv[1] = 'Your name, phone number, contact details, service address, plans, equipment and service history, and the information you send us in forms. Payments, wallet balances and identity checks are handled by Linilis and its licensed partners; Linds receives the payment result.';
   const ct = LEGAL['card-terms'] && LEGAL['card-terms'][1].find(s=>s[0]==='What the card is');
-  if(ct) ct[1] = 'The Linds Membership Card is your Linds membership and account number. It pays your Linds plans and LindsMarket purchases from your Linili wallet, and gives you member prices. Linili, our sister payments company, holds the wallet balance with its licensed partners.';
+  if(ct) ct[1] = 'The Linds Membership Card is your Linds membership and account number. It pays your Linds plans and LindsMarket purchases from your Linilis wallet, and gives you member prices. Linilis, our sister payments company, holds the wallet balance with its licensed partners.';
 })();
 
 /* =====================================================================
@@ -6175,7 +6177,7 @@ function pageLinMap(){
   ${lmHowHTML()}${lmMoneyHTML()}`;
 }
 function lmHowHTML(){
-  const st=[['Spot it','A resident sees a transformer, a broken traffic light, a bus stop or a street with no sign.'],['Capture it','They open LinMap, pick what it is, stand next to it so the phone records the location, add a photo and a few details.'],['Others check it','Three nearby mappers confirm it, or a Linds field team does. Each check earns a small fee too.'],['Get paid','Once verified, the pay moves to the mapper’s wallet. They take it in their Linili wallet, as airtime or as a bank transfer.'],['The map gets used','Agencies plan roads and clinics on it, drone teams fly around its obstacles, utilities find unbilled meters, and businesses pick sites.'],['It stays current','Faults raise tickets for the crew. Gaps on the map pay double, so people go where the map is thin.']];
+  const st=[['Spot it','A resident sees a transformer, a broken traffic light, a bus stop or a street with no sign.'],['Capture it','They open LinMap, pick what it is, stand next to it so the phone records the location, add a photo and a few details.'],['Others check it','Three nearby mappers confirm it, or a Linds field team does. Each check earns a small fee too.'],['Get paid','Once verified, the pay moves to the mapper’s wallet. They take it in their Linilis wallet, as airtime or as a bank transfer.'],['The map gets used','Agencies plan roads and clinics on it, drone teams fly around its obstacles, utilities find unbilled meters, and businesses pick sites.'],['It stays current','Faults raise tickets for the crew. Gaps on the map pay double, so people go where the map is thin.']];
   return `<section class="s" id="lm-how"><div class="wrap"><div class="shead"><div class="eyebrow">How LinMap works</div><h2>From a phone photo to a map a city can plan with.</h2></div>${flowHTML(st)}
     <div class="grid3" style="margin-top:22px">
       <div class="panel"><h3>Fair and hard to cheat</h3><ul class="howto"><li>Pay is released only after verification, never on submission.</li><li>Full pay needs the phone’s location within 30 m of the asset. Pins placed by hand pay three-quarters.</li><li>Entries near an existing one are flagged as duplicates.</li><li>Daily earning caps rise as a mapper’s entries keep checking out.</li><li>Mappers whose checks disagree with the final result lose their check fee and their level.</li></ul></div>
@@ -6307,7 +6309,7 @@ function lmWalletHTML(){
     <div class="lm-sec"><h3>My entries</h3>${mine.length?mine.slice(0,8).map(m=>`<div class="lm-vrow">${lmDot(m.cat,m.status)}<div><b>${esc(LM_CAT[m.cat].n)}${m.f.name?' · '+esc(m.f.name):''}</b><small>${esc(m.id)} · ${esc(m.ref)} · ${m.status==='verified'?'Verified, '+NGNfmt(m.pay)+' paid':m.status==='rejected'?'Not confirmed, nothing paid':`${m.conf} of ${m.need||3} checks · ${NGNfmt(m.pay)} pending`}</small>
       <div class="qa"><button type="button" class="btn soft small" data-lm-go="${m.id}">Show</button>${m.status==='pending'?`<button type="button" class="btn soft small" data-lm-sim="${m.id}">Simulate neighbours checking (demo)</button>`:''}</div></div></div>`).join(''):'<p class="muted">Nothing yet. Add your first asset to start earning.</p>'}</div>
     ${P?`<div class="lm-sec"><h3>Withdraw</h3><p class="mini muted" style="margin:0">Paid to ${esc(P.name)}, ${esc(P.phone.replace(/^(\d{4})\d{4}/,'$1••••'))}. <button type="button" class="lm-link" data-lm-editp>Change</button></p>
-      <div class="lm-wd" role="radiogroup" aria-label="Withdraw to">${[['card','Linili wallet','Instant, no fee'],['airtime','Airtime','Any network, no fee'],['bank','Bank account','Via Linili, ₦25 fee']].map(o=>`<label class="lm-cat"><input type="radio" name="lmwd" value="${o[0]}" ${LM.wd===o[0]?'checked':''} data-lm-wd><span><b>${o[1]}</b><small>${o[2]} · minimum ${NGNfmt(mins[o[0]])}</small></span></label>`).join('')}</div>
+      <div class="lm-wd" role="radiogroup" aria-label="Withdraw to">${[['card','Linilis wallet','Instant, no fee'],['airtime','Airtime','Any network, no fee'],['bank','Bank account','Via Linilis, ₦25 fee']].map(o=>`<label class="lm-cat"><input type="radio" name="lmwd" value="${o[0]}" ${LM.wd===o[0]?'checked':''} data-lm-wd><span><b>${o[1]}</b><small>${o[2]} · minimum ${NGNfmt(mins[o[0]])}</small></span></label>`).join('')}</div>
       ${LM.wd==='bank'?'<p class="mini muted">Bank withdrawals above ₦50,000 a day need your BVN or NIN checked first, as banks require.</p>':''}
       <div class="qa"><button type="button" class="btn red" data-lm-withdraw ${w.avail<mins[LM.wd]?'disabled':''}>Withdraw ${NGNfmt(Math.max(0,w.avail-fees[LM.wd]))}${fees[LM.wd]?` after the ${NGNfmt(fees[LM.wd])} fee`:''}</button></div>${w.avail<mins[LM.wd]?`<p class="mini muted" style="margin:0">You need ${NGNfmt(mins[LM.wd])} ready to withdraw this way.</p>`:''}</div>`
      :`<form class="lm-sec" id="lmProfile" novalidate><h3>Set up payouts</h3><p class="mini muted" style="margin:0">We need a name and phone number to pay you. They are never shown on the map or shared with data buyers.</p><div class="fgrid"><label class="f" for="lmp-name"><span>Your name</span><input type="text" id="lmp-name" autocomplete="name" maxlength="60" value="${esc(LM.pname||'')}"></label><label class="f" for="lmp-phone"><span>Phone number</span><input type="tel" id="lmp-phone" autocomplete="tel" inputmode="numeric" maxlength="11" placeholder="080…" value="${esc(LM.pphone||'')}"></label></div><div class="err" id="lmpErr" role="alert"></div><div class="qa"><button type="submit" class="btn red">Save</button></div></form>`}
@@ -6434,7 +6436,7 @@ document.addEventListener('click',e=>{
   if(d.lmMission){ const i=LMS.missions.indexOf(d.lmMission); if(i>=0) LMS.missions.splice(i,1); else LMS.missions.push(d.lmMission); lmSave(); lmRefresh(); toast(i>=0?'You left the mission':'Joined. Your entries in this category now earn the mission rate.'); return; }
   if(d.lmMgo){ const m=LM_MISSIONS.find(x=>x.id===d.lmMgo); LM.lens='all'; LM.hide={}; Object.keys(LM_CAT).forEach(k=>{ if(k!==m.cat) LM.hide[k]=true; }); LM.gaps=true; LM.tab='map'; lmRefresh(); lmFit(); toast('Showing '+LM_CAT[m.cat].n.toLowerCase()+'s and the areas that pay more'); return; }
   if(d.lmSim){ lmSim(d.lmSim); return; }
-  if(d.lmWithdraw!==undefined){ const w=lmWallet(), fee=LM.wd==='bank'?25:0, amt=w.avail-fee; if(amt<=0) return; LMS.ledger.push({t:'payout',amt,fee,why:'Withdrawn to '+{card:'Linili wallet',airtime:'airtime',bank:'bank account'}[LM.wd]+(fee?' (₦25 fee)':''),at:Date.now(),d:lmToday()}); lmSave(); lmSide(); toast('Preview only: '+NGNfmt(amt)+' would be sent now'); return; }
+  if(d.lmWithdraw!==undefined){ const w=lmWallet(), fee=LM.wd==='bank'?25:0, amt=w.avail-fee; if(amt<=0) return; LMS.ledger.push({t:'payout',amt,fee,why:'Withdrawn to '+{card:'Linilis wallet',airtime:'airtime',bank:'bank account'}[LM.wd]+(fee?' (₦25 fee)':''),at:Date.now(),d:lmToday()}); lmSave(); lmSide(); toast('Preview only: '+NGNfmt(amt)+' would be sent now'); return; }
   if(d.lmEditp!==undefined){ LM.pname=LMS.profile.name; LM.pphone=LMS.profile.phone; LMS.profile=null; lmSave(); lmSide(); return; }
   if(d.lmReset!==undefined){ if(!t.dataset.armed){ t.dataset.armed='1'; t.textContent='Press again to clear your entries, checks and wallet history'; return; } Object.assign(LMS,{mine:[],checks:{},ledger:[],missions:[],faults:[]}); lmSave(); LM.draft=null; LM.step=1; lmRefresh(); toast('Preview data cleared'); return; }
   if(d.lmExport){ lmExport(d.lmExport); return; }
@@ -6555,7 +6557,7 @@ function bindPartnersAdmin(){
 function homeCardHTML(){ return ''; }
 function cardHTML(){ return ''; }
 function idCardHTML(){ const a=acctGet(), w=walletGet();
-  return `<div class="panel"><div class="rowh"><h3>Linili wallet</h3>${payByLinili()}</div><dl class="dl"><dt>Linili ID</dt><dd class="num">${a&&a.phone?fmtId(lpId(a.phone)):'Sign in to see it'}</dd><dt>Balance</dt><dd class="num">${N(w.balance)}</dd></dl><p class="mini" style="margin:0">Your Linds plans are paid from this wallet on their due dates. Linili, our sister payments company, holds the balance.</p></div>`; }
+  return `<div class="panel"><div class="rowh"><h3>Linilis wallet</h3>${payByLinili()}</div><dl class="dl"><dt>Linilis ID</dt><dd class="num">${a&&a.phone?fmtId(lpId(a.phone)):'Sign in to see it'}</dd><dt>Balance</dt><dd class="num">${N(w.balance)}</dd></dl><p class="mini" style="margin:0">Your Linds plans are paid from this wallet on their due dates. Linilis, our sister payments company, holds the balance.</p></div>`; }
 if(typeof LEGAL!=='undefined') delete LEGAL['card-terms'];
 
 const BASE_TITLE=document.title;
@@ -6734,9 +6736,9 @@ const CHAT = lsGet('linds-chat',null) || {log:[], contact:'', name:'', pending:'
 const saveChat = () => lsSet('linds-chat', {...CHAT, log:CHAT.log.slice(-60)});
 function isOpenNow(){ const d=new Date(), day=d.getDay(), h=d.getHours(); return day>=1 && day<=6 && h>=8 && h<18; }
 const CHAT_QUICK=[
-  ['fund','Top up my wallet',()=>`Your Linds plans are paid from your Linili wallet. <a href="#pay">Top up on Linili</a> by transfer, card or USSD, and the new balance shows on your Linds account.`],
+  ['fund','Top up my wallet',()=>`Your Linds plans are paid from your Linilis wallet. <a href="#pay">Top up on Linilis</a> by transfer, card or USSD, and the new balance shows on your Linds account.`],
   ['token','My token will not load',()=>`Check all 20 digits and press Enter. If the meter shows a key change message, you need two key change tokens first. Type your meter number here and we send them free.`],
-  ['bill','Pay a bill',()=>`Linds tokens, water meters, cooking gas and estate charges are paid through Linili. Start on <a href="#pay">Pay a bill</a>. Airtime, TV, school fees and government bills are on Linili too.`],
+  ['bill','Pay a bill',()=>`Linds tokens, water meters, cooking gas and estate charges are paid through Linilis. Start on <a href="#pay">Pay a bill</a>. Airtime, TV, school fees and government bills are on Linilis too.`],
   ['fault','Report a fault',()=>`Tell us on the <a href="#fault">Report a fault</a> page. You get a fault number by SMS and can track the crew there.`],
   ['plan','Start or change a plan',()=>`Build your plan on the <a href="#household">Household</a> page, or change it any time in <a href="#account">My account</a>.`],
   ['person','Talk to a person',()=>null]
@@ -6868,7 +6870,7 @@ function solarBuyHTML(){
 function transportExtra(){
   return `<section class="s" id="roads"><div class="wrap"><div class="two"><div class="prose"><div class="eyebrow">Smart roads</div><h2>Safer roads, run from one control room.</h2>
       <p>Most traffic trouble in our cities comes back to the same few gaps: signals that fail or run on fixed timings, no live view of the network, enforcement that depends on cash at the roadside, and no map of who lives where. Linds closes those gaps as one system.</p>
-      <ul><li>Map the streets and count the traffic, so every decision starts from data.</li><li>Run signals and incidents live from the traffic management centre, with drones for the view from above.</li><li>Enforce with cameras, with fines paid online straight to government accounts through our sister company Linili, so no cash changes hands at the roadside.</li><li>Keep signals, signs, lighting and kit working on maintenance contracts.</li></ul>
+      <ul><li>Map the streets and count the traffic, so every decision starts from data.</li><li>Run signals and incidents live from the traffic management centre, with drones for the view from above.</li><li>Enforce with cameras, with fines paid online straight to government accounts through our sister company Linilis, so no cash changes hands at the roadside.</li><li>Keep signals, signs, lighting and kit working on maintenance contracts.</li></ul>
       <div class="qa"><a class="btn red" href="#gov-prog-roads">See the smart roads programme</a><a class="btn soft" href="#gov-prog-response">Mapping, drones and emergency response</a></div></div>
     <div class="artpanel">${govLoop('roads')}</div></div></div></section>
   <section class="s" id="gov-pricing"><div class="wrap"><div class="shead"><div class="eyebrow">How each service is paid for</div><h2>Contracts that keep things working.</h2><p>Most services run on monthly or yearly contracts, so equipment keeps working long after the launch.</p></div>${govPayTable()}</div></section>`;
@@ -6960,7 +6962,7 @@ function updateSummary(){
   PLAN={lines,total};
   $('sumLines').innerHTML = lines.length? lines.map(l=>`<div><span>${esc(l[0])}</span><b>${N(l[1])}</b></div>`).join('') : '<div><span>Pick at least one service</span></div>';
   $('sumTotal').textContent=N(total);
-  $('sumPerks').innerHTML=['Paid automatically from your Linili wallet','Change your carton mix before any delivery','Skip deliveries while you travel'].map(p=>`<li>${p}</li>`).join('');
+  $('sumPerks').innerHTML=['Paid automatically from your Linilis wallet','Change your carton mix before any delivery','Skip deliveries while you travel'].map(p=>`<li>${p}</li>`).join('');
   let best=CFG.tiers[0]; CFG.tiers.forEach(t=>{ if(total>=t.min && 1>=t.b) best=t; });
   $('sumNote').textContent = '';
 }
@@ -6989,13 +6991,13 @@ function mxSave(t){
 }
 function pageMembership(){
   const mk=svcBrand('store');
-  return hero('Linds Membership Card','Member prices on <em>everything</em> Linds sells.','One card for every Linds customer. Save with every vendor and OEM on '+esc(mk)+', have your plans paid on their due dates, pay less for repair call-outs, and grow into a pay-later limit on Linds plans as you pay on time. The card’s balance sits in your Linili wallet.','<a class="btn lemon" href="#water">Get your card with a plan</a><a class="btn ghost" href="'+esc(LINILI()+'/#wallet')+'" target="_blank" rel="noopener">Top up on Linili</a>',HERO_ART.account())
+  return hero('Linds Membership Card','Member prices on <em>everything</em> Linds sells.','One card for every Linds customer. Save with every vendor and OEM on '+esc(mk)+', have your plans paid on their due dates, pay less for repair call-outs, and grow into a pay-later limit on Linds plans as you pay on time. The card’s balance sits in your Linilis wallet.','<a class="btn lemon" href="#water">Get your card with a plan</a><a class="btn ghost" href="'+esc(LINILI()+'/#pay')+'" target="_blank" rel="noopener">Top up on Linilis</a>',HERO_ART.account())
   + `<section class="s"><div class="wrap"><div class="perkrow"><div><b>Discounts from vendors</b>${mdiscOf(CFG.tiers[0].n)}% to ${maxMdisc()}% off every item on ${esc(mk)}, shown as a member price on each listing.</div><div><b>Plans paid on time</b>Your card pays each plan on its due date, with every deduction in the app.</div><div><b>Cheaper call-outs</b>Repair and emergency call-outs cost less as your status rises.</div><div><b>Status that grows</b>Standard, Silver, Gold and Premium, earned by your plan spend and on-time payments.</div></div>
     <div class="tbl"><table><thead><tr><th>Status</th><th class="r">Off vendor products</th><th class="r">Off monthly plans</th><th class="r">Off call-outs</th><th>Also</th></tr></thead><tbody>${CFG.tiers.map(t=>{ const c=tierCfg(t.n); return `<tr><td>${tierPill(t.n)}</td><td class="r">${mdiscOf(t.n)}%</td><td class="r">${c.disc?c.disc+'%':'—'}</td><td class="r">${callOff(t.n)?callOff(t.n)+'%':'—'}</td><td>${esc(t.extra||'')}</td></tr>`; }).join('')}</tbody></table></div>
     <p class="note">Example rates for the preview. Linds confirms them with vendors before launch.</p></div></section>`
   + cardHTML()
   + `<section class="s"><div class="wrap"><div class="two">
-    <div class="panel"><h3>Your card and Linili</h3><p class="muted">Linds runs the membership: your status, member prices, plan discounts and pay-later limit on Linds plans. Linili, our sister payments company, holds the balance in your wallet with its licensed partners, and is where you buy tokens and pay bills. One phone number signs you in to both.</p><p class="note">${payByLinili()}</p></div>
+    <div class="panel"><h3>Your card and Linilis</h3><p class="muted">Linds runs the membership: your status, member prices, plan discounts and pay-later limit on Linds plans. Linilis, our sister payments company, holds the balance in your wallet with its licensed partners, and is where you buy tokens and pay bills. One phone number signs you in to both.</p><p class="note">${payByLinili()}</p></div>
     <div class="panel"><h3>For vendors and OEMs</h3><p class="muted">Vendors and OEMs who list on ${esc(mk)} offer member prices in return for promotion to every Linds customer.</p><div class="qa"><a class="btn red small" href="#vendors">Sell as a vendor or OEM</a><a class="btn soft small" href="#store">Shop ${esc(mk)}</a></div></div>
   </div></div></section>`;
 }
@@ -7003,10 +7005,10 @@ function pageMembership(){
 /* ----- Help ----- */
 FAQ.splice(0, FAQ.length,
   ['Water',[['How is water priced?','Tell us your household size and the cartons you like, and we send a quote for the plan. After that you can change the mix in the app before any delivery.'],['Can I pause deliveries?','Yes. Skip deliveries for up to two months a year from the app, for example while you travel.'],['Who owns the purifier or dispenser?','You do. You buy it outright and Linds fits it. Add Filter Care and we change the filters on schedule, test the water at every visit and repair it if it fails.'],['Do you supply water treatment chemicals?','Yes. Water authorities, estates and industry can take chemicals on contract, or hand Linds the whole job from supply and dosing to daily testing and the monthly report. Small buyers can order packs in LindsMarket.']]],
-  ['Power and solar',[['Do I own the solar system?','Yes, from the day it is commissioned. You pay for the system once, the makers’ warranties are registered in your name, and Linds adds a 12-month workmanship warranty.'],['How is solar priced?','Every system is quoted after a free site survey, because the right size depends on your loads, battery hours, roof and cable runs. Your written quote is held for 7 days because equipment prices move with the exchange rate. You pay 70% to order and 30% when the system is commissioned.'],['What does Solar Care cover?','Scheduled visits to clean the panels and check the battery, inverter and wiring, remote alerts, and fast fault response. It covers systems from Linds or from any other installer.'],['Where do I buy power tokens?','On Linili, our sister payments company. Linds fixes and maintains the equipment; Linili handles tokens, bills and wallets.']]],
+  ['Power and solar',[['Do I own the solar system?','Yes, from the day it is commissioned. You pay for the system once, the makers’ warranties are registered in your name, and Linds adds a 12-month workmanship warranty.'],['How is solar priced?','Every system is quoted after a free site survey, because the right size depends on your loads, battery hours, roof and cable runs. Your written quote is held for 7 days because equipment prices move with the exchange rate. You pay 70% to order and 30% when the system is commissioned.'],['What does Solar Care cover?','Scheduled visits to clean the panels and check the battery, inverter and wiring, remote alerts, and fast fault response. It covers systems from Linds or from any other installer.'],['Where do I buy power tokens?','On Linilis, our sister payments company. Linds fixes and maintains the equipment; Linilis handles tokens, bills and wallets.']]],
   ['Wastewater',[['My drain keeps blocking. What will you do differently?','We find the cause first, usually with a camera, then clean the whole line end to end by jetting rather than pushing the blockage further down. You get the before and after video, and a plan brings us back before it blocks again.'],['Do you clean the pipes as well as the tank?','Yes. Clean Water Lines flushes, descales and disinfects the pipes from your tank to every tap, then tests the water.'],['Do you service grease traps?','Yes. Traps are emptied and kitchen lines jetted weekly to monthly, the grease goes to licensed handlers, and you get service records to show inspectors.']]],
-  ['Transportation',[['Who do you work with on roads?','Ministries of transport and works, traffic management agencies, road safety corps, local councils and city administrations, and also estates, campuses and industrial sites with their own roads.'],['How are traffic fines paid?','Online, straight to government accounts, through our sister company Linili. No cash changes hands at the roadside.']]],
-  ['Payments',[['How do I pay for my Linds plans?','From your Linili wallet. Linili is our sister payments company. Top up there by bank transfer, card or USSD, and each Linds plan is paid from the wallet on its due date. Companies and estates can ask for one monthly invoice instead.'],['Where are tokens and bills paid?','On Linili, with the same phone number you use for Linds. Linds fixes and maintains the equipment, and Linili handles the money.'],['What happens if a payment fails?','We send a reminder and try again over the next few days. If the plan stays unpaid, visits pause until it is cleared, and they restart on their own once it is paid.'],['Do some customers get lower prices?','No. Every Linds customer pays the same published price for the same plan. Estates and large sites are priced on a written quote for their site.']]],
+  ['Transportation',[['Who do you work with on roads?','Ministries of transport and works, traffic management agencies, road safety corps, local councils and city administrations, and also estates, campuses and industrial sites with their own roads.'],['How are traffic fines paid?','Online, straight to government accounts, through our sister company Linilis. No cash changes hands at the roadside.']]],
+  ['Payments',[['How do I pay for my Linds plans?','From your Linilis wallet. Linilis is our sister payments company. Top up there by bank transfer, card or USSD, and each Linds plan is paid from the wallet on its due date. Companies and estates can ask for one monthly invoice instead.'],['Where are tokens and bills paid?','On Linilis, with the same phone number you use for Linds. Linds fixes and maintains the equipment, and Linilis handles the money.'],['What happens if a payment fails?','We send a reminder and try again over the next few days. If the plan stays unpaid, visits pause until it is cleared, and they restart on their own once it is paid.'],['Do some customers get lower prices?','No. Every Linds customer pays the same published price for the same plan. Estates and large sites are priced on a written quote for their site.']]],
   ['Selling on LindsMarket',[['Who can sell?','Manufacturers, original equipment makers (OEMs), authorised distributors and dealers, engineering suppliers and local makers. Apply on the Vendors/OEMs page and we check your registration and brand authorisations.'],['Can I price in my own currency?','Yes. Pick your currency when you list. Buyers see it in their own currency with the US dollar equivalent, and you are paid in the currency you priced in.'],['What does it cost to sell?','Listing is free. Linds takes a commission on each completed sale set in your vendor agreement.']]],
   ['About Linds',[['Who comes to my home?','Linds crews, vetted and trained. You see the crew’s name and photo in the app before every visit.'],['Do you work outside my state?','Linds serves customers across states and is expanding. Tell us your location through the contact form and we will confirm coverage.'],['How do I request an engineering proposal?','Use the quote form at the bottom of the Water, Power or Wastewater page, or contact us with the scope and location of the work.']]]
 );
@@ -7014,7 +7016,7 @@ CHAT_QUICK.splice(0, CHAT_QUICK.length,
   ['fault','Report a fault',()=>`Tell us on the <a href="#fault">Report a fault</a> page. You get a fault number by SMS and can track the crew there.`],
   ['solar','Buy solar',()=>`Solar systems are sold outright, installed by Linds. See prices and book a free survey on the <a href="#solar">Power</a> page.`],
   ['plan','Start a water plan',()=>`Ask for a quote on the <a href="#water">Water</a> page, or change your plan any time in <a href="#account">My account</a>.`],
-  ['bill','Buy tokens or pay a bill',()=>`Tokens, bills and wallet top-ups are on Linili, our sister payments company, with the same phone number you use for Linds.`],
+  ['bill','Buy tokens or pay a bill',()=>`Tokens, bills and wallet top-ups are on Linilis, our sister payments company, with the same phone number you use for Linds.`],
   ['person','Talk to a person',()=>null]);
 
 
@@ -7055,11 +7057,11 @@ document.addEventListener('click',e=>{ const a=e.target.closest('[data-pickcta]'
   if(href==='#chem-request'){ e.preventDefault(); const sel=$('ch-svc'); if(sel) sel.value = names.length===1 ? names[0] : 'The whole job, supply to report'; $('chem-request').scrollIntoView({behavior:'smooth'}); return; }
   if(href==='#propose'){ e.preventDefault(); const f=$(`pp-${CUR}-topic`); if(f) f.value=topic; const pr=$('propose'); if(pr) pr.scrollIntoView({behavior:'smooth'}); return; }
 });
-/* ----- Bills and tokens: handed to Linili ----- */
+/* ----- Bills and tokens: handed to Linilis ----- */
 PIPE.groups.forEach(g=>{ g[2]={homes:'Homes',estates:'Estates',businesses:'Businesses',utilities:'Industry and utilities'}[g[0]]||g[2]; });
 function pagePay(){
-  return phead('Bills and tokens','Bills, tokens and top-ups are on <em>Linili</em>.','Linili is our sister payments company. Buy power and water tokens, pay bills and top up your wallet there, with the same phone number you use for Linds. Linds fixes and maintains the equipment; Linili handles the money.','pay')
-  + `<section class="s"><div class="wrap"><div class="two"><div class="panel"><h3>Go to Linili</h3><p class="muted">Tokens for any DisCo, Linds smart water meters, estate charges, airtime, TV and more, with receipts that also show on your Linds account.</p><div class="qa">${liniliLink('/','Open Linili →','btn red')}${liniliLink('/#wallet','Top up your wallet','btn soft')}</div><p class="note">${payByLinili()}</p></div>
+  return phead('Bills and tokens','Bills, tokens and top-ups are on <em>Linilis</em>.','Linilis is our sister payments company. Buy power and water tokens, pay bills and top up your wallet there, with the same phone number you use for Linds. Linds fixes and maintains the equipment; Linilis handles the money.','pay')
+  + `<section class="s"><div class="wrap"><div class="two"><div class="panel"><h3>Go to Linilis</h3><p class="muted">Tokens for any DisCo, Linds smart water meters, estate charges, airtime, TV and more, with receipts that also show on your Linds account.</p><div class="qa">${liniliLink('/','Open Linilis →','btn red')}${liniliLink('/#pay','Top up your wallet','btn soft')}</div><p class="note">${payByLinili()}</p></div>
     <div class="panel"><h3>Token will not load?</h3><p class="muted">Check all 20 digits and press Enter. If the meter shows a key change message, your electricity company has updated its keys and you need two key change tokens first. If the meter itself is faulty, report it and a Linds crew will check it.</p><a class="btn soft" href="#fault" style="align-self:start">Report a meter fault</a></div></div></div></section>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-buy]'); if(b){ const s=svc(b.dataset.buy); if(s) startCheckout({kind:'service', title:s.name, lines:[[s.name, s.price]], total:s.price, monthly:false}); } });
